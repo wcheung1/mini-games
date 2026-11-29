@@ -1605,22 +1605,40 @@
         playingBtnId: null
       };
 
-      // Speech Synthesis (Cantonese + Mandarin)
+      // Speech Synthesis (Cantonese + Mandarin — iPadOS / Safari hardened)
       let availableVoices = [];
-      function refreshVoices() {
-        if ("speechSynthesis" in window) {
-          availableVoices = window.speechSynthesis.getVoices() || [];
-        }
-      }
-      refreshVoices();
-      if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      let activeUtterance = null;
+      let speakTimer = null;
+
+      const NOVELTY_VOICE_RE = /grandma|grandpa|reed|shelley|flo|eddy|sandy|rocko|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|bad news|good news|hysterical|pipe organ|trinoids|trinoid/i;
+      const PREF_YUE_RE = /sin-?ji|hiu-?gaai|hiu-?maan|wan-?lung|cantonese|粵語|廣東話/i;
+      const PREF_PTH_RE = /ting-?ting|mei-?jia|li-?mu|yu-?shu|tian-?tian|shanshan|xiaoxiao|yunxi|hsiaochen|google.*普通|mandarin|putonghua|普通話|國語/i;
+
+      function normLang(lang) {
+        return String(lang || "").replace(/_/g, "-").toLowerCase();
       }
 
-      function stopSpeech() {
+      function refreshVoices() {
         if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
+          const list = window.speechSynthesis.getVoices();
+          if (list && list.length) {
+            availableVoices = list;
+          }
         }
+        return availableVoices;
+      }
+
+      refreshVoices();
+      if ("speechSynthesis" in window) {
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+          window.speechSynthesis.onvoiceschanged = refreshVoices;
+        }
+        // iPadOS Safari sometimes populates voices slightly after initial load
+        setTimeout(refreshVoices, 300);
+        setTimeout(refreshVoices, 1200);
+      }
+
+      function clearPlayingHighlight() {
         if (state.playingBtnId) {
           const oldBtn = document.querySelector(`[data-tts-id="${state.playingBtnId}"]`);
           if (oldBtn) oldBtn.classList.remove("playing");
@@ -1628,21 +1646,89 @@
         }
       }
 
-      function pickVoice(langType) {
-        refreshVoices();
-        const voices = availableVoices;
-        if (langType === "yue") {
+      function stopSpeech() {
+        if (speakTimer) {
+          clearTimeout(speakTimer);
+          speakTimer = null;
+        }
+        activeUtterance = null;
+        if ("speechSynthesis" in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+          window.speechSynthesis.cancel();
+        }
+        clearPlayingHighlight();
+      }
+
+      function getMandarinVoices() {
+        const voices = refreshVoices();
+        return voices.filter(v => {
+          const l = normLang(v.lang);
+          const n = String(v.name || "");
+          if (l.startsWith("zh-hk") || l.startsWith("yue") || /cantonese|sin-?ji/i.test(n)) return false;
           return (
-            voices.find(v => /zh[-_]HK/i.test(v.lang)) ||
-            voices.find(v => /yue/i.test(v.lang)) ||
-            voices.find(v => /cantonese|sin-ji|sinji|hiugaai|hiumaan|wanlung/i.test(v.name)) ||
+            l.startsWith("zh-cn") ||
+            l.startsWith("zh-hans") ||
+            l.startsWith("zh-sg") ||
+            l.startsWith("zh-tw") ||
+            l.startsWith("zh-hant") ||
+            l.startsWith("cmn") ||
+            (l === "zh" && !/cantonese|hong kong/i.test(n))
+          );
+        });
+      }
+
+      function getCantoneseVoices() {
+        const voices = refreshVoices();
+        return voices.filter(v => {
+          const l = normLang(v.lang);
+          const n = String(v.name || "");
+          return l.startsWith("zh-hk") || l.startsWith("yue") || PREF_YUE_RE.test(n);
+        });
+      }
+
+      function pickVoice(langType) {
+        const voices = refreshVoices();
+        const manualName = store.voicePrefs && store.voicePrefs[langType];
+        if (manualName) {
+          const exact = voices.find(v => v.name === manualName);
+          if (exact) return exact;
+        }
+
+        if (langType === "yue") {
+          const yueList = getCantoneseVoices();
+          const clean = yueList.filter(v => !NOVELTY_VOICE_RE.test(v.name));
+          const pool = clean.length ? clean : yueList;
+          return (
+            pool.find(v => v.localService && PREF_YUE_RE.test(v.name)) ||
+            pool.find(v => PREF_YUE_RE.test(v.name)) ||
+            pool.find(v => v.localService) ||
+            pool[0] ||
             null
           );
         }
+
+        // Mandarin (普通話): never silently fall back to zh-HK Cantonese
+        const pthList = getMandarinVoices();
+        const clean = pthList.filter(v => !NOVELTY_VOICE_RE.test(v.name));
+        const pool = clean.length ? clean : pthList;
+        const cnPool = pool.filter(v => {
+          const l = normLang(v.lang);
+          return l.startsWith("zh-cn") || l.startsWith("zh-hans") || l.startsWith("cmn");
+        });
+        const twPool = pool.filter(v => {
+          const l = normLang(v.lang);
+          return l.startsWith("zh-tw") || l.startsWith("zh-hant");
+        });
+
         return (
-          voices.find(v => /zh[-_]CN/i.test(v.lang)) ||
-          voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
-          voices.find(v => /^zh/i.test(v.lang)) ||
+          cnPool.find(v => v.localService && PREF_PTH_RE.test(v.name)) ||
+          cnPool.find(v => PREF_PTH_RE.test(v.name)) ||
+          cnPool.find(v => v.localService) ||
+          cnPool[0] ||
+          twPool.find(v => v.localService && PREF_PTH_RE.test(v.name)) ||
+          twPool.find(v => PREF_PTH_RE.test(v.name)) ||
+          twPool.find(v => v.localService) ||
+          twPool[0] ||
+          pool[0] ||
           null
         );
       }
@@ -1653,31 +1739,78 @@
           return;
         }
         const wasSame = state.playingBtnId === btnId;
+        const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
         stopSpeech();
         if (wasSame) return;
 
-        const cleanText = String(text || "").replace(/\n+/g, "，");
+        const cleanText = String(text || "").replace(/\n+/g, "，").trim();
         if (!cleanText) return;
 
-        const utter = new SpeechSynthesisUtterance(cleanText);
-        const speedObj = SPEEDS.find(s => s.key === state.speed) || SPEEDS[1];
-        utter.rate = speedObj.rate;
-        utter.lang = langType === "yue" ? "zh-HK" : "zh-CN";
-
         const chosen = pickVoice(langType);
-        if (chosen) {
-          utter.voice = chosen;
-        } else if (langType === "yue") {
-          showToast("提示：裝置未偵測到粵語語音包，已嘗試使用系統預設中文朗讀");
+        if (!chosen) {
+          if (langType === "pth") {
+            showToast("iPad 未偵測到普通話語音，請去「設定→輔助使用→朗讀內容→聲音→中文」下載普通話語音");
+          } else {
+            showToast("提示：裝置未偵測到粵語語音包，已嘗試使用系統預設朗讀");
+          }
         }
 
-        const btn = document.querySelector(`[data-tts-id="${btnId}"]`);
-        if (btn) btn.classList.add("playing");
-        state.playingBtnId = btnId;
+        const runSpeak = () => {
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          const speedObj = SPEEDS.find(s => s.key === state.speed) || SPEEDS[1];
+          utter.rate = speedObj.rate;
 
-        utter.onend = () => stopSpeech();
-        utter.onerror = () => stopSpeech();
-        window.speechSynthesis.speak(utter);
+          if (chosen) {
+            utter.voice = chosen;
+            // Critical for iPadOS Safari: utter.lang MUST match chosen.lang
+            utter.lang = String(chosen.lang || (langType === "yue" ? "zh-HK" : "zh-CN")).replace(/_/g, "-");
+          } else {
+            utter.lang = langType === "yue" ? "zh-HK" : "zh-CN";
+          }
+
+          activeUtterance = utter;
+
+          const btn = document.querySelector(`[data-tts-id="${btnId}"]`);
+          if (btn) btn.classList.add("playing");
+          state.playingBtnId = btnId;
+
+          utter.onend = () => {
+            if (activeUtterance === utter) {
+              activeUtterance = null;
+              clearPlayingHighlight();
+            }
+          };
+
+          utter.onerror = (ev) => {
+            if (activeUtterance === utter) {
+              activeUtterance = null;
+              clearPlayingHighlight();
+            }
+            const errCode = ev && ev.error ? ev.error : "";
+            if (errCode && errCode !== "interrupted" && errCode !== "canceled") {
+              if (langType === "pth") {
+                showToast("普通話朗讀失敗（" + errCode + "），請打開「🏆 排行榜」入面嘅語音診斷檢查或切換語音");
+              } else {
+                showToast("朗讀未能播放（" + errCode + "），請檢查 iPad 靜音開關或語音設定");
+              }
+            }
+          };
+
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+          window.speechSynthesis.speak(utter);
+        };
+
+        // On iPadOS Safari, speaking immediately after cancel() can silently drop the new utterance
+        if (wasBusy) {
+          speakTimer = setTimeout(() => {
+            speakTimer = null;
+            runSpeak();
+          }, 80);
+        } else {
+          runSpeak();
+        }
       }
 
       // Toast helper
@@ -2254,7 +2387,7 @@
         }
       }
 
-      // Render Leaderboard Modal
+      // Render Leaderboard & Voice Diagnostics Modal
       function openRankModal() {
         const players = Object.keys(store.players);
         if (!players.includes(state.playerName)) {
@@ -2279,6 +2412,13 @@
           { label: "千字文", count: DATA.qianziwen.length, loaded: Boolean(ext.qianziwen && ext.qianziwen.length) },
           { label: "歷史故事", count: DATA.history.length, loaded: Boolean((ext.historyPart1 && ext.historyPart1.length) || (ext.historyPart2 && ext.historyPart2.length)) }
         ];
+
+        const pthVoices = getMandarinVoices();
+        const yueVoices = getCantoneseVoices();
+        const pickedPth = pickVoice("pth");
+        const pickedYue = pickVoice("yue");
+        const savedPth = (store.voicePrefs && store.voicePrefs.pth) || "";
+        const savedYue = (store.voicePrefs && store.voicePrefs.yue) || "";
 
         const medals = ["🥇", "🥈", "🥉"];
         document.getElementById("rankContent").innerHTML = `
@@ -2306,10 +2446,65 @@
               </div>
             `).join("")}
           </div>
+
+          <div style="margin-top:16px;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;background:#faf8ff;">
+            <div style="font-size:14px;font-weight:900;margin-bottom:8px;">🔊 iPad / 裝置語音設定與診斷</div>
+            <div style="font-size:13px;margin-bottom:8px;">
+              <div><strong>普通話偵測：</strong>${pickedPth ? esc(pickedPth.name + " (" + pickedPth.lang + ")") : '<span style="color:#c92a3e;">未搵到普通話語音包</span>'}</div>
+              <div><strong>粵語偵測：</strong>${pickedYue ? esc(pickedYue.name + " (" + pickedYue.lang + ")") : '<span style="color:#c92a3e;">未搵到粵語語音包</span>'}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+              <label style="font-size:12px;font-weight:700;">
+                指定普通話聲音（如無聲可試切換）：
+                <select id="pthVoiceSelect" style="width:100%;margin-top:4px;padding:6px 8px;border:1.8px solid var(--ink);border-radius:8px;background:#fff;font-size:13px;">
+                  <option value="">自動選擇（推薦）</option>
+                  ${pthVoices.map(v => `<option value="${esc(v.name)}" ${v.name === savedPth ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
+                </select>
+              </label>
+              <label style="font-size:12px;font-weight:700;">
+                指定粵語聲音：
+                <select id="yueVoiceSelect" style="width:100%;margin-top:4px;padding:6px 8px;border:1.8px solid var(--ink);border-radius:8px;background:#fff;font-size:13px;">
+                  <option value="">自動選擇（推薦）</option>
+                  ${yueVoices.map(v => `<option value="${esc(v.name)}" ${v.name === savedYue ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
+                </select>
+              </label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-tts-sm" id="testPthBtn" data-tts-id="diag-pth">🔊 測試普通話</button>
+              <button type="button" class="btn-tts-sm" id="testYueBtn" data-tts-id="diag-yue">🔊 測試粵語</button>
+            </div>
+          </div>
+
           <p style="font-size:12px;color:var(--muted);margin-top:12px;">
             提示：更改右上角「我的名字」可為不同小朋友分開記錄星星進度（儲存在本機瀏覽器內）。
           </p>
         `;
+
+        const pthSel = document.getElementById("pthVoiceSelect");
+        const yueSel = document.getElementById("yueVoiceSelect");
+        if (pthSel) {
+          pthSel.addEventListener("change", () => {
+            if (!store.voicePrefs) store.voicePrefs = {};
+            store.voicePrefs.pth = pthSel.value;
+            saveStore();
+            showToast("已更新普通話語音設定");
+          });
+        }
+        if (yueSel) {
+          yueSel.addEventListener("change", () => {
+            if (!store.voicePrefs) store.voicePrefs = {};
+            store.voicePrefs.yue = yueSel.value;
+            saveStore();
+            showToast("已更新粵語語音設定");
+          });
+        }
+        document.getElementById("testPthBtn").addEventListener("click", () => {
+          speakText("你好，歡迎來到中文小樂園，現在測試普通話朗讀。", "pth", "diag-pth");
+        });
+        document.getElementById("testYueBtn").addEventListener("click", () => {
+          speakText("你好，歡迎嚟到中文小樂園，而家測試粵語朗讀。", "yue", "diag-yue");
+        });
+
         document.getElementById("rankModal").classList.add("open");
       }
 
