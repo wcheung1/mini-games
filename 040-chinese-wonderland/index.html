@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文小樂園</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffbe6;
+      --dot: #f2de9b;
+      --ink: #241e33;
+      --muted: #665f77;
+      --card: #ffffff;
+      --yellow: #ffd84d;
+      --canton: #f16775;
+      --mandarin: #7a6bf0;
+      --theme: #f16775;
+      --theme-soft: #fff0f2;
+      --border: 2.5px solid var(--ink);
+      --shadow: 4px 4px 0 var(--ink);
+      --shadow-sm: 2.5px 3px 0 var(--ink);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.8px, transparent 1.8px);
+      background-size: 20px 20px;
+      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 18px 48px;
+    }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #e95b5b;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .module-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .mod-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px 6px 8px;
+      background: #fff;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .mod-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .mod-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .mod-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+      border: 1.5px solid var(--ink);
+    }
+
+    .mod-btn.active {
+      color: #fff;
+      background: var(--mod-color);
+    }
+
+    .mod-btn.active .mod-badge {
+      background: #fff !important;
+      color: var(--mod-color);
+    }
+
+    /* Second Controls Row */
+    .sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grade-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .grade-tabs.hidden {
+      display: none;
+    }
+
+    .grade-btn {
+      padding: 6px 15px;
+      background: #fff;
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .grade-btn:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .grade-btn.active {
+      background: var(--theme);
+      color: #fff;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      padding: 7px 14px 7px 34px;
+      width: 175px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .search-input:focus {
+      box-shadow: 0 0 0 3px rgba(241, 103, 117, 0.25);
+    }
+
+    .sub-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .rank-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      background: var(--yellow);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .rank-btn:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .name-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .name-input {
+      width: 120px;
+      padding: 6px 13px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 16px 14px;
+      position: sticky;
+      top: 14px;
+      max-height: calc(100vh - 28px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-pill {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 6px 16px;
+      background: var(--theme);
+      color: #fff;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #f2f1f6;
+      border: 1.8px solid var(--ink);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--theme);
+      transition: width 0.3s ease;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow-y: auto;
+      padding-right: 4px;
+      max-height: calc(100vh - 150px);
+    }
+
+    .item-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .item-list::-webkit-scrollbar-thumb {
+      background: #d8d3e2;
+      border-radius: 6px;
+    }
+
+    .list-item {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.14s, transform 0.1s;
+    }
+
+    .list-item:hover {
+      background: var(--theme-soft);
+    }
+
+    .list-item.active {
+      background: var(--theme);
+      color: #fff;
+      box-shadow: 2px 2.5px 0 var(--ink);
+    }
+
+    .list-item-main {
+      min-width: 0;
+    }
+
+    .list-item-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .list-item-sub {
+      font-size: 11px;
+      margin-top: 2px;
+      opacity: 0.78;
+      line-height: 1.3;
+    }
+
+    .list-stars {
+      font-size: 14px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .star-on {
+      color: #ffca28;
+      text-shadow: 0 0 1px var(--ink);
+    }
+
+    .star-off {
+      color: #cfc9db;
+    }
+
+    .list-item.active .star-off {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Content Cards */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+    }
+
+    .card-header-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 13px;
+      background: var(--theme);
+      color: #fff;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .hero-meta {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Audio Buttons */
+    .audio-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-tts {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .btn-tts:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-tts.yue {
+      background: var(--canton);
+    }
+
+    .btn-tts.pth {
+      background: var(--mandarin);
+    }
+
+    .btn-tts.playing {
+      background: #241e33 !important;
+      color: #ffd84d;
+    }
+
+    .btn-tts-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 13px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      box-shadow: 1.5px 2px 0 var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-tts-sm.playing {
+      background: var(--ink);
+      color: var(--yellow);
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .speed-btn {
+      padding: 4px 11px;
+      background: #fff;
+      border: 1.8px solid var(--ink);
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Dashed Text Box & Dynasty Pills */
+    .dashed-box {
+      border: 2.5px dashed var(--theme);
+      background: var(--theme-soft);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .classic-text {
+      text-align: center;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      line-height: 1.85;
+      white-space: pre-line;
+    }
+
+    .dynasty-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dyn-chip {
+      padding: 5px 13px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .dyn-chip:hover {
+      background: #fce4ef;
+    }
+
+    .dyn-chip.active {
+      background: var(--theme);
+      color: #fff;
+    }
+
+    /* Meaning / Summary Card */
+    .meaning-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .meaning-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .yellow-pill {
+      display: inline-block;
+      padding: 5px 15px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .meaning-text {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.75;
+    }
+
+    .mini-tts-group {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Story + Illustration Card */
+    .story-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .story-body {
+      padding: 22px 24px;
+    }
+
+    .story-paragraph {
+      font-size: 17px;
+      line-height: 1.9;
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    .story-art {
+      border-left: var(--border);
+      min-height: 290px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .story-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* History Figures Grid */
+    .section-heading {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .figure-card {
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .figure-portrait {
+      height: 185px;
+      border-bottom: 2px solid var(--ink);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .figure-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .figure-info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .figure-name {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .figure-role {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .figure-bio {
+      font-size: 14px;
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 6px;
+    }
+
+    .figure-tts {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .figures-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quiz-mascot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding-top: 8px;
+    }
+
+    .quiz-title {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .quiz-score-pill {
+      padding: 4px 16px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .quiz-questions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-box {
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: #fff;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-pill {
+      padding: 3px 12px;
+      background: var(--theme);
+      color: #fff;
+      border: 1.8px solid var(--ink);
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .q-text-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s, transform 0.1s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: #f8f6fc;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .opt-btn.correct {
+      background: #d7f8e3;
+      border-color: #167a42;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: #22b563;
+      color: #fff;
+      border-color: #167a42;
+    }
+
+    .opt-btn.wrong {
+      background: #ffe1e4;
+      border-color: #c92a3e;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: #e84357;
+      color: #fff;
+      border-color: #c92a3e;
+    }
+
+    .q-feedback {
+      margin-top: 10px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .q-feedback.show {
+      display: block;
+    }
+
+    .q-feedback.ok {
+      background: #e8fbf0;
+      color: #156d3b;
+      border: 1.5px solid #22b563;
+    }
+
+    .q-feedback.no {
+      background: #fff0f2;
+      color: #b72336;
+      border: 1.5px solid #e84357;
+    }
+
+    /* Footer Nav */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .nav-step-btn {
+      padding: 10px 20px;
+      background: #fff;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-step-btn.primary {
+      background: var(--yellow);
+    }
+
+    .nav-step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Empty State */
+    .empty-box {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 30, 51, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fff;
+      border: var(--border);
+      border-radius: 22px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 22px 24px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .rank-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+    }
+
+    .rank-table th, .rank-table td {
+      padding: 9px 10px;
+      border-bottom: 1.5px solid #ece8f3;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .rank-table th {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .status-chip {
+      padding: 8px 11px;
+      border: 1.8px solid var(--ink);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #faf9fd;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s ease;
+      z-index: 1200;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 940px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .item-list {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: none;
+        padding-bottom: 6px;
+      }
+      .list-item {
+        min-width: 155px;
+        width: auto;
+        flex-shrink: 0;
+      }
+      .story-split {
+        grid-template-columns: 1fr;
+      }
+      .story-art {
+        border-left: none;
+        border-top: var(--border);
+        min-height: 220px;
+      }
+      .figures-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-card {
+        grid-template-columns: 1fr;
+      }
+      .meaning-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-shell {
+        padding: 12px 12px 36px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .hero-title {
+        font-size: 25px;
+      }
+      .classic-text {
+        font-size: 21px;
+        letter-spacing: 2px;
+      }
+      .search-input {
+        width: 145px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="nav-row">
+        <div class="brand" id="brandHome" title="返回首頁">
+          <div class="brand-icon">中</div>
+          <div class="brand-title">中文小樂園</div>
+        </div>
+        <nav class="module-tabs" id="moduleTabs" aria-label="學習單元"></nav>
+      </div>
+
+      <div class="sub-row">
+        <div class="sub-left">
+          <div class="grade-tabs" id="gradeTabs" aria-label="年級選擇"></div>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" class="search-input" placeholder="搜尋內容..." />
+          </div>
+        </div>
+        <div class="sub-right">
+          <button type="button" class="rank-btn" id="rankBtn">🏆 排行榜</button>
+          <label class="name-box">
+            <span>我的名字</span>
+            <input type="text" id="playerNameInput" class="name-input" maxlength="16" placeholder="輸入名字" />
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-pill" id="sidebarTitle">目錄</div>
+        <div class="progress-row">
+          <span id="progressLabel">已完成 0 / 0</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="item-list" id="itemList"></div>
+      </aside>
+
+      <main class="main-col" id="mainCol"></main>
+    </div>
+  </div>
+
+  <!-- Leaderboard & Data Status Modal -->
+  <div class="modal-backdrop" id="rankModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 style="font-size: 22px; font-weight: 900;">🏆 小樂園排行榜</h2>
+        <button type="button" class="modal-close" id="closeRankBtn">✕</button>
+      </div>
+      <div id="rankContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 1. Initialize global data container & built-in starter samples -->
+  <script>
+    window.APP_DATA = window.APP_DATA || {};
+
+    window.STARTER_DATA = {
+      tangshi: [
+        {
+          id: "ts-1",
+          grade: 1,
+          tag: "唐詩三百首",
+          title: "靜夜思",
+          author: "唐・李白",
+          text: "床前明月光，疑是地上霜。\n舉頭望明月，低頭思故鄉。",
+          meaning: "床前灑滿明亮的月光，好像地上鋪了一層白霜。我抬頭看着天上的明月，又低下頭來，想念遙遠的家鄉。",
+          story: "李白年輕時離開家鄉，到很遠的地方遊歷。一個安靜的晚上，他睡不着，看見窗前的月光，忽然很想念家人，於是寫下了這首家喻戶曉的名詩。",
+          scene: "moon",
+          quiz: [
+            {
+              label: "理解意思",
+              question: "詩人把地上的月光看成甚麼？",
+              options: ["白色的雪花", "地上的白霜", "閃亮的星星"],
+              answer: 1,
+              explain: "「疑是地上霜」意思是好像地上結了一層白霜。"
+            },
+            {
+              label: "體會情感",
+              question: "李白寫這首詩時，心裏有甚麼感受？",
+              options: ["很想念家鄉和親人", "覺得天氣太熱", "想要出去打獵"],
+              answer: 0,
+              explain: "「低頭思故鄉」直接表達了詩人對家鄉的深切思念。"
+            }
+          ]
+        },
+        {
+          id: "ts-2",
+          grade: 1,
+          tag: "唐詩三百首",
+          title: "春曉",
+          author: "唐・孟浩然",
+          text: "春眠不覺曉，處處聞啼鳥。\n夜來風雨聲，花落知多少。",
+          meaning: "春天睡覺太舒服，不知不覺天就亮了，到處聽見小鳥清脆的叫聲。想起昨晚刮風下雨的聲音，不知道吹落了多少花朵。",
+          story: "孟浩然隱居在風景優美的山林裏。一個春天的早晨，他在鳥鳴聲中醒來，想起昨夜的春雨，既欣賞春天的生機，又淡淡地憐惜被風雨打落的花瓣。",
+          scene: "nature",
+          quiz: [
+            {
+              label: "理解意思",
+              question: "詩人醒來時，聽見外面有甚麼聲音？",
+              options: ["汽車聲", "小鳥的叫聲", "海浪聲"],
+              answer: 1,
+              explain: "「處處聞啼鳥」意思是到處都聽見小鳥啼叫的聲音。"
+            },
+            {
+              label: "季節觀察",
+              question: "這首詩描寫的是哪一個季節的早晨？",
+              options: ["春天", "秋天", "冬天"],
+              answer: 0,
+              explain: "詩題是《春曉》，「曉」就是早晨，描寫春天的早晨。"
+            }
+          ]
+        }
+      ],
+      sanzijing: [
+        {
+          id: "szj-1",
+          grade: 1,
+          tag: "三字經",
+          title: "人之初",
+          text: "人之初，性本善。\n性相近，習相遠。",
+          meaning: "人剛出生的時候，本性都是善良的。大家的本性差不多，但因為後來的學習和習慣不同，便變得很不一樣。",
+          story: "《三字經》是古時小朋友入學時讀的啟蒙書，每句只有三個字，唸起來像唱歌一樣押韻。開頭這四句告訴我們：好習慣和認真學習，能讓我們成為更優秀的人。",
+          scene: "school",
+          quiz: [
+            {
+              label: "理解意思",
+              question: "「人之初，性本善」的意思是甚麼？",
+              options: ["人剛出生時本性是善良的", "人一出生就會寫字", "人長大後才會有名字"],
+              answer: 0,
+              explain: "「初」指剛出生，「性本善」指本性原本是善良的。"
+            },
+            {
+              label: "生活應用",
+              question: "為甚麼人長大後會變得不一樣？",
+              options: ["因為名字不同", "因為後來的學習和生活習慣不同", "因為出生的天氣不同"],
+              answer: 1,
+              explain: "「習相遠」提醒我們，良好的學習與生活習慣非常重要。"
+            }
+          ]
+        },
+        {
+          id: "szj-2",
+          grade: 1,
+          tag: "三字經",
+          title: "昔孟母",
+          text: "昔孟母，擇鄰處。\n子不學，斷機杼。",
+          meaning: "從前孟子的媽媽為了讓兒子有好的學習環境，特意挑選好鄰居才搬去住。後來孟子逃學不讀書，她剪斷織布機上的布來教導他。",
+          story: "孟子小時候住在墓地和市集旁邊，常常模仿周圍人的動作。孟母前後搬了三次家，最後搬到學堂附近，孟子便愛上了讀書，這就是著名的「孟母三遷」。",
+          scene: "family",
+          quiz: [
+            {
+              label: "理解意思",
+              question: "孟母搬了三次家，最後搬到哪裏附近？",
+              options: ["市集旁邊", "學堂附近", "山洞裏面"],
+              answer: 1,
+              explain: "搬到學堂附近後，孟子開始模仿讀書和禮儀，養成好習慣。"
+            },
+            {
+              label: "故事啟示",
+              question: "孟母剪斷織布機上的布，想告訴孟子甚麼道理？",
+              options: ["讀書不能半途而廢", "織布太辛苦了", "不需要買新衣服"],
+              answer: 0,
+              explain: "布剪斷了就前功盡棄，就像學習如果中途放棄就無法成功。"
+            }
+          ]
+        }
+      ],
+      dizigui: [
+        {
+          id: "dzg-1",
+          grade: 1,
+          tag: "弟子規",
+          title: "弟子規",
+          text: "弟子規，聖人訓。\n首孝弟，次謹信。",
+          meaning: "《弟子規》是根據聖人孔子的教導寫成的學生守則。做人首先要孝順父母、友愛兄弟姊妹，其次要做事謹慎、說話守信。",
+          story: "《弟子規》是清朝李毓秀根據《論語》編寫而成的。全文每句三個字，教小朋友在家、在外、待人、做事和學習的規矩，是培養好品德的好幫手。",
+          scene: "family",
+          quiz: [
+            {
+              label: "理解意思",
+              question: "「首孝弟」中的「孝弟」是指甚麼？",
+              options: ["跑得很快", "孝順父母、友愛兄弟姊妹", "喜歡畫畫"],
+              answer: 1,
+              explain: "「孝」是孝順父母，「弟」（通「悌」）是友愛兄弟姊妹。"
+            },
+            {
+              label: "生活應用",
+              question: "答應了同學借書給他，第二天一定要記得帶，這符合哪一個字？",
+              options: ["信（守信用）", "睡", "玩"],
+              answer: 0,
+              explain: "說話算話、遵守承諾，就是「謹信」中的「信」。"
+            }
+          ]
+        },
+        {
+          id: "dzg-2",
+          grade: 1,
+          tag: "弟子規",
+          title: "父母呼",
+          text: "父母呼，應勿緩。\n父母命，行勿懶。",
+          meaning: "父母叫喚我們的時候，要立刻有禮貌地回答，不要慢吞吞；父母交代的事情，要趕快去做，不要偷懶。",
+          story: "小明正在看故事書，媽媽叫他幫忙擺碗筷。小明沒有裝作聽不見，而是馬上放下書本，開心地回應「來了！」，媽媽誇他真懂事。",
+          scene: "courtyard",
+          quiz: [
+            {
+              label: "理解意思",
+              question: "「應勿緩」是指父母叫我們時應該怎樣做？",
+              options: ["立刻有禮貌地回應", "假裝沒聽到", "等半小時才答"],
+              answer: 0,
+              explain: "「勿緩」就是不要拖延、不要慢吞吞。"
+            },
+            {
+              label: "生活應用",
+              question: "爸爸請你收拾好書包，你應該怎麼做？",
+              options: ["立刻動手收拾好", "推給妹妹收", "繼續看電視不管"],
+              answer: 0,
+              explain: "「父母命，行勿懶」教我們積極行動、不偷懶。"
+            }
+          ]
+        }
+      ],
+      baijiaxing: [
+        {
+          id: "bjx-1",
+          grade: 1,
+          tag: "百家姓",
+          title: "趙錢孫李",
+          text: "趙錢孫李，周吳鄭王。\n馮陳褚衛，蔣沈韓楊。",
+          meaning: "這一段列出了十六個姓氏：趙、錢、孫、李、周、吳、鄭、王、馮、陳、褚、衛、蔣、沈、韓、楊。其中陳、李、王、吳、周、楊都是今天很常見的姓氏。",
+          story: "《百家姓》大約在北宋初年寫成。當時宋朝的皇帝姓「趙」，所以「趙」排在第一個；當時吳越國的國王姓「錢」，所以「錢」排在第二個，是不是很有趣呢？",
+          scene: "scroll",
+          quiz: [
+            {
+              label: "文化知識",
+              question: "為甚麼「趙」字會排在《百家姓》的第一個？",
+              options: ["因為筆畫最少", "因為北宋皇帝姓趙", "因為是隨便抽籤的"],
+              answer: 1,
+              explain: "《百家姓》成書於北宋，皇帝趙匡胤姓趙，所以把趙排在第一位。"
+            },
+            {
+              label: "細心觀察",
+              question: "以下哪一個姓氏出現在「趙錢孫李，周吳鄭王」裏面？",
+              options: ["陳", "王", "林"],
+              answer: 1,
+              explain: "「周吳鄭王」的最後一個就是「王」姓。"
+            }
+          ]
+        }
+      ],
+      qianziwen: [
+        {
+          id: "qzw-1",
+          grade: 1,
+          tag: "千字文",
+          title: "天地玄黃",
+          text: "天地玄黃，宇宙洪荒。\n日月盈昃，辰宿列張。",
+          meaning: "天空呈現深青黑色，大地呈現黃色；廣大的宇宙在遠古時代是一片混沌遼闊。太陽有升起也有西斜，月亮有圓滿也有缺損，繁星整齊地排列在夜空中。",
+          story: "南朝梁武帝請大臣周興嗣用一千個完全不重複的漢字，在一夜之間編成文章。周興嗣竟然真的寫成了這篇既押韻、又包含天文地理和做人道理的《千字文》！",
+          scene: "stars",
+          quiz: [
+            {
+              label: "理解意思",
+              question: "《千字文》最大的特色是甚麼？",
+              options: ["全篇一千個字幾乎不重複", "全部都是數字", "只有十個字"],
+              answer: 0,
+              explain: "周興嗣巧妙地把一千個不重複的漢字編成了朗朗上口的韻文。"
+            },
+            {
+              label: "天文常識",
+              question: "「辰宿列張」描寫的是天空中的甚麼？",
+              options: ["星星和星座排列在夜空", "飛機排隊", "白雲變成小狗"],
+              answer: 0,
+              explain: "「辰宿」指天上的星辰，整句描寫繁星佈滿夜空的壯麗景象。"
+            }
+          ]
+        }
+      ],
+      historyPart1: [
+        {
+          id: "hist-xia",
+          shortName: "夏",
+          title: "夏朝",
+          period: "約公元前2070年—前1600年",
+          summary: "夏朝是中國歷史記載中的第一個朝代，由大禹的兒子啟建立。從夏朝開始，君位由父親傳給兒子，叫做「家天下」。",
+          story: "很久很久以前，黃河經常泛濫，百姓流離失所。大禹帶領大家治水，用疏導的方法把洪水引到大海，三次經過家門也沒有進去。百姓非常感激他，推舉他做首領。大禹死後，他的兒子啟繼承了位置，建立了夏朝。夏朝傳了四百多年，最後的君主夏桀非常殘暴，被商湯推翻。",
+          figures: [
+            {
+              name: "大禹",
+              role: "治水英雄",
+              bio: "大禹的父親鯀用堵塞的方法治水失敗了。大禹改用疏導的方法，開通河道把洪水引入大海。他治水十三年，三過家門而不入，終於平息水患。",
+              color: "#d4b982",
+              icon: "🌊"
+            },
+            {
+              name: "啟",
+              role: "夏朝建立者",
+              bio: "啟是大禹的兒子。大禹死後，啟繼承了首領的位置，建立了夏朝。從此，君位由父傳子，開始了中國歷史上的「家天下」。",
+              color: "#dfa554",
+              icon: "👑"
+            },
+            {
+              name: "夏桀",
+              role: "夏朝最後一位君主",
+              bio: "夏桀只顧享樂，建造華麗的宮殿，不理百姓的痛苦。百姓十分怨恨他，最後商湯起兵推翻了他，夏朝滅亡。",
+              color: "#a89f96",
+              icon: "🏯"
+            }
+          ],
+          reflection: "今天遇到困難時，我們也可以學習大禹：不要死板硬碰，要動腦筋尋找更聰明的方法，並且堅持到底、關心他人。",
+          quiz: [
+            {
+              label: "理解意思",
+              question: "大禹用甚麼方法治水成功？",
+              options: ["搬家逃走", "疏導洪水，引入大海", "用泥土堵住洪水"],
+              answer: 1,
+              explain: "大禹改用疏導開渠的方法，成功把洪水引導進大海。"
+            },
+            {
+              label: "歷史思考",
+              question: "「三過家門而不入」表現了大禹甚麼精神？",
+              options: ["迷了路", "以大眾為先、盡忠職守", "不喜歡家人"],
+              answer: 1,
+              explain: "大禹為了早日治好水患拯救百姓，全心投入工作，非常無私盡責。"
+            }
+          ]
+        },
+        {
+          id: "hist-shang",
+          shortName: "商",
+          title: "商朝",
+          period: "約公元前1600年—前1046年",
+          summary: "商朝以發達的青銅器和甲骨文聞名，是中國第一個有大量當時文字直接記載的朝代。",
+          story: "商湯建立商朝後，愛護百姓，國家漸漸繁榮起來。商朝的工匠特別會鑄造精美的青銅器，例如巨大壯觀的后母戊鼎。更重要的是，商朝人把占卜和記事的文字刻在龜甲和獸骨上，這就是「甲骨文」，也是今天漢字的祖先！",
+          figures: [
+            {
+              name: "商湯",
+              role: "商朝開國君主",
+              bio: "商湯是一位賢明的君主，他重用有才華的大臣伊尹，推翻了殘暴的夏桀，建立商朝，讓百姓重新安居樂業。",
+              color: "#c9a66b",
+              icon: "⚔️"
+            },
+            {
+              name: "婦好",
+              role: "商朝女將軍",
+              bio: "婦好是商王武丁的王后，也是中國歷史上有記載的第一位女軍事家。她多次帶兵打勝仗，保護國家安全。",
+              color: "#d98282",
+              icon: "🛡️"
+            },
+            {
+              name: "盤庚",
+              role: "遷殷中興之王",
+              bio: "商朝早期經常受到水患影響，盤庚決定把都城遷到「殷」（今河南安陽），此後商朝穩定發展了兩百多年。",
+              color: "#8eb19d",
+              icon: "🐢"
+            }
+          ],
+          reflection: "甲骨文讓我們三千多年後仍能讀懂古人的生活。愛惜文字、認真寫字，就是把中華文化的珍貴火種傳承下去。",
+          quiz: [
+            {
+              label: "理解意思",
+              question: "商朝人把文字刻在龜甲和獸骨上，這種文字叫甚麼？",
+              options: ["甲骨文", "英文字母", "摩斯密碼"],
+              answer: 0,
+              explain: "刻在龜甲與獸骨上的文字叫做甲骨文，是漢字的重要源頭。"
+            },
+            {
+              label: "歷史思考",
+              question: "除了甲骨文，商朝還以哪種工藝最聞名？",
+              options: ["塑膠玩具", "青銅器鑄造", "發射火箭"],
+              answer: 1,
+              explain: "商朝的青銅器造型莊嚴、花紋精美，工藝水平非常高。"
+            }
+          ]
+        }
+      ],
+      historyPart2: []
+    };
+  </script>
+
+  <!-- 2. Optional modular external data files (drop in same folder for GitHub Pages / Netlify / Local) -->
+  <script src="data-tangshi.js"></script>
+  <script src="data-sanzijing.js"></script>
+  <script src="data-dizigui.js"></script>
+  <script src="data-baijiaxing.js"></script>
+  <script src="data-qianziwen.js"></script>
+  <script src="data-history-1.js"></script>
+  <script src="data-history-2.js"></script>
+
+  <!-- 3. Core Application Engine -->
+  <script>
+    (function () {
+      const MODULES = [
+        { key: "tangshi",    name: "唐詩",     badge: "詩", color: "#6c5ce7", soft: "#f2f0ff", sidebarTitle: "唐詩目錄",   readLabel: "朗讀全詩", hasGrades: true },
+        { key: "sanzijing",  name: "三字經",   badge: "三", color: "#15aabf", soft: "#e8fafd", sidebarTitle: "三字經目錄", readLabel: "朗讀原文", hasGrades: true },
+        { key: "dizigui",    name: "弟子規",   badge: "弟", color: "#f08c00", soft: "#fff5e5", sidebarTitle: "弟子規目錄", readLabel: "朗讀原文", hasGrades: true },
+        { key: "baijiaxing", name: "百家姓",   badge: "姓", color: "#339af0", soft: "#ebf6ff", sidebarTitle: "百家姓目錄", readLabel: "朗讀原文", hasGrades: true },
+        { key: "qianziwen",  name: "千字文",   badge: "千", color: "#2b9348", soft: "#eaf9ef", sidebarTitle: "千字文目錄", readLabel: "朗讀原文", hasGrades: true },
+        { key: "history",    name: "歷史故事", badge: "史", color: "#d63384", soft: "#fff0f7", sidebarTitle: "歷史時間線", readLabel: "播放故事", hasGrades: false }
+      ];
+
+      const GRADES = [
+        { num: 1, label: "小一" },
+        { num: 2, label: "小二" },
+        { num: 3, label: "小三" },
+        { num: 4, label: "小四" },
+        { num: 5, label: "小五" },
+        { num: 6, label: "小六" }
+      ];
+
+      const SPEEDS = [
+        { key: "slow", label: "慢", rate: 0.72 },
+        { key: "normal", label: "正常", rate: 0.95 },
+        { key: "fast", label: "快", rate: 1.25 }
+      ];
+
+      const STORAGE_KEY = "zhongwen_park_v1";
+
+      // Assemble dataset (external JS files automatically override starter samples)
+      function buildDataStore() {
+        const ext = window.APP_DATA || {};
+        const starter = window.STARTER_DATA;
+        const h1 = Array.isArray(ext.historyPart1) && ext.historyPart1.length ? ext.historyPart1 : starter.historyPart1;
+        const h2 = Array.isArray(ext.historyPart2) && ext.historyPart2.length ? ext.historyPart2 : starter.historyPart2;
+        const historyCombined = Array.isArray(ext.history) && ext.history.length ? ext.history : [...h1, ...h2];
+
+        return {
+          tangshi:    Array.isArray(ext.tangshi)    && ext.tangshi.length    ? ext.tangshi    : starter.tangshi,
+          sanzijing:  Array.isArray(ext.sanzijing)  && ext.sanzijing.length  ? ext.sanzijing  : starter.sanzijing,
+          dizigui:    Array.isArray(ext.dizigui)    && ext.dizigui.length    ? ext.dizigui    : starter.dizigui,
+          baijiaxing: Array.isArray(ext.baijiaxing) && ext.baijiaxing.length ? ext.baijiaxing : starter.baijiaxing,
+          qianziwen:  Array.isArray(ext.qianziwen)  && ext.qianziwen.length  ? ext.qianziwen  : starter.qianziwen,
+          history:    historyCombined
+        };
+      }
+
+      const DATA = buildDataStore();
+
+      // Persistence helpers
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { currentPlayer: "小朋友", players: {} };
+      }
+
+      function saveStore() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {}
+      }
+
+      const store = loadStore();
+
+      function getPlayerRecord(name) {
+        const clean = (name || "小朋友").trim() || "小朋友";
+        if (!store.players[clean]) {
+          store.players[clean] = { answers: {} };
+        }
+        return store.players[clean];
+      }
+
+      function getItemStars(itemId) {
+        const rec = getPlayerRecord(state.playerName);
+        const itemAns = rec.answers[itemId] || {};
+        return Object.values(itemAns).filter(Boolean).length;
+      }
+
+      function isQuestionSolved(itemId, qIdx) {
+        const rec = getPlayerRecord(state.playerName);
+        return Boolean(rec.answers[itemId] && rec.answers[itemId][qIdx]);
+      }
+
+      function markQuestionSolved(itemId, qIdx) {
+        const rec = getPlayerRecord(state.playerName);
+        if (!rec.answers[itemId]) rec.answers[itemId] = {};
+        rec.answers[itemId][qIdx] = true;
+        saveStore();
+      }
+
+      // App State
+      const state = {
+        moduleKey: "tangshi",
+        grade: 1,
+        search: "",
+        selectedId: null,
+        speed: "normal",
+        playerName: store.currentPlayer || "小朋友",
+        playingBtnId: null
+      };
+
+      // Speech Synthesis (Cantonese + Mandarin)
+      let availableVoices = [];
+      function refreshVoices() {
+        if ("speechSynthesis" in window) {
+          availableVoices = window.speechSynthesis.getVoices() || [];
+        }
+      }
+      refreshVoices();
+      if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      function stopSpeech() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        if (state.playingBtnId) {
+          const oldBtn = document.querySelector(`[data-tts-id="${state.playingBtnId}"]`);
+          if (oldBtn) oldBtn.classList.remove("playing");
+          state.playingBtnId = null;
+        }
+      }
+
+      function pickVoice(langType) {
+        refreshVoices();
+        const voices = availableVoices;
+        if (langType === "yue") {
+          return (
+            voices.find(v => /zh[-_]HK/i.test(v.lang)) ||
+            voices.find(v => /yue/i.test(v.lang)) ||
+            voices.find(v => /cantonese|sin-ji|sinji|hiugaai|hiumaan|wanlung/i.test(v.name)) ||
+            null
+          );
+        }
+        return (
+          voices.find(v => /zh[-_]CN/i.test(v.lang)) ||
+          voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+          voices.find(v => /^zh/i.test(v.lang)) ||
+          null
+        );
+      }
+
+      function speakText(text, langType, btnId) {
+        if (!("speechSynthesis" in window)) {
+          showToast("呢個瀏覽器暫時唔支援語音朗讀功能");
+          return;
+        }
+        const wasSame = state.playingBtnId === btnId;
+        stopSpeech();
+        if (wasSame) return;
+
+        const cleanText = String(text || "").replace(/\n+/g, "，");
+        if (!cleanText) return;
+
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        const speedObj = SPEEDS.find(s => s.key === state.speed) || SPEEDS[1];
+        utter.rate = speedObj.rate;
+        utter.lang = langType === "yue" ? "zh-HK" : "zh-CN";
+
+        const chosen = pickVoice(langType);
+        if (chosen) {
+          utter.voice = chosen;
+        } else if (langType === "yue") {
+          showToast("提示：裝置未偵測到粵語語音包，已嘗試使用系統預設中文朗讀");
+        }
+
+        const btn = document.querySelector(`[data-tts-id="${btnId}"]`);
+        if (btn) btn.classList.add("playing");
+        state.playingBtnId = btnId;
+
+        utter.onend = () => stopSpeech();
+        utter.onerror = () => stopSpeech();
+        window.speechSynthesis.speak(utter);
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+      }
+
+      // Escaping HTML
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Dynamic Cute Flat-Vector SVG Illustrations (matching reference screenshots)
+      function renderSceneSVG(scene, titleText) {
+        const safeTitle = esc((titleText || "").slice(0, 6));
+        const palettes = {
+          moon:      { bg: "#f46c72", sun: "#ffd1c1", hill: "#2e4057", accent: "#ffe066" },
+          school:    { bg: "#f26b6b", sun: "#ffd8cc", hill: "#2b6e63", accent: "#fff3b0" },
+          family:    { bg: "#f57676", sun: "#ffded1", hill: "#4a6fa5", accent: "#ffd84d" },
+          nature:    { bg: "#52b788", sun: "#d8f3dc", hill: "#2d6a4f", accent: "#ffd84d" },
+          mountain:  { bg: "#5c7cfa", sun: "#dbe4ff", hill: "#364fc7", accent: "#ffe066" },
+          scroll:    { bg: "#f17078", sun: "#ffd6d9", hill: "#3d5a80", accent: "#ffe8a3" },
+          courtyard: { bg: "#f38b54", sun: "#ffe0c8", hill: "#3d5a80", accent: "#ffd84d" },
+          stars:     { bg: "#4a4e8c", sun: "#ffe885", hill: "#232652", accent: "#fff3b0" }
+        };
+        const p = palettes[scene] || palettes.school;
+
+        let innerArt = "";
+        if (scene === "moon" || scene === "stars") {
+          innerArt = `
+            <circle cx="290" cy="78" r="44" fill="${p.sun}" opacity="0.92"/>
+            <circle cx="90" cy="60" r="4" fill="#fff"/>
+            <circle cx="150" cy="42" r="3" fill="#ffe066"/>
+            <circle cx="220" cy="54" r="3.5" fill="#fff"/>
+            <circle cx="345" cy="115" r="3" fill="#ffe066"/>
+            <rect x="46" y="130" width="92" height="76" rx="10" fill="#a8e6ff" stroke="#241e33" stroke-width="4"/>
+            <line x1="92" y1="130" x2="92" y2="206" stroke="#241e33" stroke-width="3.5"/>
+            <line x1="46" y1="168" x2="138" y2="168" stroke="#241e33" stroke-width="3.5"/>
+            <circle cx="114" cy="150" r="11" fill="#ffd84d" stroke="#241e33" stroke-width="3"/>
+            <path d="M0 245 Q120 200 220 232 T400 220 L400 300 L0 300 Z" fill="${p.hill}" stroke="#241e33" stroke-width="4"/>
+            <g transform="translate(210,165)">
+              <circle cx="48" cy="40" r="30" fill="#ffe3c8" stroke="#241e33" stroke-width="4"/>
+              <path d="M18 35 Q48 -5 78 35 Z" fill="#241e33"/>
+              <circle cx="37" cy="42" r="3.5" fill="#241e33"/>
+              <circle cx="59" cy="42" r="3.5" fill="#241e33"/>
+              <path d="M40 54 Q48 61 56 54" fill="none" stroke="#241e33" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="16" y="70" width="64" height="58" rx="16" fill="#4dabf7" stroke="#241e33" stroke-width="4"/>
+            </g>
+          `;
+        } else if (scene === "nature" || scene === "mountain") {
+          innerArt = `
+            <circle cx="290" cy="75" r="42" fill="${p.sun}"/>
+            <path d="M-10 240 L105 110 L215 240 Z" fill="#74c69d" stroke="#241e33" stroke-width="4"/>
+            <path d="M140 240 L275 88 L410 240 Z" fill="${p.hill}" stroke="#241e33" stroke-width="4"/>
+            <path d="M0 228 Q140 205 260 232 T400 225 L400 300 L0 300 Z" fill="#95d5b2" stroke="#241e33" stroke-width="4"/>
+            <circle cx="78" cy="212" r="24" fill="#ffb5c2" stroke="#241e33" stroke-width="3.5"/>
+            <rect x="74" y="232" width="8" height="32" fill="#8d5b4c" stroke="#241e33" stroke-width="3"/>
+            <g transform="translate(250,150)">
+              <path d="M0 14 Q14 0 28 14 Q42 0 56 14" fill="none" stroke="#241e33" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          `;
+        } else {
+          innerArt = `
+            <circle cx="155" cy="115" r="78" fill="${p.sun}" opacity="0.65"/>
+            <polygon points="56,74 61,84 72,85 64,92 66,103 56,97 46,103 48,92 40,85 51,84" fill="#ffe066" stroke="#241e33" stroke-width="2.5"/>
+            <rect x="188" y="138" width="176" height="114" rx="12" fill="${p.hill}" stroke="#241e33" stroke-width="4.5"/>
+            <rect x="200" y="150" width="152" height="90" rx="6" fill="rgba(255,255,255,0.08)"/>
+            <text x="276" y="206" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="900" font-family="Noto Sans TC, sans-serif">${safeTitle}</text>
+            <g transform="translate(38,162)">
+              <rect x="0" y="14" width="118" height="84" rx="10" fill="#d0ebff" stroke="#241e33" stroke-width="4"/>
+              <line x1="59" y1="14" x2="59" y2="98" stroke="#241e33" stroke-width="4"/>
+              <line x1="14" y1="36" x2="46" y2="36" stroke="#495057" stroke-width="3" stroke-linecap="round"/>
+              <line x1="14" y1="52" x2="46" y2="52" stroke="#495057" stroke-width="3" stroke-linecap="round"/>
+              <line x1="72" y1="36" x2="104" y2="36" stroke="#495057" stroke-width="3" stroke-linecap="round"/>
+              <line x1="72" y1="52" x2="104" y2="52" stroke="#495057" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 400 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="290" fill="${p.bg}"/>
+            ${innerArt}
+          </svg>
+        `;
+      }
+
+      // Stylized Museum Scroll Portrait for Historical Figures
+      function renderFigurePortrait(fig) {
+        const bg = fig.color || "#d4b982";
+        const icon = esc(fig.icon || "📜");
+        const name = esc(fig.name || "");
+        const role = esc(fig.role || "");
+        if (fig.img) {
+          return `<img src="${esc(fig.img)}" alt="${name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none; width:100%; height:100%; background:${bg}; align-items:center; justify-content:center;">${renderScrollBadge(bg, icon, name, role)}</div>`;
+        }
+        return renderScrollBadge(bg, icon, name, role);
+      }
+
+      function renderScrollBadge(bg, icon, name, role) {
+        return `
+          <svg viewBox="0 0 260 185" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <rect width="260" height="185" fill="${bg}"/>
+            <rect x="10" y="10" width="240" height="165" rx="8" fill="rgba(255,250,238,0.22)" stroke="rgba(36,30,51,0.35)" stroke-width="2" stroke-dasharray="6 4"/>
+            <circle cx="130" cy="76" r="46" fill="rgba(255,251,240,0.85)" stroke="#241e33" stroke-width="3"/>
+            <text x="130" y="92" text-anchor="middle" font-size="44">${icon}</text>
+            <rect x="196" y="20" width="40" height="58" rx="4" fill="#c93b3b" stroke="#241e33" stroke-width="2"/>
+            <text x="216" y="46" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">${name.slice(0, 1)}</text>
+            <text x="216" y="66" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">${name.slice(1, 2) || "印"}</text>
+            <rect x="44" y="134" width="172" height="30" rx="15" fill="#fffbe6" stroke="#241e33" stroke-width="2.2"/>
+            <text x="130" y="154" text-anchor="middle" fill="#241e33" font-size="14" font-weight="900">${name} · ${role.slice(0, 6)}</text>
+          </svg>
+        `;
+      }
+
+      // Cute Owl Mascot SVG (matching screenshot 4)
+      function renderOwlSVG() {
+        return `
+          <svg viewBox="0 0 110 118" width="84" height="90" aria-hidden="true">
+            <polygon points="24,30 16,8 38,20" fill="#f39c4b" stroke="#241e33" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="86,30 94,8 72,20" fill="#f39c4b" stroke="#241e33" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="55" cy="60" rx="38" ry="40" fill="#f39c4b" stroke="#241e33" stroke-width="3.5"/>
+            <ellipse cx="55" cy="74" rx="24" ry="22" fill="#ffe7c2"/>
+            <circle cx="40" cy="48" r="14" fill="#fff" stroke="#241e33" stroke-width="3.2"/>
+            <circle cx="70" cy="48" r="14" fill="#fff" stroke="#241e33" stroke-width="3.2"/>
+            <line x1="54" y1="48" x2="56" y2="48" stroke="#241e33" stroke-width="3.5"/>
+            <circle cx="42" cy="48" r="5" fill="#241e33"/>
+            <circle cx="68" cy="48" r="5" fill="#241e33"/>
+            <circle cx="44" cy="46" r="1.8" fill="#fff"/>
+            <circle cx="70" cy="46" r="1.8" fill="#fff"/>
+            <polygon points="55,56 49,64 61,64" fill="#ffd43b" stroke="#241e33" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="33" y="82" width="44" height="28" rx="6" fill="#339af0" stroke="#241e33" stroke-width="3"/>
+            <text x="55" y="101" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">測驗</text>
+          </svg>
+        `;
+      }
+
+      // Filtered items for current module + grade + search
+      function getCurrentItems() {
+        const mod = MODULES.find(m => m.key === state.moduleKey) || MODULES[0];
+        let items = DATA[mod.key] || [];
+        const q = state.search.trim().toLowerCase();
+
+        if (mod.hasGrades && !q) {
+          const gradeFiltered = items.filter(it => Number(it.grade) === state.grade);
+          if (gradeFiltered.length > 0) {
+            items = gradeFiltered;
+          } else {
+            items = [];
+          }
+        } else if (q) {
+          items = items.filter(it => {
+            const blob = [it.title, it.author, it.text, it.meaning, it.summary, it.story, it.period].join(" ").toLowerCase();
+            return blob.includes(q);
+          });
+        }
+        return items;
+      }
+
+      function applyTheme(mod) {
+        document.documentElement.style.setProperty("--theme", mod.color);
+        document.documentElement.style.setProperty("--theme-soft", mod.soft);
+        document.documentElement.style.setProperty("--canton", mod.key === "history" ? "#d63384" : "#f16775");
+      }
+
+      // Render Header Nav
+      function renderHeader() {
+        const modTabs = document.getElementById("moduleTabs");
+        modTabs.innerHTML = MODULES.map(m => `
+          <button type="button" class="mod-btn ${m.key === state.moduleKey ? "active" : ""}"
+                  style="--mod-color:${m.color}" data-mod="${m.key}">
+            <span class="mod-badge" style="background:${m.color}">${m.badge}</span>
+            <span>${m.name}</span>
+          </button>
+        `).join("");
+
+        modTabs.querySelectorAll(".mod-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            stopSpeech();
+            state.moduleKey = btn.dataset.mod;
+            state.search = "";
+            document.getElementById("searchInput").value = "";
+            // Auto select first grade that has items
+            const mod = MODULES.find(m => m.key === state.moduleKey);
+            if (mod && mod.hasGrades) {
+              const modData = DATA[mod.key] || [];
+              const hasCurrentGrade = modData.some(it => Number(it.grade) === state.grade);
+              if (!hasCurrentGrade && modData.length) {
+                state.grade = Number(modData[0].grade) || 1;
+              }
+            }
+            state.selectedId = null;
+            renderAll();
+          });
+        });
+
+        const mod = MODULES.find(m => m.key === state.moduleKey);
+        const gradeTabs = document.getElementById("gradeTabs");
+        gradeTabs.classList.toggle("hidden", !mod.hasGrades);
+        gradeTabs.innerHTML = GRADES.map(g => `
+          <button type="button" class="grade-btn ${g.num === state.grade ? "active" : ""}" data-grade="${g.num}">
+            ${g.label}
+          </button>
+        `).join("");
+
+        gradeTabs.querySelectorAll(".grade-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            stopSpeech();
+            state.grade = Number(btn.dataset.grade);
+            state.selectedId = null;
+            renderAll();
+          });
+        });
+      }
+
+      // Render Sidebar
+      function renderSidebar(items) {
+        const mod = MODULES.find(m => m.key === state.moduleKey);
+        document.getElementById("sidebarTitle").textContent = mod.sidebarTitle;
+
+        const completedCount = items.filter(it => {
+          const totalQ = (it.quiz || []).length;
+          return totalQ > 0 && getItemStars(it.id) >= totalQ;
+        }).length;
+
+        const pct = items.length ? Math.round((completedCount / items.length) * 100) : 0;
+        document.getElementById("progressLabel").textContent = `已完成 ${completedCount} / ${items.length}`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+
+        const listEl = document.getElementById("itemList");
+        if (!items.length) {
+          listEl.innerHTML = `<div style="padding:12px;font-size:13px;color:var(--muted);text-align:center;">此年級或搜尋暫未有內容<br/>放入對應資料庫 .js 檔即自動顯示</div>`;
+          return;
+        }
+
+        listEl.innerHTML = items.map(it => {
+          const stars = getItemStars(it.id);
+          const totalQ = Math.max((it.quiz || []).length, 2);
+          let starsHtml = "";
+          for (let i = 0; i < totalQ; i++) {
+            starsHtml += `<span class="${i < stars ? "star-on" : "star-off"}">★</span>`;
+          }
+          return `
+            <button type="button" class="list-item ${it.id === state.selectedId ? "active" : ""}" data-item-id="${esc(it.id)}">
+              <div class="list-item-main">
+                <div class="list-item-title">${esc(it.title)}</div>
+                ${it.period ? `<div class="list-item-sub">${esc(it.period)}</div>` : ""}
+              </div>
+              <div class="list-stars">${starsHtml}</div>
+            </button>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".list-item").forEach(btn => {
+          btn.addEventListener("click", () => {
+            stopSpeech();
+            state.selectedId = btn.dataset.itemId;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+      }
+
+      // Render Speed Controls
+      function renderSpeedControls() {
+        return `
+          <div class="speed-group">
+            <span>語速</span>
+            ${SPEEDS.map(s => `
+              <button type="button" class="speed-btn ${state.speed === s.key ? "active" : ""}" data-speed="${s.key}">
+                ${s.label}
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      // Render Quiz Card
+      function renderQuizCard(item) {
+        const quizzes = item.quiz || [];
+        if (!quizzes.length) return "";
+        const earned = getItemStars(item.id);
+        const letters = ["A", "B", "C", "D"];
+
+        const qHtml = quizzes.map((q, qi) => {
+          const solved = isQuestionSolved(item.id, qi);
+          return `
+            <div class="q-box" data-q-index="${qi}">
+              <div class="q-header">
+                <span class="q-pill">第${qi + 1}題 · ${esc(q.label || "理解意思")}</span>
+              </div>
+              <div class="q-text-row">
+                <span class="q-text">${esc(q.question)}</span>
+                <button type="button" class="btn-tts-sm" data-tts-id="q-${qi}-yue" data-tts-lang="yue" data-tts-text="${esc(q.question)}">🔊 聽題目 (粵)</button>
+                <button type="button" class="btn-tts-sm" data-tts-id="q-${qi}-pth" data-tts-lang="pth" data-tts-text="${esc(q.question)}">🔊 聽題目 (普)</button>
+              </div>
+              <div class="options-list">
+                ${(q.options || []).map((opt, oi) => {
+                  const isCorrectSolved = solved && oi === q.answer;
+                  return `
+                    <button type="button" class="opt-btn ${isCorrectSolved ? "correct" : ""}"
+                            data-qi="${qi}" data-oi="${oi}">
+                      <span class="opt-letter">${letters[oi] || oi + 1}</span>
+                      <span>${esc(opt)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              <div class="q-feedback ${solved ? "show ok" : ""}" id="fb-${qi}">
+                ${solved ? `✅ 答啱啦！${esc(q.explain || "")}` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="card quiz-card">
+            <div class="quiz-mascot">
+              ${renderOwlSVG()}
+              <div class="quiz-title">小測驗</div>
+              <div class="quiz-score-pill" id="quizScoreBadge">${earned}/${quizzes.length} ★</div>
+            </div>
+            <div class="quiz-questions">${qHtml}</div>
+          </section>
+        `;
+      }
+
+      // Render Main Content
+      function renderMain(items) {
+        const main = document.getElementById("mainCol");
+        const mod = MODULES.find(m => m.key === state.moduleKey);
+
+        if (!items.length) {
+          main.innerHTML = `
+            <div class="card empty-box">
+              <div style="font-size:38px;margin-bottom:8px;">📚</div>
+              <div>暫時未搵到符合條件嘅學習內容</div>
+              <div style="font-size:14px;margin-top:6px;">試吓切換去「小一」或者放入完整版嘅 <b>data-${mod.key}.js</b> 資料庫檔案。</div>
+            </div>
+          `;
+          return;
+        }
+
+        let currentIndex = items.findIndex(it => it.id === state.selectedId);
+        if (currentIndex < 0) {
+          currentIndex = 0;
+          state.selectedId = items[0].id;
+        }
+        const item = items[currentIndex];
+        const prevItem = currentIndex > 0 ? items[currentIndex - 1] : null;
+        const nextItem = currentIndex < items.length - 1 ? items[currentIndex + 1] : null;
+
+        let html = "";
+
+        if (mod.key === "history") {
+          const allDynasties = DATA.history || [];
+          html += `
+            <section class="card">
+              <div class="card-header-line">
+                <span class="tag-pill">中國歷史故事</span>
+                <h1 class="hero-title">${esc(item.title)}</h1>
+                <span class="hero-meta">${esc(item.period || "")}</span>
+              </div>
+              <div class="dashed-box">
+                <div class="dynasty-pills">
+                  ${allDynasties.map(d => `
+                    <button type="button" class="dyn-chip ${d.id === item.id ? "active" : ""}" data-jump-id="${esc(d.id)}">
+                      ${esc(d.shortName || d.title)}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </section>
+
+            <section class="card meaning-card">
+              <div class="meaning-left">
+                <span class="yellow-pill">朝代概要</span>
+                <p class="meaning-text">${esc(item.summary)}</p>
+              </div>
+              <div class="mini-tts-group">
+                <button type="button" class="btn-tts-sm" data-tts-id="sum-yue" data-tts-lang="yue" data-tts-text="${esc(item.summary)}">🔊 粵</button>
+                <button type="button" class="btn-tts-sm" data-tts-id="sum-pth" data-tts-lang="pth" data-tts-text="${esc(item.summary)}">🔊 普</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="audio-row">
+                <button type="button" class="btn-tts yue" data-tts-id="story-yue" data-tts-lang="yue" data-tts-text="${esc(item.story)}">🔊 播放故事 (粵)</button>
+                <button type="button" class="btn-tts pth" data-tts-id="story-pth" data-tts-lang="pth" data-tts-text="${esc(item.story)}">🔊 播放故事 (普)</button>
+                ${renderSpeedControls()}
+              </div>
+              <p class="story-paragraph">${esc(item.story)}</p>
+            </section>
+          `;
+
+          if (Array.isArray(item.figures) && item.figures.length) {
+            html += `
+              <section class="card">
+                <h2 class="section-heading">重點人物</h2>
+                <div class="figures-grid">
+                  ${item.figures.map((f, fi) => `
+                    <article class="figure-card">
+                      <div class="figure-portrait">${renderFigurePortrait(f)}</div>
+                      <div class="figure-info">
+                        <div class="figure-name">${esc(f.name)}</div>
+                        <div class="figure-role">${esc(f.role)}</div>
+                        <p class="figure-bio">${esc(f.bio)}</p>
+                        <div class="figure-tts">
+                          <button type="button" class="btn-tts-sm" data-tts-id="fig-${fi}-yue" data-tts-lang="yue" data-tts-text="${esc(f.name + '，' + f.role + '。' + f.bio)}">🔊 粵</button>
+                          <button type="button" class="btn-tts-sm" data-tts-id="fig-${fi}-pth" data-tts-lang="pth" data-tts-text="${esc(f.name + '，' + f.role + '。' + f.bio)}">🔊 普</button>
+                        </div>
+                      </div>
+                    </article>
+                  `).join("")}
+                </div>
+                <div class="figures-note">人物插畫卡片由系統內建繪製，離線瀏覽亦不會破圖。</div>
+              </section>
+            `;
+          }
+
+          if (item.reflection) {
+            html += `
+              <section class="card meaning-card">
+                <div class="meaning-left">
+                  <span class="yellow-pill">今日啟示</span>
+                  <p class="meaning-text">${esc(item.reflection)}</p>
+                </div>
+                <div class="mini-tts-group">
+                  <button type="button" class="btn-tts-sm" data-tts-id="ref-yue" data-tts-lang="yue" data-tts-text="${esc(item.reflection)}">🔊 粵</button>
+                  <button type="button" class="btn-tts-sm" data-tts-id="ref-pth" data-tts-lang="pth" data-tts-text="${esc(item.reflection)}">🔊 普</button>
+                </div>
+              </section>
+            `;
+          }
+        } else {
+          // Classic modules (唐詩 / 三字經 / 弟子規 / 百家姓 / 千字文)
+          const displayTitle = mod.key === "tangshi" ? `《${item.title}》` : item.title;
+          const readText = item.author ? `${item.title}，${item.author}。${item.text}` : `${item.text}`;
+
+          html += `
+            <section class="card">
+              <div class="card-header-line">
+                <span class="tag-pill">${esc(item.tag || mod.name)}</span>
+                <h1 class="hero-title">${esc(displayTitle)}</h1>
+                ${item.author ? `<span class="hero-meta">作者：${esc(item.author)}</span>` : ""}
+              </div>
+              <div class="audio-row">
+                <button type="button" class="btn-tts yue" data-tts-id="orig-yue" data-tts-lang="yue" data-tts-text="${esc(readText)}">🔊 ${mod.readLabel} (粵)</button>
+                <button type="button" class="btn-tts pth" data-tts-id="orig-pth" data-tts-lang="pth" data-tts-text="${esc(readText)}">🔊 ${mod.readLabel} (普)</button>
+              </div>
+              <div class="dashed-box">
+                <div class="classic-text">${esc(item.text)}</div>
+              </div>
+            </section>
+
+            <section class="card meaning-card">
+              <div class="meaning-left">
+                <span class="yellow-pill">意思</span>
+                <p class="meaning-text">${esc(item.meaning)}</p>
+              </div>
+              <div class="mini-tts-group">
+                <button type="button" class="btn-tts-sm" data-tts-id="mean-yue" data-tts-lang="yue" data-tts-text="${esc(item.meaning)}">🔊 粵</button>
+                <button type="button" class="btn-tts-sm" data-tts-id="mean-pth" data-tts-lang="pth" data-tts-text="${esc(item.meaning)}">🔊 普</button>
+              </div>
+            </section>
+
+            <section class="card story-split">
+              <div class="story-body">
+                <div class="audio-row">
+                  <button type="button" class="btn-tts yue" data-tts-id="story-yue" data-tts-lang="yue" data-tts-text="${esc(item.story)}">🔊 播放故事 (粵)</button>
+                  <button type="button" class="btn-tts pth" data-tts-id="story-pth" data-tts-lang="pth" data-tts-text="${esc(item.story)}">🔊 播放故事 (普)</button>
+                  ${renderSpeedControls()}
+                </div>
+                <p class="story-paragraph">${esc(item.story)}</p>
+              </div>
+              <div class="story-art">
+                ${renderSceneSVG(item.scene, item.title)}
+              </div>
+            </section>
+          `;
+        }
+
+        html += renderQuizCard(item);
+
+        html += `
+          <div class="bottom-nav">
+            <button type="button" class="nav-step-btn" id="prevStepBtn" ${prevItem ? "" : "disabled"}>
+              ← 上一個${prevItem ? "：" + esc(prevItem.title) : ""}
+            </button>
+            <button type="button" class="nav-step-btn primary" id="nextStepBtn" ${nextItem ? "" : "disabled"}>
+              下一個${nextItem ? "：" + esc(nextItem.title) : ""} →
+            </button>
+          </div>
+        `;
+
+        main.innerHTML = html;
+
+        // Bind TTS buttons
+        main.querySelectorAll("[data-tts-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            speakText(btn.dataset.ttsText, btn.dataset.ttsLang, btn.dataset.ttsId);
+          });
+        });
+
+        // Bind Speed buttons
+        main.querySelectorAll("[data-speed]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.speed = btn.dataset.speed;
+            main.querySelectorAll("[data-speed]").forEach(b => b.classList.toggle("active", b.dataset.speed === state.speed));
+          });
+        });
+
+        // Bind Dynasty quick-jump chips
+        main.querySelectorAll("[data-jump-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            stopSpeech();
+            state.selectedId = btn.dataset.jumpId;
+            renderAll();
+          });
+        });
+
+        // Bind Quiz Options
+        main.querySelectorAll(".opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qi = Number(btn.dataset.qi);
+            const oi = Number(btn.dataset.oi);
+            const q = item.quiz[qi];
+            const qBox = btn.closest(".q-box");
+            const fb = qBox.querySelector(`#fb-${qi}`);
+
+            qBox.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("wrong"));
+            if (oi === q.answer) {
+              btn.classList.add("correct");
+              fb.className = "q-feedback show ok";
+              fb.textContent = `✅ 答啱啦！${q.explain || ""}`;
+              markQuestionSolved(item.id, qi);
+              const badge = document.getElementById("quizScoreBadge");
+              if (badge) badge.textContent = `${getItemStars(item.id)}/${item.quiz.length} ★`;
+              renderSidebar(items);
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "q-feedback show no";
+              fb.textContent = "💡 再諗一諗呀，你可以再撳多次試試！";
+            }
+          });
+        });
+
+        // Bind Prev/Next buttons
+        if (prevItem) {
+          document.getElementById("prevStepBtn").addEventListener("click", () => {
+            stopSpeech();
+            state.selectedId = prevItem.id;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        if (nextItem) {
+          document.getElementById("nextStepBtn").addEventListener("click", () => {
+            stopSpeech();
+            state.selectedId = nextItem.id;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+      }
+
+      // Render Leaderboard Modal
+      function openRankModal() {
+        const players = Object.keys(store.players);
+        if (!players.includes(state.playerName)) {
+          getPlayerRecord(state.playerName);
+        }
+        const rows = Object.entries(store.players)
+          .map(([name, rec]) => {
+            let stars = 0;
+            Object.values(rec.answers || {}).forEach(qMap => {
+              stars += Object.values(qMap).filter(Boolean).length;
+            });
+            return { name, stars };
+          })
+          .sort((a, b) => b.stars - a.stars);
+
+        const ext = window.APP_DATA || {};
+        const statusItems = [
+          { label: "唐詩", count: DATA.tangshi.length, loaded: Boolean(ext.tangshi && ext.tangshi.length) },
+          { label: "三字經", count: DATA.sanzijing.length, loaded: Boolean(ext.sanzijing && ext.sanzijing.length) },
+          { label: "弟子規", count: DATA.dizigui.length, loaded: Boolean(ext.dizigui && ext.dizigui.length) },
+          { label: "百家姓", count: DATA.baijiaxing.length, loaded: Boolean(ext.baijiaxing && ext.baijiaxing.length) },
+          { label: "千字文", count: DATA.qianziwen.length, loaded: Boolean(ext.qianziwen && ext.qianziwen.length) },
+          { label: "歷史故事", count: DATA.history.length, loaded: Boolean((ext.historyPart1 && ext.historyPart1.length) || (ext.historyPart2 && ext.historyPart2.length)) }
+        ];
+
+        const medals = ["🥇", "🥈", "🥉"];
+        document.getElementById("rankContent").innerHTML = `
+          <table class="rank-table">
+            <thead>
+              <tr><th>名次</th><th>名字</th><th>獲得星星</th></tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, i) => `
+                <tr style="${r.name === state.playerName ? "background:#fff7d6;font-weight:900;" : ""}">
+                  <td>${medals[i] || (i + 1)}</td>
+                  <td>${esc(r.name)}${r.name === state.playerName ? "（目前）" : ""}</td>
+                  <td>${r.stars} ★</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+
+          <div style="font-size:14px;font-weight:800;margin-bottom:6px;">📦 資料庫載入狀態</div>
+          <div class="status-grid">
+            ${statusItems.map(s => `
+              <div class="status-chip">
+                <span>${s.label}</span>
+                <span style="color:${s.loaded ? "#1b8a4b" : "#867e96"};">${s.count} 篇${s.loaded ? " ✓" : "（示範）"}</span>
+              </div>
+            `).join("")}
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:12px;">
+            提示：更改右上角「我的名字」可為不同小朋友分開記錄星星進度（儲存在本機瀏覽器內）。
+          </p>
+        `;
+        document.getElementById("rankModal").classList.add("open");
+      }
+
+      function renderAll() {
+        const mod = MODULES.find(m => m.key === state.moduleKey) || MODULES[0];
+        applyTheme(mod);
+        renderHeader();
+        const items = getCurrentItems();
+        if (!items.some(it => it.id === state.selectedId)) {
+          state.selectedId = items.length ? items[0].id : null;
+        }
+        renderSidebar(items);
+        renderMain(items);
+      }
+
+      // Bind static controls
+      const nameInput = document.getElementById("playerNameInput");
+      nameInput.value = state.playerName;
+      nameInput.addEventListener("change", () => {
+        const val = nameInput.value.trim() || "小朋友";
+        state.playerName = val;
+        nameInput.value = val;
+        store.currentPlayer = val;
+        getPlayerRecord(val);
+        saveStore();
+        renderAll();
+        showToast(`已切換學習紀錄：${val}`);
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        state.selectedId = null;
+        renderAll();
+      });
+
+      document.getElementById("rankBtn").addEventListener("click", openRankModal);
+      document.getElementById("closeRankBtn").addEventListener("click", () => {
+        document.getElementById("rankModal").classList.remove("open");
+      });
+      document.getElementById("rankModal").addEventListener("click", (e) => {
+        if (e.target.id === "rankModal") e.target.classList.remove("open");
+      });
+      document.getElementById("brandHome").addEventListener("click", () => {
+        stopSpeech();
+        state.moduleKey = "tangshi";
+        state.grade = 1;
+        state.search = "";
+        document.getElementById("searchInput").value = "";
+        state.selectedId = null;
+        renderAll();
+      });
+
+      // Boot
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
