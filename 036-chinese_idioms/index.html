@@ -391,6 +391,12 @@ h2.sec{margin:22px 0 4px;font-size:22px}
 .lv-banner{border-radius:16px;padding:10px 14px;margin:8px 0 4px;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .qz-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:10px 0}
 
+.qz-lvdone-box{background:linear-gradient(135deg,#E8F5E9,#E3F2FD);border:3px solid #43A047;border-radius:16px;padding:10px 14px;margin:10px auto;max-width:520px;font-weight:800;color:#1B5E20}
+.next-rec{background:#FFFDF6;border:2.5px solid var(--line);border-radius:16px;padding:10px 14px;margin:12px auto 4px;max-width:520px;text-align:left}
+.next-rec .nr-top{font-size:13px;font-weight:800;color:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.next-rec .nr-main{font-size:19px;font-weight:900;margin:4px 0 2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.next-rec .nr-sub{font-size:14px;color:var(--soft);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -17773,10 +17779,32 @@ function curUserLv() {
   }
   return 6;
 }
+/* 永久分級獨立編號表（L1-001 ～ L6-066）：舊成語編號永久固定，日後擴充至 1,000+ 個成語時，新詞會自動順排喺所屬級數最尾，絕不打亂原有編號 */
+const IDIOM_CODE = {"shouzhu":"L1-001","huashe":"L2-001","wangyang":"L1-002","yaner":"L2-002","kezhou":"L2-003","bamiao":"L1-003","maodun":"L2-004","duiniu":"L1-004","zhengren":"L5-001","nanyuan":"L3-001","handan":"L5-002","dongshi":"L5-003","maidu":"L6-001","qiren":"L4-001","mangren":"L1-005","zhaosan":"L2-005","yilin":"L4-002","yiye":"L4-003","hulun":"L5-004","yelang":"L3-002","jingdi":"L1-006","zuojing":"L1-007","hujia":"L2-006","yuanmu":"L6-002","tangbi":"L5-005","toushu":"L6-003","yubang":"L5-006","tanglang":"L5-007","qianlv":"L6-004","yixin":"L1-008","sanxin":"L1-009","qishang":"L1-010","qizui":"L1-011","luanqi":"L1-012","simian":"L1-013","wuyan":"L1-014","wuguang":"L1-015","jiuniu":"L2-007","jiusi":"L2-008","shiquan":"L1-016","yigan":"L1-017","wanzhong":"L2-009","banjin":"L2-010","yiwu":"L1-018","yiju":"L2-011","yijian":"L3-003","qianjun":"L3-004","baifa":"L1-019","yinuo":"L3-005","yishi":"L2-012","duyi":"L1-020","sanyan":"L2-013","wuhua":"L2-014","qianjun2":"L2-015","qianfang":"L2-016","liangbai":"L3-006","yisi":"L3-007","yimao":"L2-017","yichen":"L3-008","xinbu":"L2-018","quanshen":"L2-019","mubu":"L2-020","shoumang":"L1-021","zuoli":"L1-022","xinggao":"L1-023","chuitou":"L2-021","xinxi":"L2-022","xinhua":"L1-024","tixin":"L2-023","danzhan":"L3-009","huangran":"L2-024","pobu":"L2-025","yiyi":"L2-026","xichu":"L2-027","tixiao":"L4-004","ruowu":"L3-010","ziyan":"L1-025","mianhong":"L1-026","zhangkou":"L3-011","mudeng":"L2-028","meifei":"L2-029","huantian":"L1-027","choumei":"L1-028","xingzhi":"L3-012","yiran":"L4-005","nuqi":"L1-029","kuxiao":"L2-030","qingbu":"L3-013","wuyou":"L1-030","ziyou":"L1-031","wuju":"L2-031","xiaoyao":"L3-014","jinjin":"L2-032","weitong":"L5-008","jibu":"L2-033","congrong":"L4-006","mantiao":"L4-007","banxin":"L2-034","duri":"L3-015","yanming":"L2-035","maogu":"L4-008","wangchuan":"L5-009","xinkuang":"L3-016","rushi":"L4-009","shencai":"L4-010","youran":"L4-011","lili":"L3-017","liulian":"L3-018","cimei":"L4-012","jingshen":"L3-019","rongguang":"L4-013","jiongjiong":"L4-014","angshou":"L3-020","xiaozhu":"L2-036","meikai":"L1-032","wujing":"L2-037","zhumu":"L2-038","shouwu":"L2-039","hanliu":"L3-021","dahan":"L3-022","qichuan":"L2-040","jinpi":"L2-041","dabu":"L2-042","nieshou":"L5-010","dongzhang":"L1-033","mubuxie":"L4-015","chuixian":"L4-016","tante":"L5-011","xinji":"L2-043","jinghuang":"L2-044","xiukui":"L3-023","zhuihui":"L3-024","daoge":"L3-025","menmen":"L1-034","nuhuo":"L2-045","dashi":"L2-046","xiji":"L2-047","baigan":"L4-017","lebuke":"L4-018","aibu":"L1-035","nanyi":"L2-048","niannian":"L2-049","tianlun":"L3-026","renjun":"L4-019","renshan":"L1-036","xiangche":"L3-027","zhener":"L2-050","yaque":"L1-037","wanlai":"L6-005","rensheng":"L4-020","menting":"L5-012","cheshui":"L2-051","xixi":"L5-013","luoyi":"L5-014","chuanliu":"L3-028","fenzhi":"L6-006","jiezhong":"L5-015","fengyong":"L3-029","yiyong":"L2-052","yihongsan":"L3-030","yihongqi":"L4-021","yuyin":"L6-007","nairen":"L5-016","huiwei":"L3-031","menke":"L6-008","wanjia":"L2-053","yeshen":"L1-038","huansheng":"L1-039","zhangdeng":"L3-032","rehuo":"L2-054","shuixie":"L4-022","zuowu":"L3-033","zhangsheng":"L1-040","linlang":"L4-023","yingyou":"L2-055","beigong":"L3-034","yegong":"L2-056","lanyu":"L3-035","hualong":"L2-057","zhilu":"L3-036","sanren":"L2-058","jinggong":"L5-017","wangmei":"L3-037","huabing":"L2-059","banmen":"L4-024","antu":"L6-009","zhishang":"L3-038","mingluo":"L4-025","huangliang":"L5-018","tianyi":"L3-039","yumu":"L3-040","nongqiao":"L4-026","yiming":"L3-041","caochuan":"L3-042","jinyu":"L5-019","bole":"L4-027","mingfu":"L3-043","zhenping":"L3-044","zhenxiang":"L2-060","mingbufu":"L4-028","xuyou":"L5-020","quwei":"L5-021","mingbian":"L3-045","mozhen":"L2-061","bantu":"L1-041","wenji":"L3-046","yugong":"L1-042","mengmu":"L2-062","zaobi":"L3-047","nangying":"L4-029","chengmen":"L4-030","weibian":"L5-022","shoubu":"L4-031","shuidi":"L2-063","shuneng":"L1-043","zhuanxin":"L1-044","yipu":"L5-023","feiqin":"L3-048","chizhi":"L3-049","qieer":"L4-032","youzhi":"L2-064","jingyi":"L3-050","xuewu":"L3-051","jujing":"L2-065","jinxin":"L1-045","quanli":"L1-046","jianchi":"L1-047","yeyi":"L4-033","tongxiao":"L3-052","zhengfen":"L2-066","zhizheng":"L5-024","kuxin":"L6-010","jingwei":"L3-053","xuanliang":"L5-025","dongshan":"L3-054","laodang":"L4-034","xunxu":"L3-055","zaijie":"L3-056","baizhe":"L4-035","bugan":"L3-057","kujin":"L3-058","pojian":"L3-059","pijing":"L5-026","tiandao":"L4-036","bailian":"L4-037","zhifeng":"L6-011","jianku":"L6-012","nizhui":"L1-048","zhengxian":"L2-067","gongkui":"L5-027","jiaota":"L1-049","riji":"L2-068","yicu":"L5-028","yingnan":"L2-069","juantu":"L4-038","buwang":"L3-060","lubai":"L5-029","houlai":"L3-061","saiweng":"L2-070","xiongzhu":"L3-062","weiyu":"L3-063","juan":"L4-039","qutu":"L6-013","fangwei":"L5-030","qianche":"L4-040","linke":"L4-041","huiji":"L5-031","duizheng":"L2-071","juyi":"L3-064","wengu":"L3-065","buchi":"L4-042","qingchu":"L3-066","guamu":"L3-067","daqi":"L4-043","lebu":"L4-044","chunwang":"L5-032","yiyezhi":"L4-045","beishui":"L4-046","cuxin":"L1-050","xiaoxin":"L1-051","cuzhi":"L3-068","deguo":"L3-069","shier":"L3-070","tinger":"L4-047","shushi":"L4-048","fuyan":"L5-033","benmo":"L5-034","sheben":"L5-035","zouma":"L3-071","tuoni":"L3-072","qiji":"L6-014","guatian":"L6-015","huadi":"L6-016","jingjing":"L2-072","anbu":"L3-073","yingren":"L4-049","huoran":"L3-074","jieran":"L4-050","tianrang":"L5-036","juzu":"L4-051","weibu":"L3-075","liangli":"L2-073","jianwei":"L6-017","houji":"L5-037","dakai":"L1-052","mubuxia":"L4-052","shiban":"L3-076","shibei":"L3-077","yinxiao":"L2-074","mingcha":"L5-038","gufang":"L5-039","gangbi":"L6-018","chaqiang":"L6-019","buyiweiran":"L4-053","buyiweiyi":"L4-054","zizhi":"L4-055","sanxing":"L6-020","fangong":"L6-021","fanqiu":"L6-022","fanpu":"L6-023","jianting":"L6-024","guci":"L5-040","tashan":"L6-025","jianshou":"L6-026","kongrong":"L1-053","fujing":"L4-056","wanbi":"L3-078","dagong":"L2-075","tiemian":"L3-079","liangxiu":"L4-057","ximu":"L5-041","yaner2":"L2-076","xuezhong":"L2-077","jinshang":"L3-080","jushou":"L1-054","zhuren":"L1-055","shijin":"L2-078","yifan":"L5-042","zunshi":"L2-079","tuiji":"L4-058","yide":"L4-059","huannan":"L3-081","tongzhou":"L3-082","shouwang":"L3-083","guangming":"L1-056","tangtang":"L2-080","leiluo":"L4-060","toutou":"L1-057","guigui":"L2-081","jiagong":"L5-043","sunren":"L2-082","leyu":"L1-058","jianyi":"L2-083","jiansi":"L2-084","xiushou":"L3-084","gean":"L4-061","xingzai":"L3-085","luojing":"L4-062","yinshui":"L3-086","zhien":"L3-087","enjiang":"L3-088","wangen":"L3-089","guohe":"L3-090","xiemo":"L5-044","niaojin":"L5-045","gongxiang":"L6-027","yuezu":"L6-028","toutao":"L6-029","wobing":"L6-030","wangkai":"L6-031","luoluo":"L4-063","binbin":"L4-064","wuwei":"L3-091","heai":"L1-059","mingji":"L2-085","ganji":"L1-060","xiangqin":"L1-061","titie":"L3-092","xuhan":"L4-065","buci":"L3-093","renlao":"L3-094","sheshen":"L4-066","tingshen":"L3-095","pingyi":"L2-086","wenwen":"L5-046","xuhuai":"L5-047","bubei":"L6-032","gangzheng":"L5-048","jinjinji":"L2-087","yibu":"L4-067","tuisan":"L3-096","zhishou":"L6-033","xuanhu":"L6-034","xinglin":"L6-035","jiangxin":"L2-088","koushi":"L1-062","xinkou":"L2-089","biaoli":"L3-097","yangfeng":"L5-049","liangmian":"L3-098","koumi":"L5-050","xiaoli":"L3-099","fokou":"L6-036","yanren":"L4-068","longxu":"L3-100","shishi":"L3-101","yanwu":"L2-090","xuyu":"L6-037","zhenxin":"L1-063","xuqing":"L1-064","biaolibu":"L3-102","yanxing":"L2-091","bieyou":"L4-069","menxin":"L4-070","guomu":"L1-065","bowen":"L4-071","buqiu":"L4-072","ronghui":"L4-073","chulei":"L5-051","zhencai":"L3-103","buxue":"L3-104","caishu":"L3-105","boda":"L4-074","decai":"L3-106","pinxue":"L1-066","erru":"L4-075","yizhi":"L2-092","yiqiao":"L3-107","yiwusuo":"L2-093","luezhi":"L2-094","chuleibc":"L5-052","heli":"L4-076","chezai":"L6-038","fengmao":"L5-053","tuoying":"L3-108","minglie":"L3-109","zhuigen":"L2-095","chousi":"L5-054","ruji":"L3-110","maose":"L4-077","shouyi":"L4-078","huoyi":"L2-096","kaijuan":"L3-111","bogu":"L5-055","xueyi":"L3-112","shenru":"L4-079","wangchen":"L5-056","zhixing":"L5-057","zhuiben":"L6-039","gewu":"L6-040","huafan":"L4-080","xunxun":"L5-058","jiaoxue":"L4-081","buyue":"L2-097","zhongzhi":"L3-113","qixin":"L1-067","jisi":"L4-082","gebien":"L4-083","fendao":"L5-059","zhitong":"L3-114","qingtou":"L4-084","yijianru":"L3-115","xingying":"L1-068","xingdan":"L2-098","gukuling":"L4-085","wuyi":"L2-099","yikou":"L1-069","geshu":"L3-116","xiangde":"L5-060","xingxing":"L6-041","pojing":"L4-086","gaoshan":"L5-061","guanbao":"L6-042","ruyu":"L3-117","ruhu":"L3-118","xiangfu":"L3-119","tonggan":"L2-100","bingjia":"L5-062","qingtong":"L3-120","bingshi":"L5-063","tongli":"L2-101","qunce":"L4-087","yipai":"L3-121","zhiqu":"L4-088","bumou":"L4-089","rongru":"L5-064","gege":"L3-122","yipan":"L2-102","guangyin":"L1-070","riyue":"L2-103","yike":"L3-123","cuotuo":"L5-065","xudu":"L3-124","rixin":"L2-104","jinfei":"L4-090","jinshi":"L6-043","duijiu":"L6-044","buzhi":"L1-071","zhuanyan":"L1-072","tanzhi":"L3-125","huanran":"L2-105","shunxi":"L3-126","shiguo":"L4-091","wuhuan":"L5-066","shaozong":"L5-067","yushi":"L3-127","jiuer":"L2-106","jingjiu":"L4-092","ermu":"L3-128","yuanyuan":"L4-093","xinhuo":"L3-129","tuichen":"L5-068","wuji":"L5-069","bupo":"L5-070","woxin":"L3-130","pofu":"L4-094","beishuiz":"L4-095","simian2":"L3-131","caomu":"L4-096","yigu":"L3-132","tuibi":"L5-071","weiwei":"L5-072","maosui":"L4-097","sangu":"L2-107","shiru":"L3-133","toubi":"L5-073","buru":"L4-098","xianfa":"L4-099","chuqi":"L4-100","zhiji":"L3-134","jingzhong":"L2-108","jugong":"L5-074","jiegan":"L5-075","laoma":"L2-109","fengsheng":"L5-076","jiazhi":"L4-101","shijun":"L4-102","qigu":"L4-103","chuchu":"L4-104","tuqiong":"L6-045","yuefa":"L4-105","dandao":"L5-077","qiqin":"L4-106","guagu":"L5-078","zhenge":"L6-046","huangpao":"L6-047","shichu":"L5-079","houfa":"L5-080","hezong":"L6-048","rumu":"L4-107","yizi":"L3-135","luoyang":"L5-081","qibu":"L3-136","caigao":"L3-137","xuefu":"L3-138","jianglang":"L4-108","yaowen":"L4-109","chukou":"L2-110","miaobi":"L2-111","yanjian":"L5-082","duida":"L2-112","kouruo":"L4-110","taotao":"L3-139","yuzhong":"L3-140","paozhuan":"L4-111","yinren":"L3-141","xuxu":"L3-142","yizishi":"L6-049","wenyi":"L5-083","gouwei":"L6-050","ouxin":"L5-084","fanfu":"L4-112","qianchui":"L4-113","ganren":"L4-114","xinxian":"L3-143","ledao":"L4-115","biechu":"L3-144","zanbu":"L2-113","yizhen":"L3-145","yiyu":"L5-085","weiweidao":"L5-086","nengyan":"L3-146","wuxie":"L5-087","zizhen":"L6-051","wensi":"L3-147","yiqi":"L3-148","yueran":"L3-149","kuaizhi":"L5-088","faren":"L5-089","tanwei":"L5-090","huanhuan":"L4-116","quwu":"L6-052","tianma":"L3-150","hushuo":"L1-073","xinkoukh":"L2-114","tianhua":"L3-151","chenmo":"L2-115","kaimen":"L1-074","chuyan":"L5-091","kukou":"L3-152","kouzhu":"L6-053","gegong":"L5-092","jiaotou":"L1-075","qieqie":"L2-116","gaotan":"L4-117","kankan":"L5-093","yakou":"L2-117","liqu":"L4-118","lizhi":"L3-153","yizheng":"L5-094","zhenzhen":"L4-119","chenci":"L5-095","laosheng":"L4-120","feifu":"L5-096","youzhong":"L5-097","yanbu":"L5-098","xier":"L3-154","huisheng":"L3-155","huoling":"L3-156","zhijie":"L2-118","duoduo":"L6-054","zhiyan":"L5-099","ziyuan":"L4-121","qiangci":"L3-157","tuntun":"L1-076","yuwu":"L3-158","yanzhi":"L6-055","zuoyou":"L1-077","jintui":"L1-078","jintuiwg":"L5-100","qihu":"L4-122","shushou":"L3-159","yichou":"L4-123","wukenai":"L2-119","pobude":"L3-160","huobudan":"L4-124","xueshang":"L2-120","huoshang":"L1-079","fuzhi":"L6-056","jiren":"L5-101","fengxiong":"L3-161","zhuanwei":"L3-162","huaxian":"L3-163","anran":"L2-121","pingan":"L1-080","yifanfs":"L1-081","shunshui":"L3-164","nishui":"L3-165","pozai":"L5-102","shanqiong":"L4-125","liuan":"L2-122","juechu":"L4-126","jiaotoulan":"L4-127","weizai":"L4-128","jiji":"L5-103","shoudang":"L5-104","kuafu":"L2-123","nvwa":"L2-124","houyi":"L2-125","kaitian":"L3-166","shiwai":"L3-167","paoding":"L5-105","youren":"L5-106","baxian":"L2-126","jieze":"L5-107","canghai":"L5-108","daiji":"L4-129","yiri":"L3-168","baihua":"L2-127","chunfeng":"L4-130","fenghe":"L1-082","bingtian":"L1-083","shanming":"L2-128","tianfan":"L3-169","wangyang2":"L6-057","qiaoduo":"L4-131","dianshi":"L3-170","tanhua":"L4-132","jingtao":"L3-171","botao":"L3-172","fengping":"L1-084","haikuo":"L2-129","tianchang":"L1-085","shuiluo":"L2-130","shuidao":"L3-173","niaoyu":"L1-086","chunnuan":"L1-087","wanzi":"L2-131","lieri":"L2-132","qiugao":"L2-133","luoye":"L1-088","tianhan":"L1-089","qingkong":"L1-090","wuyun":"L1-091","qingpen":"L1-092","dianshan":"L1-093","lvshu":"L2-134","shuiqing":"L1-094","shengji":"L2-135","meibu":"L3-174","guse":"L2-136","jinbi":"L2-137","liuguang":"L5-109","meilun":"L5-110","shanqing":"L1-095","huguang":"L2-138","shuitian":"L2-139","bolan":"L4-133","haohan":"L6-058","xingluo":"L5-111","yuyu":"L5-112","yinzhuang":"L6-059","linwei":"L2-140","yijing":"L4-134","yiyi2":"L4-135","anbing":"L4-136","jingguan":"L4-137","siji":"L5-113","taoguang":"L6-060","budong":"L4-138","chubian":"L4-139","wenru":"L2-141","mantian":"L3-175","chenhuo":"L3-176","shengdong":"L3-177","wuzhong":"L2-142","andu":"L5-114","lidai":"L6-061","shunshou":"L2-143","dacao":"L2-144","diaohu":"L4-140","yuqin":"L5-115","qinzei":"L4-141","fudi":"L5-116","hunshui":"L3-178","jinchan":"L4-142","guanmen":"L2-145","yuanjiao":"L6-062","jiadao":"L6-063","touliang":"L5-117","zhisang":"L5-118","shangwu":"L6-064","shushang":"L6-065","fanke":"L4-143","zouwei":"L2-146","jiedao":"L3-179","yunchou":"L5-119","shenmou":"L4-144","juzhong":"L6-066","tairan":"L5-120","lingji":"L1-096","liwan":"L5-121","linweiju":"L4-145","dangji":"L4-146","yourou":"L3-180","youde":"L5-122","gaixian":"L5-123","lingqi":"L4-147","zhuangshi":"L5-124","yihua":"L4-148"};
 const IDS = [], BYID = {};
 function initData() {
   const ORD = {}; CHAPTERS.forEach(c => ORD[c.id] = c.ord); IDIOMS.forEach(d => { if (ORD[d.ch] == null) console.warn('冇章', d.id); }); IDIOMS.sort((a, b) => ORD[a.ch] - ORD[b.ch]);
-  IDIOMS.forEach((d, i) => { d.n = i; if (!d.py && IDIOM_PY[d.id]) d.py = IDIOM_PY[d.id]; d.lv = IDIOM_LV[d.id] || 3; IDS.push(d.id); BYID[d.id] = d; });
+  const maxSeq = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+  IDIOMS.forEach((d, i) => {
+    d.n = i;
+    if (!d.py && IDIOM_PY[d.id]) d.py = IDIOM_PY[d.id];
+    d.lv = d.lv || IDIOM_LV[d.id] || 3;
+    const fc = d.code || IDIOM_CODE[d.id];
+    if (fc) {
+      d.code = fc;
+      const mm = /-(\d+)$/.exec(fc);
+      d.lvSeq = mm ? +mm[1] : 0;
+      if (d.lvSeq > (maxSeq[d.lv] || 0)) maxSeq[d.lv] = d.lvSeq;
+    }
+    IDS.push(d.id); BYID[d.id] = d;
+  });
+  IDIOMS.forEach(d => {
+    if (!d.code) {
+      maxSeq[d.lv] = (maxSeq[d.lv] || 0) + 1;
+      d.lvSeq = maxSeq[d.lv];
+      d.code = `L${d.lv}-${String(d.lvSeq).padStart(3, '0')}`;
+    }
+  });
 }
 const P = id => App.prog.l[id] || (App.prog.l[id] = { st: [0, 0, 0], done: 0, ex: 0, d3: 0 });
 const isDone = id => !!(App.prog.l[id] && App.prog.l[id].done);
@@ -17873,15 +17901,17 @@ SCR.avatar = () => {
 let CATQ = '';
 let CAT_LV = 0; // 0 = 全部級數，1..6 = 指定難度級數
 let CAT_VIEW = 'ch'; // 'ch' = 按 18 主題章節，'lv' = 按 6 級由淺入深
-/* 目錄搜尋：成語、又講、意思、編號、難度級數都搵得到 */
+/* 目錄搜尋：成語、又講、意思、分級編號（L1-001／L1-5）、難度級數都搵得到 */
 function filterCat(v) {
-  const n = String(v || '').trim().replace(/^no\.?\s*/i, '').toLowerCase();
+  let n = String(v || '').trim().replace(/^no\.?\s*/i, '').toLowerCase();
+  const cm = /^l(?:v)?\s*([1-6])\s*[-\s_]?\s*0*(\d+)$/.exec(n);
+  if (cm) n = `l${cm[1]}-${cm[2].padStart(3, '0')}`;
   let hit = 0;
   $$('#scrCatalog .chapter').forEach(sec => {
     let k = 0;
     sec.querySelectorAll('.icard').forEach(c => {
       const ds = (c.dataset.s || '').toLowerCase();
-      const ok = !n || ds.includes(n) || ds.split(' ').pop() === n;
+      const ok = !n || ds.includes(n);
       c.style.display = ok ? '' : 'none';
       if (ok) k++;
     });
@@ -17893,10 +17923,10 @@ function filterCat(v) {
 function catCardHTML(d) {
   const dnn = isDone(d.id), st = stars(d.id), started = st > 0 || (App.prog.l[d.id] && (App.prog.l[d.id].d3 || App.prog.l[d.id].ex));
   const lm = LV_META[d.lv] || LV_META[3];
-  const sData = [d.w, ...(d.alt || []), d.short, `lv${d.lv}`, `lv ${d.lv}`, lm.name, lm.short, lm.grade, d.n + 1].join(' ');
-  return `<button class="icard ${dnn ? 'done' : started ? 'new' : ''}" data-act="openIdiom" data-arg="${d.id}" data-s="${esc(sData)}" aria-label="${esc(d.w)}，${lm.name}">
+  const sData = [d.w, ...(d.alt || []), d.short, d.code, `l${d.lv}-${d.lvSeq}`, `lv${d.lv}`, `lv ${d.lv}`, lm.name, lm.short, lm.grade].join(' ');
+  return `<button class="icard ${dnn ? 'done' : started ? 'new' : ''}" data-act="openIdiom" data-arg="${d.id}" data-s="${esc(sData)}" aria-label="${esc(d.w)}，${d.code}，${lm.name}">
     <span class="tag" ${dnn || started ? '' : 'style="background:#90A4AE"'}>${dnn ? '已完成' : started ? '學緊' : '未學'}</span>
-    <span class="meta-row"><span class="no">No. ${d.n + 1}</span>${lvBadge(d.lv)}</span>
+    <span class="meta-row"><span class="no">${esc(d.code)}</span>${lvBadge(d.lv)}</span>
     <span class="w">${esc(d.w)}</span><span class="m">${esc(d.short)}${d.alt ? `（又講「${esc(d.alt.join('」「'))}」）` : ''}</span>
     <span class="st">${'⭐'.repeat(st)}${'<span style="opacity:.25">⭐</span>'.repeat(3 - st)}</span></button>`;
 }
@@ -17905,7 +17935,7 @@ SCR.catalog = () => {
   const L = learnedCount(), N = IDIOMS.length;
   const curLv = curUserLv(), curM = LV_META[curLv];
   bar({ title: '成語目錄', sub: `已學 ${L}／${N} · 目前主攻 Lv ${curLv} ${curM.short}`, noHome: true });
-  const recPool = CAT_LV ? IDIOMS.filter(d => d.lv === CAT_LV) : IDIOMS.slice().sort((a, b) => a.lv - b.lv || a.n - b.n);
+  const recPool = (CAT_LV ? IDIOMS.filter(d => d.lv === CAT_LV) : IDIOMS.slice()).sort((a, b) => a.lv - b.lv || a.lvSeq - b.lvSeq);
   const nextD = recPool.find(d => !isDone(d.id));
   const lead = nextD
     ? (CAT_LV
@@ -17951,12 +17981,12 @@ SCR.catalog = () => {
       ${CAT_LV ? (() => { const m = LV_META[CAT_LV], s = lvStats(CAT_LV); return `<div class="lv-banner" style="background:${m.bg};border-color:${m.bd};color:${m.c}"><span><b>${m.ic} Lv ${m.lv} ${m.name}（${m.grade}）</b>：${esc(m.desc)}</span><span style="font-weight:900">進度 ${s.done}／${s.total}</span></div>`; })() : ''}
     </div>
 
-    <div class="catq"><input id="catQ" type="search" placeholder="🔍 搵成語／編號／級數（例如 Lv1、萌芽、小一）" aria-label="搵成語、編號或者難度級數" autocomplete="off"></div><p id="catNone" class="muted" style="display:none">搵唔到，試吓打少啲字或者揀返「全部」級數。</p>`;
+    <div class="catq"><input id="catQ" type="search" placeholder="🔍 搵成語／編號／級數（例如 L1-001、L1-5、萌芽）" aria-label="搵成語、編號或者難度級數" autocomplete="off"></div><p id="catNone" class="muted" style="display:none">搵唔到，試吓打少啲字或者揀返「全部」級數。</p>`;
 
   if (CAT_VIEW === 'lv') {
     const showLvs = CAT_LV ? [LV_META[CAT_LV]] : LEVELS;
     showLvs.forEach(m => {
-      const ids = IDIOMS.filter(d => d.lv === m.lv);
+      const ids = IDIOMS.filter(d => d.lv === m.lv).sort((a, b) => a.lvSeq - b.lvSeq);
       if (!ids.length) return;
       const dn = ids.filter(d => isDone(d.id)).length;
       const say = `Lv ${m.lv} ${m.name}，參考${m.grade}。${m.desc}`;
@@ -17964,7 +17994,7 @@ SCR.catalog = () => {
     });
   } else {
     CHAPTERS.forEach(c => {
-      const ids = IDIOMS.filter(d => d.ch === c.id && (!CAT_LV || d.lv === CAT_LV));
+      const ids = IDIOMS.filter(d => d.ch === c.id && (!CAT_LV || d.lv === CAT_LV)).sort((a, b) => a.lv - b.lv || a.lvSeq - b.lvSeq);
       if (!ids.length) return;
       const dn = ids.filter(d => isDone(d.id)).length;
       const say = `${c.name}。${c.desc}`;
@@ -17979,7 +18009,7 @@ SCR.catalog = () => {
 };
 SCR.hub = id => {
   const d = BYID[id]; showScreen('scrHub');
-  bar({ title: d.w, sub: `No. ${d.n + 1}／${IDIOMS.length}`, back: true });
+  bar({ title: d.w, sub: `${d.code} · Lv ${d.lv} ${LV_META[d.lv].short}`, back: true });
   const p = P(id), st = stars(id);
   const lead = `「${d.w}」。左邊「學」聽故事，右邊「練」做練習。`;
   const how = '點攞星：第一粒，聽完故事。第二粒，玩完 3D 同睇完例句。第三粒，練習三題一次過全部答啱。';
@@ -17987,7 +18017,7 @@ SCR.hub = id => {
     <p class="lead">${esc(lead)}${spk(lead)}</p>
     <div class="hubw">${esc(d.w)}</div>
     ${pthBar(d)}
-    <div class="hubj" style="margin:4px 0">${lvBadge(d.lv, true)}</div><div class="hubj">No. ${d.n + 1} · ${esc(CHAPTERS.find(c => c.id === d.ch).name)} · ${isDone(id) ? '✅ 已完成' : '未完成'}</div>${d.alt ? `<div class="hubj">又講：「${esc(d.alt.join('」「'))}」</div>` : ''}
+    <div class="hubj" style="margin:4px 0">${lvBadge(d.lv, true)}</div><div class="hubj">${esc(d.code)} · ${esc(CHAPTERS.find(c => c.id === d.ch).name)} · ${isDone(id) ? '✅ 已完成' : '未完成'}</div>${d.alt ? `<div class="hubj">又講：「${esc(d.alt.join('」「'))}」</div>` : ''}
     <div style="text-align:center;font-size:34px">${'⭐'.repeat(st)}<span style="opacity:.25">${'⭐'.repeat(3 - st)}</span></div>
     <div class="lr">
       <button class="btn main" data-act="learn" data-arg="${id}">📖 學<small>聽故事 → 意思 → 例句</small></button>
@@ -18009,7 +18039,7 @@ SCR.lesson = arg => {
   showScreen('scrLesson');
   if (!L || L.id !== id) L = { id, step: 0, d3done: !!P(id).d3, story: null };
   L.step = step;
-  bar({ title: d.w, sub: `No. ${d.n + 1}／${IDIOMS.length} · Lv ${d.lv} ${LV_META[d.lv].short} · ${STEPS[step].slice(2)}`, back: true });
+  bar({ title: d.w, sub: `${d.code} · Lv ${d.lv} ${LV_META[d.lv].short} · ${STEPS[step].slice(2)}`, back: true });
   const p = P(id);
   const okStep = [p.st[0] || L.step > 0, L.d3done, !!p.ex, isDone(id)];
   $('#scrLesson').innerHTML = `<div class="wrap"><div class="stepper">${STEPS.map((s, i) => `<button data-act="toStep" data-arg="${i}" class="${i === step ? 'cur' : okStep[i] ? 'ok' : ''}">${okStep[i] && i !== step ? '✓ ' : ''}${s}</button>`).join('')}</div><div id="lessonBody"></div></div>`;
@@ -18026,7 +18056,7 @@ function stepStory(d) {
     <div class="card has-spk" id="capCard" style="min-height:64px"><div id="cap" class="storytext" style="font-weight:700">${esc(d.w)}</div>${spk([{ t: lead }])}</div>
     <details id="fullStory"><summary>📖 睇全篇故事（${sents.join('').length} 字）</summary><div class="storytext has-spk" style="position:relative;padding-top:8px">${sents.map((s, i) => `<span class="sen" data-i="${i}">${esc(s)}</span>`).join('')}${spk(sents.map(t => ({ t, role: 'narr' })))}</div><p class="muted">出處：${esc(d.src || '民間故事')}</p></details>`;
   $('#capCard .spk').dataset.say = (() => { const k = 's' + (++sayN); SAY[k] = '__story__'; return k; })();
-  bar({ title: d.w, sub: `No. ${d.n + 1}／${IDIOMS.length} · 故事`, back: true, bot: `<button class="btn ghost" data-act="back">◀ 返回</button><button class="btn main" id="btnNext" data-act="toStep" data-arg="1">下一步：意思 ▶</button>` });
+  bar({ title: d.w, sub: `${d.code} · Lv ${d.lv} ${LV_META[d.lv].short} · 故事`, back: true, bot: `<button class="btn ghost" data-act="back">◀ 返回</button><button class="btn main" id="btnNext" data-act="toStep" data-arg="1">下一步：意思 ▶</button>` });
   const stage = Art.Stage($('#stg'));
   stage.show({ bg: d.story[0].sc.bg, sky: d.story[0].sc.sky, a: [['sign', 400, 330, { t: d.w, s: 2.2, mv: [['pop', 500]] }]] });
   L.story = { stage, cur: -1, d };
@@ -18061,7 +18091,7 @@ function stepMeaning(d) {
     <div class="d3task has-spk ${L.d3done ? 'done' : ''}" id="d3task">${L.d3done ? '✅ 做到喇！' : '👉'} ${esc(m3.task || '撳下面嘅物件。')}${spk(m3.task)}</div>
     <div id="d3box" class="stage3d"><div class="ctl3d"><button data-act="d3reset">🎯 返正面</button></div></div>
     <div id="d3fb" class="muted" style="min-height:24px;margin-top:6px"></div>`;
-  bar({ title: d.w, sub: `No. ${d.n + 1}／${IDIOMS.length} · 意思`, back: true, bot: `<button class="btn ghost" data-act="toStep" data-arg="0">◀ 故事</button><button class="btn main ${L.d3done ? 'pulse' : ''}" id="btnNext" data-act="toStep" data-arg="2" ${L.d3done ? '' : 'disabled'}>${L.d3done ? '下一步：例句 ▶' : '先完成上面任務'}</button>` });
+  bar({ title: d.w, sub: `${d.code} · Lv ${d.lv} ${LV_META[d.lv].short} · 意思`, back: true, bot: `<button class="btn ghost" data-act="toStep" data-arg="0">◀ 故事</button><button class="btn main ${L.d3done ? 'pulse' : ''}" id="btnNext" data-act="toStep" data-arg="2" ${L.d3done ? '' : 'disabled'}>${L.d3done ? '下一步：例句 ▶' : '先完成上面任務'}</button>` });
   Voice.stage([{ t: lead, role: 'teacher' }, { t: d.mean, role: 'teacher' }, { t: m3.task, role: 'teacher' }]);
   mount3D(d);
 }
@@ -18119,7 +18149,7 @@ function stepExamples(d) {
   const mk = (e, i) => { const s = esc(e.s).split(esc(d.w)).join(`<mark>${esc(d.w)}</mark>`); return `<div class="card ex has-spk"><span class="ctx">${i ? '第二句' : '第一句'} · ${esc(e.c)}</span><div class="s">${s}</div><div class="e"><b>呢句講緊：</b>${esc(e.e)}</div>${spk([{ t: e.s }, { t: '呢句講緊：' + e.e }])}</div>`; };
   $('#lessonBody').innerHTML = `<p class="lead">${lead}${spk(lead)}</p>${d.ex.map(mk).join('')}`;
   const p = P(d.id); p.ex = 1; if (p.d3 || L.d3done) p.st[1] = 1; App.save();
-  bar({ title: d.w, sub: `No. ${d.n + 1}／${IDIOMS.length} · 例句`, back: true, bot: `<button class="btn ghost" data-act="toStep" data-arg="1">◀ 意思</button><button class="btn main" data-act="toStep" data-arg="3">下一步：練習 ▶</button>` });
+  bar({ title: d.w, sub: `${d.code} · Lv ${d.lv} ${LV_META[d.lv].short} · 例句`, back: true, bot: `<button class="btn ghost" data-act="toStep" data-arg="1">◀ 意思</button><button class="btn main" data-act="toStep" data-arg="3">下一步：練習 ▶</button>` });
   Voice.stage([{ t: lead, role: 'teacher' }, `第一句，${d.ex[0].c}。`, d.ex[0].s, '呢句講緊：' + d.ex[0].e, `第二句，${d.ex[1].c}。`, d.ex[1].s, '呢句講緊：' + d.ex[1].e]);
 }
 /* ---------- 練習 ---------- */
@@ -18143,7 +18173,7 @@ function buildQs(d) {
 }
 function stepPractice(d) {
   L.qs = buildQs(d); L.qi = 0; L.miss = 0;
-  bar({ title: d.w, sub: `No. ${d.n + 1}／${IDIOMS.length} · 練習`, back: true, bot: `<button class="btn ghost" data-act="toStep" data-arg="2">◀ 例句</button><button class="btn main" id="btnNext" disabled>答啱先可以下一題</button>` });
+  bar({ title: d.w, sub: `${d.code} · Lv ${d.lv} ${LV_META[d.lv].short} · 練習`, back: true, bot: `<button class="btn ghost" data-act="toStep" data-arg="2">◀ 例句</button><button class="btn main" id="btnNext" disabled>答啱先可以下一題</button>` });
   renderQ(d);
 }
 function qSay(q) { const L = 'ABCD'; return [{ t: q.sayQ || q.q.replace(/\n/g, '。'), role: 'teacher' }].concat(q.opts.map((o, i) => ({ t: `${L[i]}，${o.t}`, role: 'teacher' }))); }
@@ -18177,6 +18207,70 @@ function answer(i) {
     Voice.stage([{ t: head, role: 'teacher' }, { t: o.fb, role: 'teacher' }, { t: '再揀過另一個試吓。', role: 'teacher' }]);
   }
 }
+/* 課堂完成後嘅智能推薦：自動跳過已學 ＋ 按瀏覽模式（級數順序／同章先淺後深）無縫銜接 */
+function nextIdiomRec(d, firstDone) {
+  const isLvMode = (CAT_LV > 0 || CAT_VIEW === 'lv');
+  const lvM = LV_META[d.lv] || LV_META[3];
+  const chObj = CHAPTERS.find(c => c.id === d.ch);
+  const lvStat = lvStats(d.lv);
+  const lvRemain = Math.max(0, lvStat.total - lvStat.done);
+  const lvJustDone = !!(firstDone && lvRemain === 0);
+
+  const chItems = IDIOMS.filter(x => x.ch === d.ch);
+  const chRemain = chItems.filter(x => !isDone(x.id)).length;
+  const chJustDone = !!(firstDone && chRemain === 0);
+
+  let nx = null, reason = '', upgradedLv = 0, switchedCh = null;
+
+  if (isLvMode) {
+    // 級數模式：同級內按分級編號順搵下一個未學成語；學完該級即自動升級去下一級
+    const sameLv = IDIOMS.filter(x => x.lv === d.lv).sort((a, b) => a.lvSeq - b.lvSeq);
+    nx = sameLv.find(x => x.lvSeq > d.lvSeq && !isDone(x.id))
+      || sameLv.find(x => x.id !== d.id && !isDone(x.id))
+      || null;
+    if (nx) {
+      reason = `順住級數學（${lvM.ic} Lv ${d.lv} ${lvM.short}）`;
+    } else {
+      const lvOrder = [];
+      for (let lv = d.lv + 1; lv <= 6; lv++) lvOrder.push(lv);
+      for (let lv = 1; lv < d.lv; lv++) lvOrder.push(lv);
+      for (const lv of lvOrder) {
+        const cand = IDIOMS.filter(x => x.lv === lv && !isDone(x.id)).sort((a, b) => a.lvSeq - b.lvSeq)[0];
+        if (cand) {
+          nx = cand;
+          upgradedLv = lv;
+          const nm = LV_META[lv];
+          reason = `升級挑戰 ${nm.ic} Lv ${lv} ${nm.name}（${nm.grade}）`;
+          break;
+        }
+      }
+    }
+  } else {
+    // 主題模式：同一章內「先淺後深」搵下一個未學成語；學完該章自動跳下一章最淺未學成語
+    const chSorted = chItems.slice().sort((a, b) => a.lv - b.lv || a.lvSeq - b.lvSeq);
+    const curIdx = chSorted.findIndex(x => x.id === d.id);
+    nx = chSorted.slice(curIdx + 1).find(x => !isDone(x.id))
+      || chSorted.find(x => x.id !== d.id && !isDone(x.id))
+      || null;
+    if (nx) {
+      reason = `同章由淺入深（${chObj ? chObj.name.split('：')[0] : ''}）`;
+    } else {
+      const ci = CHAPTERS.findIndex(c => c.id === d.ch);
+      const chOrder = CHAPTERS.slice(ci + 1).concat(CHAPTERS.slice(0, Math.max(0, ci)));
+      for (const c of chOrder) {
+        const pool = IDIOMS.filter(x => x.ch === c.id && !isDone(x.id)).sort((a, b) => a.lv - b.lv || a.lvSeq - b.lvSeq);
+        if (pool.length) {
+          nx = pool[0];
+          switchedCh = c;
+          reason = `前往下一章（${c.name.split('：')[0]}）最淺成語`;
+          break;
+        }
+      }
+    }
+  }
+  return { nx, isLvMode, reason, lvRemain, lvJustDone, upgradedLv, chRemain, chJustDone, switchedCh, chObj };
+}
+
 function finishLesson(d) {
   const p = P(d.id);
   const firstDone = !p.done;
@@ -18189,24 +18283,76 @@ function finishLesson(d) {
   if (firstStar3) { lessonPts += 3; ptParts.push('首攞第三粒星 +3'); }
   if (lessonPts > 0) qz.pts = (qz.pts || 0) + lessonPts;
   App.save();
+
   const learnedNow = learnedCount();
   const unlockedTh = firstDone ? STICKER_THEMES.find(th => th.need > 0 && th.need === learnedNow) : null;
   const openBoxes = qzPendingBoxes();
-  const st = stars(d.id); const nx = IDIOMS[d.n + 1];
-  const nmsg = nx ? `下一個係「${nx.w}」。` : '你已經學晒全部成語！';
+  const st = stars(d.id);
+  const rec = nextIdiomRec(d, firstDone);
+  const nx = rec.nx;
+  const curM = LV_META[d.lv] || LV_META[3];
+  const nxM = nx ? (LV_META[nx.lv] || LV_META[3]) : null;
+
+  let milestoneHTML = '', milestoneSay = '';
+  if (rec.lvJustDone) {
+    const upTxt = rec.upgradedLv ? `準備好升級挑戰 Lv ${rec.upgradedLv} ${LV_META[rec.upgradedLv].name}喇！` : '你已經征服晒呢個級數！';
+    milestoneHTML += `<div class="qz-lvdone-box">🎊 恭喜你完成成個 ${curM.ic} Lv ${d.lv} ${curM.name}（${curM.grade}）！<br>${esc(upTxt)}</div>`;
+    milestoneSay = `恭喜你完成成個 Lv ${d.lv} ${curM.name}！${upTxt}`;
+  } else if (!rec.isLvMode && rec.chJustDone && rec.chObj) {
+    const nxtChTxt = rec.switchedCh ? `下一章係「${rec.switchedCh.name}」。` : '';
+    milestoneHTML += `<div class="qz-lvdone-box">🎊 恭喜你學晒成個「${esc(rec.chObj.name)}」！${nxtChTxt ? '<br>' + esc(nxtChTxt) : ''}</div>`;
+    milestoneSay = `恭喜你學晒成個${rec.chObj.name}！${nxtChTxt}`;
+  }
+
+  let countdownTxt = '';
+  if (rec.isLvMode && rec.lvRemain > 0 && rec.lvRemain <= 3) {
+    countdownTxt = `🔥 加油！仲差 ${rec.lvRemain} 個就完成成個 ${curM.ic} Lv ${d.lv} ${curM.name}！`;
+  } else if (!rec.isLvMode && rec.chRemain > 0 && rec.chRemain <= 3 && rec.chObj) {
+    countdownTxt = `🔥 加油！呢一章仲差 ${rec.chRemain} 個就學晒！`;
+  }
+
+  const nmsg = nx
+    ? (rec.upgradedLv
+      ? `升級推薦 ${nxM.name}嘅「${nx.w}」。`
+      : `下一個推薦你學 Lv ${nx.lv} ${nxM.short}嘅「${nx.w}」。`)
+    : '你已經學晒全部 760 個成語，太犀利喇！';
   const ptMsg = lessonPts > 0 ? `額外送你 ${lessonPts} 分挑戰積分！` : '';
   const thMsg = unlockedTh ? `恭喜你學滿 ${unlockedTh.need} 個成語，解鎖咗全新貼紙主題「${unlockedTh.name}」！` : '';
   const lead = `做得好！你學識咗「${d.w}」，攞到 ${st} 粒星。`;
-  $('#lessonBody').innerHTML = `<div class="card done has-spk"><h2>🏅 ${esc(lead)}</h2>${spk([lead, ptMsg, thMsg, nmsg])}
+
+  const nextRecBox = nx ? `<div class="next-rec">
+    <div class="nr-top"><span>👉 下一個推薦成語</span><span>${esc(rec.reason)}</span></div>
+    <div class="nr-main"><span>「${esc(nx.w)}」</span>${lvBadge(nx.lv)}<span class="muted" style="font-size:13px">${esc(nx.code)}</span></div>
+    <div class="nr-sub">${esc(nx.short)}${countdownTxt ? `<div style="color:#E65100;margin-top:4px">${esc(countdownTxt)}</div>` : ''}</div>
+  </div>` : `<p style="font-weight:800;color:var(--green)">🎉 ${esc(nmsg)}</p>`;
+
+  const nextBtnTxt = nx
+    ? (rec.upgradedLv ? `升級挑戰 Lv ${nx.lv} ▶` : `下一個：${esc(nx.w)} ▶`)
+    : '📒 去圖鑑';
+
+  $('#lessonBody').innerHTML = `<div class="card done has-spk"><h2>🏅 ${esc(lead)}</h2>${spk([lead, ptMsg, thMsg, milestoneSay, nmsg])}
     <div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? '' : 'off'}">⭐</span>`).join('')}</div>
     ${lessonPts > 0 ? `<div class="qz-lesson-pt">🏆 雙軌積分 +${lessonPts} 分（${esc(ptParts.join('、'))}）</div>` : ''}
+    ${milestoneHTML}
     ${unlockedTh ? `<div class="qz-unlock-box">🔓 新貼紙主題解鎖！<br>已學滿 ${unlockedTh.need} 個成語，開放「${esc(unlockedTh.name)}」貼紙系列！</div>` : ''}
     ${openBoxes > 0 ? `<p style="margin:10px 0"><button class="btn qz-giftbtn" data-act="qzUnbox">🎁 儲夠分喇！即刻拆新貼紙（×${openBoxes}）</button></p>` : ''}
     <div class="why"><div>${p.st[0] ? '✅' : '⬜'} 聽完個故事</div><div>${p.st[1] ? '✅' : '⬜'} 玩完 3D 解意同睇完例句</div><div>${p.st[2] ? '✅' : '⬜'} 練習一次過全部答啱${p.st[2] ? '' : '（再練一次就有機會攞到）'}</div></div>
-    <p>${esc(nmsg)}</p></div>`;
-  bar({ title: d.w, sub: '已完成 ✅', back: true, bot: `<button class="btn ghost" data-act="practice" data-arg="${d.id}">🔁 再練</button>${nx ? `<button class="btn main pulse" data-act="openIdiom" data-arg="${nx.id}">下一個成語 ▶</button>` : `<button class="btn main" data-act="go" data-arg="dex">📒 去圖鑑</button>`}` });
+    ${nextRecBox}</div>`;
+
+  bar({
+    title: d.w,
+    sub: '已完成 ✅',
+    back: true,
+    bot: `<button class="btn ghost" data-act="practice" data-arg="${d.id}">🔁 再練</button>${nx ? `<button class="btn main pulse" data-act="openNext" data-arg="${nx.id}">${nextBtnTxt}</button>` : `<button class="btn main" data-act="go" data-arg="dex">📒 去圖鑑</button>`}`
+  });
   Sfx.win(); UI.confetti();
-  Voice.stage([{ t: lead, role: 'teacher' }, ptMsg ? { t: ptMsg, role: 'teacher' } : null, thMsg ? { t: thMsg, role: 'teacher' } : null, { t: nmsg, role: 'teacher' }]);
+  Voice.stage([
+    { t: lead, role: 'teacher' },
+    ptMsg ? { t: ptMsg, role: 'teacher' } : null,
+    thMsg ? { t: thMsg, role: 'teacher' } : null,
+    milestoneSay ? { t: milestoneSay, role: 'teacher' } : null,
+    { t: nmsg, role: 'teacher' }
+  ]);
   $$('.stepper button')[3].classList.add('ok');
 }
 /* ---------- 小鎮 ---------- */
@@ -18324,13 +18470,13 @@ function skWrite() {
 }
 /* ---------- 圖鑑 ---------- */
 SCR.dex = () => {
-  showScreen('scrDex'); const got = IDIOMS.filter(d => isDone(d.id));
+  showScreen('scrDex'); const got = IDIOMS.filter(d => isDone(d.id)).sort((a, b) => a.lv - b.lv || a.lvSeq - b.lvSeq);
   bar({ title: '成語圖鑑', sub: `收集咗 ${got.length}／${IDIOMS.length}`, back: true });
   const chs = CHAPTERS.filter(c => got.some(d => d.ch === c.id));
   const lead = got.length ? '撳張卡反轉睇意思；夠三個就可以玩隨機溫習。' : '你未學完任何成語。去目錄學完一個，佢就會收入圖鑑。';
   $('#scrDex').innerHTML = `<div class="wrap"><p class="lead">${esc(lead)}${spk(lead)}</p>
     <div class="lr wrapbtn" style="margin:6px 0 12px">${got.length >= 3 ? `<button class="btn pink" data-act="review">🔁 快速溫習 5 題</button>` : ''}<button class="btn green" data-act="go" data-arg="quiz">🎯 考考你大挑戰</button><button class="btn main" data-act="openStickers">🌟 貼紙簿（${qzStore().stickers.length}／${STICKERS.length}）</button>${!got.length ? `<button class="btn ghost" data-act="go" data-arg="catalog">📚 去學成語</button>` : ''}</div>
-    <div class="dexgrid">${got.map(d => `<div class="dexwrap"><div class="flip" role="button" tabindex="0" data-act="flip" aria-label="${esc(d.w)}，撳我反轉"><div class="in"><div class="fa"><div class="muted" style="display:flex;align-items:center;gap:5px;justify-content:center;flex-wrap:wrap">No. ${d.n + 1} ${lvBadge(d.lv)}</div><div class="w">${esc(d.w)}</div><div class="pthpy">${esc(d.py || '')}</div>${pthBtn(d.w)}<div>${'⭐'.repeat(stars(d.id))}</div><div class="muted">撳我反轉</div></div><div class="fb2">${esc(d.mean)}<br><br>例：${esc(d.ex[0].s)}</div></div></div>${spk([d.w + '。', d.mean, '例句：' + d.ex[0].s])}<button class="btn ghost save" data-act="saveCard" data-arg="${d.id}">💾 存做圖片</button></div>`).join('')}</div>
+    <div class="dexgrid">${got.map(d => `<div class="dexwrap"><div class="flip" role="button" tabindex="0" data-act="flip" aria-label="${esc(d.w)}，撳我反轉"><div class="in"><div class="fa"><div class="muted" style="display:flex;align-items:center;gap:5px;justify-content:center;flex-wrap:wrap">${esc(d.code)} ${lvBadge(d.lv)}</div><div class="w">${esc(d.w)}</div><div class="pthpy">${esc(d.py || '')}</div>${pthBtn(d.w)}<div>${'⭐'.repeat(stars(d.id))}</div><div class="muted">撳我反轉</div></div><div class="fb2">${esc(d.mean)}<br><br>例：${esc(d.ex[0].s)}</div></div></div>${spk([d.w + '。', d.mean, '例句：' + d.ex[0].s])}<button class="btn ghost save" data-act="saveCard" data-arg="${d.id}">💾 存做圖片</button></div>`).join('')}</div>
     ${chs.length ? `<h2 class="sec">📇 章節總結卡</h2><p class="muted">每章一張：重點、一句講法、一個例子。</p><div class="lr wrapbtn">${chs.map(c => `<button class="btn ghost" data-act="saveCh" data-arg="${c.id}">💾 ${esc(c.name.split('：')[0])}</button>`).join('')}</div>` : ''}</div>`;
   Voice.stage({ t: lead, role: 'teacher' });
 };
@@ -19308,6 +19454,7 @@ const ACT = {
   go(n) { if (n === 'catalog') { App.hist = []; return go('catalog', null, true); } go(n); },
   back() { if (App.cur && App.cur.name === 'quiz' && QZ) { QZ = null; SCR.quiz(); return; } back(); },
   openIdiom(id) { if (App.cur.name === 'lesson') { App.hist = App.hist.filter(h => h.name === 'catalog'); } L = null; go('hub', id); },
+  openNext(id) { if (CAT_LV > 0 && BYID[id]) CAT_LV = BYID[id].lv; ACT.openIdiom(id); },
   learn(id) { L = null; go('lesson', { id, step: 0 }); },
   practice(id) { if (!L || L.id !== id) L = null; go('lesson', { id, step: 3 }, App.cur.name === 'lesson'); },
   toStep(i) { i = +i; if (!L) return; if (i === 2 && !L.d3done && L.step < 2) { const t = '先完成「意思」嗰度嘅 3D 任務，先可以睇例句。'; UI.toast(t); Voice.stage(t); return; } App.cur = { name: 'lesson', arg: { id: L.id, step: i } }; SCR.lesson({ id: L.id, step: i }); },
@@ -19320,7 +19467,7 @@ const ACT = {
   skPart(i) { i = +i; const st = App.prog.sk[SK.id] || {}; if (i === 1 && !st.g) { const t = '先做完情境一。'; UI.toast(t); Voice.stage(t); return; } SK.part = i; SCR.skill(SK.id); },
   skAns(i) { skAns(+i); }, skWrite() { skWrite(); },
   flip(_, el) { el.classList.toggle('f'); Sfx.tap(); },
-  saveCard(id) { const d = BYID[id]; cardImage(d.w, d.short + '｜' + d.src, [{ h: '意思', b: d.mean }, { h: '例句', b: d.ex[0].s }, { h: '褒定貶？', b: d.toneWhy }], 'chengyu-card-No' + (d.n + 1)); },
+  saveCard(id) { const d = BYID[id]; const lm = LV_META[d.lv] || LV_META[3]; cardImage(d.w, `${d.code} · Lv ${d.lv} ${lm.name}｜${d.short}`, [{ h: '意思', b: d.mean }, { h: '例句', b: d.ex[0].s }, { h: '褒定貶？', b: d.toneWhy }, { h: '出處', b: d.src }], 'chengyu-card-' + d.code); },
   saveCh(id) { const c = CHAPTERS.find(x => x.id === +id || x.id === id), got = IDIOMS.filter(d => d.ch === c.id && isDone(d.id)); cardImage(c.name.split('：')[0], c.name.split('：')[1] || '', got.map(d => ({ h: d.w, b: d.short + '。例：' + d.ex[0].s })), 'chengyu-chapter-' + (CHAPTERS.indexOf(c) + 1)); },
   cardShare() { cardShare(); }, cardDl() { cardDl(); }, cardClose() { UI.close(); if (CARD) { setTimeout(() => URL.revokeObjectURL(CARD.url), 500); CARD = null; } },
   review() { startReview(); }, rvAns(i) { rvAns(+i); }, rvNext() { RV.i++; renderReview(); },
