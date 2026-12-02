@@ -282,6 +282,79 @@ h2.sec{margin:22px 0 4px;font-size:22px}
 .flip .pthbtn{font-size:13px;padding:3px 10px;min-height:30px;margin:2px 0 5px}
 
 
+
+/* 考考你挑戰模式 */
+.qz-stats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.qz-stats .pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:800}
+.qz-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0 14px}
+.qz-mcard{border:3px solid var(--line);background:#fff;border-radius:20px;padding:14px 14px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;position:relative;box-shadow:0 3px 0 var(--line);width:100%}
+.qz-mcard:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.qz-mcard.rec{border-color:var(--orange);background:var(--orange-l);box-shadow:0 3px 0 #F57C00}
+.qz-mcard.s3{border-color:#FFB300;background:#FFFDE7;box-shadow:0 3px 0 #FFA000}
+.qz-mcard.low{border-color:#66BB6A;background:var(--green-l);box-shadow:0 3px 0 var(--green)}
+.qz-mcard.ch{border-color:#42A5F5;background:var(--blue-l);box-shadow:0 3px 0 var(--blue)}
+.qz-mcard[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.qz-mcard .mt{font-size:20px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qz-mcard .mb{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--orange);color:#fff}
+.qz-mcard.s3 .mb{background:#F57F17}
+.qz-mcard.low .mb{background:var(--green)}
+.qz-mcard.ch .mb{background:#1565C0}
+.qz-mcard .md{font-size:15px;color:var(--ink);line-height:1.45;font-weight:600}
+.qz-mcard .mc{font-size:13px;color:var(--soft);font-weight:800;margin-top:auto;padding-top:4px}
+.qz-opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.qz-opts .g{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qz-opts .gl{font-size:15px;font-weight:800;color:var(--soft)}
+.qz-chbox{margin-top:10px;padding-top:10px;border-top:2px dashed var(--line)}
+.qz-chsel{width:100%;border:3px solid var(--line);border-radius:14px;padding:10px 12px;font-size:17px;font-weight:700;background:#fff;margin:6px 0 8px}
+.qz-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.qz-pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:800;background:var(--blue-l);color:#0D47A1}
+.qz-pill.combo{background:#FFF3E0;color:#E65100;border:2px solid #FFB74D;animation:qzPop .35s ease}
+.qz-pill.type{background:var(--purple-l);color:var(--purple)}
+@keyframes qzPop{0%{transform:scale(.82)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.qz-badge{display:inline-block;background:linear-gradient(135deg,#FFB300,#F57C00);color:#fff;font-weight:900;font-size:18px;padding:6px 16px;border-radius:999px;margin:6px 0;box-shadow:0 3px 0 #BF360C}
+.qz-rev{border:2px solid var(--line);background:#FFFDF6;border-radius:16px;padding:10px 12px;margin:8px 0;text-align:left}
+.qz-rev .rw{font-size:21px;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qz-rev .rm{font-size:15px;color:var(--soft);margin:4px 0 8px}
+.qz-rev .ra{display:flex;gap:8px;flex-wrap:wrap}
+.qz-rev .ra .btn{min-height:40px;padding:6px 12px;font-size:15px}
+.qz-okchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.qz-okchip{border:2px solid #A5D6A7;background:#F1F8E9;color:#1B5E20;border-radius:12px;padding:5px 10px;font-size:16px;font-weight:800}
+@media (max-width:480px){
+  #townDock{gap:4px;padding:6px 4px}
+  #townDock .btn{font-size:13px;padding:4px 2px;min-height:44px;gap:2px}
+}
+
+/* 記憶優先級、積分進度條與貼紙簿 */
+.qz-pbar-wrap{background:#fff;border:3px solid #FFCC80;border-radius:18px;padding:12px 14px;margin:10px 0;box-shadow:0 3px 0 #FFE0B2}
+.qz-pbar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;font-size:16px}
+.qz-pbar{height:16px;background:#FFF3E0;border-radius:999px;overflow:hidden;margin:8px 0 6px;border:2px solid #FFE0B2}
+.qz-pfill{height:100%;background:linear-gradient(90deg,#FFB300,#F57C00);border-radius:999px;transition:width .45s ease}
+.qz-membar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.qz-mempill{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;border:2px solid transparent}
+.qz-mempill.hi{background:#FFEBEE;color:#C62828;border-color:#FFCDD2}
+.qz-mempill.mid{background:#FFF8E1;color:#E65100;border-color:#FFE082}
+.qz-mempill.ok{background:#E8F5E9;color:#2E7D32;border-color:#C8E6C9}
+.qz-ptpill{display:inline-flex;align-items:center;gap:4px;background:#FFF8E1;color:#E65100;border:2px solid #FFD54F;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:900;margin-left:6px}
+.qz-giftbtn{background:linear-gradient(135deg,#FF9800,#E91E63);color:#fff;box-shadow:0 4px 0 #AD1457;animation:pulse 1.2s ease-in-out infinite}
+.qz-giftbtn:active{box-shadow:0 2px 0 #AD1457}
+.stk-theme{margin:14px 0 6px;font-size:18px;font-weight:900;color:var(--purple);display:flex;align-items:center;justify-content:space-between}
+.stk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-bottom:10px}
+.stk-card{border:3px solid var(--line);border-radius:18px;background:#fff;padding:8px 6px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;width:100%}
+.stk-card.got{border-color:#FFD54F;background:#FFFDF6;box-shadow:0 3px 0 #FFE082}
+.stk-card.got:active{transform:scale(.96)}
+.stk-card.fav{border-color:var(--orange);background:var(--orange-l);box-shadow:0 3px 0 var(--orange)}
+.stk-card.lock{background:#F5F2EB;opacity:.68;cursor:default}
+.stk-card .stk-svg{width:84px;height:84px;display:block}
+.stk-card .stk-n{font-size:15px;font-weight:900;line-height:1.2}
+.stk-card .stk-id{font-size:12px;color:var(--soft);font-weight:700}
+.stk-card .stk-ftag{position:absolute;top:5px;right:5px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;border-radius:8px;padding:1px 5px}
+.stk-unbox{text-align:center;padding:4px 0}
+.stk-unbox .stk-big{width:154px;height:154px;margin:6px auto;display:block;animation:qzPop .45s ease}
+.stk-unbox .stk-title{font-size:26px;font-weight:900;color:#E65100;margin:4px 0}
+.stk-unbox .stk-motto{font-size:17px;font-weight:700;background:#FFF8E1;border:2px solid #FFE082;border-radius:14px;padding:8px 12px;margin:8px 0}
+.fav-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF8E1;border:2px solid #FFD54F;border-radius:999px;padding:2px 12px 2px 6px;font-size:14px;font-weight:800;color:#E65100}
+.fav-chip svg{width:28px;height:28px;display:block}
+
 </style>
 </head>
 <body>
@@ -303,6 +376,7 @@ h2.sec{margin:22px 0 4px;font-size:22px}
   <section class="screen" id="scrSkill"></section>
   <section class="screen" id="scrDex"></section>
   <section class="screen" id="scrRead"></section>
+  <section class="screen" id="scrQuiz"></section>
 </main>
 <nav id="botbar" class="hidden"></nav>
 <div id="modal" class="hidden" role="dialog" aria-modal="true"><div id="modalBox"></div></div>
@@ -17148,14 +17222,15 @@ const D3 = (() => {
       { id: 'learn', x: 0, z: -15, w: 6, h: 3.4, d: 4, wall: '#FFE0B2', roof: '#E53935', sign: '成語學堂', desc: IDIOMS.length + ' 個成語故事', c: '#E53935' },
       { id: 'skill', x: -13, z: -6, w: 5, h: 3, d: 4, wall: '#E1BEE7', roof: '#7B1FA2', sign: '技巧訓練場', desc: '練成語高手七招', c: '#7B1FA2' },
       { id: 'dex', x: 13, z: -6, w: 5, h: 3, d: 4, wall: '#F8BBD0', roof: '#C2185B', sign: '成語圖鑑', desc: '溫習學過嘅成語', c: '#C2185B' },
-      { id: 'read', x: -12, z: 8, w: 5, h: 2.8, d: 4, wall: '#BBDEFB', roof: '#1565C0', sign: '延伸閱讀', desc: '大人小朋友都可以聽', c: '#1565C0' }
+      { id: 'read', x: -12, z: 8, w: 5, h: 2.8, d: 4, wall: '#BBDEFB', roof: '#1565C0', sign: '延伸閱讀', desc: '大人小朋友都可以聽', c: '#1565C0' },
+      { id: 'quiz', x: 12, z: 8, w: 5, h: 3, d: 4, wall: '#C8E6C9', roof: '#2E7D32', sign: '考考你擂台', desc: '成語挑戰同衝星特訓', c: '#2E7D32' }
     ];
     const items = [];
     B.forEach(b => {
       const g = building(b); g.position.set(b.x, 0, b.z); g.lookAt(0, 0, 0); root.add(g); v.pickable(g, 'b:' + b.id); g.userData.info = b; items.push({ x: b.x, z: b.z, c: b.c });
     });
     // 民居、樹、街燈、雲、遠山（360 度都有嘢睇）
-    const houses = [[-9, -14, '#FFF9C4', '#8D6E63'], [9, -14, '#DCEDC8', '#6D4C41'], [12, 9, '#FFE0B2', '#5D4037'], [-21, -1, '#F0F4C3', '#8D6E63'], [21, -1, '#FFCCBC', '#6D4C41'], [-6, -23, '#FFF3E0', '#795548'], [6, -23, '#E8EAF6', '#5D4037'], [19, -14, '#FCE4EC', '#6D4C41'], [-19, -14, '#E0F2F1', '#4E342E'], [-20, 12, '#E1F5FE', '#455A64'], [20, 12, '#FFF8E1', '#6D4C41']];
+    const houses = [[-9, -14, '#FFF9C4', '#8D6E63'], [9, -14, '#DCEDC8', '#6D4C41'], [-21, -1, '#F0F4C3', '#8D6E63'], [21, -1, '#FFCCBC', '#6D4C41'], [-6, -23, '#FFF3E0', '#795548'], [6, -23, '#E8EAF6', '#5D4037'], [19, -14, '#FCE4EC', '#6D4C41'], [-19, -14, '#E0F2F1', '#4E342E'], [-20, 12, '#E1F5FE', '#455A64'], [20, 12, '#FFF8E1', '#6D4C41']];
     houses.forEach(([x, z, w, r]) => { const g = building({ w: 3, h: 2.2, d: 2.6, wall: w, roof: r }); g.position.set(x, 0, z); g.lookAt(0, 0, 0); root.add(g); items.push({ x, z, c: '#A1887F' }); });
     for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2 + .1, rr = 27 + (i % 3) * 2.5; root.add(at(tree(.9 + (i % 4) * .15), Math.cos(a) * rr, 0, Math.sin(a) * rr)); }
     [[-5, -5], [5, -5], [-5, 5], [5, 5], [-7, 1], [7, 1]].forEach(([x, z]) => root.add(at(tree(.8), x, 0, z)));
@@ -17629,9 +17704,9 @@ const KEY = 'cyTown.v1';
 const App = {
   set: { auto: true, rate: 1, roles: true, unlockAll: false },
   prof: { name: '', g: 'm', chosen: false, nameEdited: false },
-  prog: { l: {}, sk: {} },
+  prog: { l: {}, sk: {}, qz: { play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, miss: {}, mem: {} } },
   cur: null, hist: [],
-  load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(this.set, d.set || {}); Object.assign(this.prof, d.prof || {}); this.prog = Object.assign({ l: {}, sk: {} }, d.prog || {}); } } catch (e) { } },
+  load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(this.set, d.set || {}); Object.assign(this.prof, d.prof || {}); this.prog = Object.assign({ l: {}, sk: {} }, d.prog || {}); this.prog.qz = Object.assign({ play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, miss: {}, mem: {} }, this.prog.qz || {}); if (!Array.isArray(this.prog.qz.stickers)) this.prog.qz.stickers = []; if (!this.prog.qz.miss) this.prog.qz.miss = {}; if (!this.prog.qz.mem) this.prog.qz.mem = {}; } } catch (e) { } },
   save() { try { localStorage.setItem(KEY, JSON.stringify({ set: this.set, prof: this.prof, prog: this.prog })); } catch (e) { } },
   praise() { return this.prof.g === 'f' ? '叻女' : '叻仔'; }
 };
@@ -17748,8 +17823,9 @@ SCR.catalog = () => {
   const nextId = IDS.find(id => !isDone(id));
   const lead = nextId ? `想學邊個就撳邊張卡，有星即係學過。未諗到？可以試吓「${BYID[nextId].w}」。` : '全部學晒！可以去圖鑑溫習，或者去技巧訓練場。';
   let h = `<div class="wrap"><p class="lead">${esc(lead)}${spk(lead)}</p>
-    <div class="prog"><span class="pill">📚 已學 ${L}／${N}</span><span class="pill">⭐ ${starCount()}／${N * 3}</span><span class="pill">🧠 技巧 ${skillCount()}／${SKILLS.length}</span></div>
+    <div class="prog"><span class="pill">📚 已學 ${L}／${N}</span><span class="pill">⭐ ${starCount()}／${N * 3}</span><span class="pill">🧠 技巧 ${skillCount()}／${SKILLS.length}</span><span class="pill">🌟 貼紙 ${qzStore().stickers.length}／${STICKERS.length}</span></div>
     <div class="lr" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:6px 0 4px">
+      <button class="btn green" data-act="go" data-arg="quiz" style="min-height:56px">🎯 考考你</button>
       <button class="btn" data-act="go" data-arg="town" style="min-height:56px">🏘️ 3D 小鎮</button>
       <button class="btn purple" data-act="go" data-arg="skills" style="min-height:56px">🧠 技巧訓練</button>
       <button class="btn pink" data-act="go" data-arg="dex" style="min-height:56px">📒 成語圖鑑</button>
@@ -17996,7 +18072,7 @@ SCR.town = () => {
   bar({ title: '3D 成語小鎮', sub: `已學 ${learnedCount()}／${IDIOMS.length}`, back: true });
   const nm = App.prof.name || '同學';
   const lead = `${nm}，歡迎嚟到成語小鎮！撳一間屋，或者撳下面嘅掣入去。`;
-  $('#townDock').innerHTML = `<button class="btn main" data-act="go" data-arg="catalog">📚 學成語</button><button class="btn purple" data-act="go" data-arg="skills">🧠 技巧</button><button class="btn pink" data-act="go" data-arg="dex">📒 圖鑑</button><button class="btn" data-act="go" data-arg="read">📖 延伸</button>`;
+  $('#townDock').innerHTML = `<button class="btn main" data-act="go" data-arg="catalog">📚 學成語</button><button class="btn green" data-act="go" data-arg="quiz">🎯 考考你</button><button class="btn purple" data-act="go" data-arg="skills">🧠 技巧</button><button class="btn pink" data-act="go" data-arg="dex">📒 圖鑑</button><button class="btn" data-act="go" data-arg="read">📖 延伸</button>`;
   Voice.stage({ t: lead, role: 'teacher' });
   const wrap = $('#townWrap');
   if (!D3.webglOK()) { wrap.innerHTML = townFallback('部機唔支援 3D（WebGL）。'); return; }
@@ -18014,18 +18090,18 @@ SCR.town = () => {
     } catch (e) { console.error(e); wrap.innerHTML = townFallback('3D 出咗少少問題。'); }
   });
 };
-function townFallback(why) { return `<div style="padding:10px;overflow:auto;height:100%"><div id="banner3d">⚠️ ${esc(why)} 小鎮改用平面圖，下面嘅掣照用得。</div><svg viewBox="0 0 800 400" class="stage" style="width:100%;border-radius:18px">${''}<rect width="800" height="400" fill="#BFE6FF"/><rect y="280" width="800" height="120" fill="#8BC34A"/><g transform="translate(140,300)">${Art.prop('house', { roof: '#E53935' })}<text y="20" text-anchor="middle" font-weight="900" font-size="22">成語學堂</text></g><g transform="translate(330,300)">${Art.prop('house', { roof: '#7B1FA2', c: '#E1BEE7' })}<text y="20" text-anchor="middle" font-weight="900" font-size="22">技巧訓練場</text></g><g transform="translate(520,300)">${Art.prop('house', { roof: '#C2185B', c: '#F8BBD0' })}<text y="20" text-anchor="middle" font-weight="900" font-size="22">成語圖鑑</text></g><g transform="translate(700,300)">${Art.prop('house', { roof: '#1565C0', c: '#BBDEFB' })}<text y="20" text-anchor="middle" font-weight="900" font-size="22">延伸閱讀</text></g></svg></div>`; }
+function townFallback(why) { return `<div style="padding:10px;overflow:auto;height:100%"><div id="banner3d">⚠️ ${esc(why)} 小鎮改用平面圖，下面嘅掣照用得。</div><svg viewBox="0 0 800 400" class="stage" style="width:100%;border-radius:18px">${''}<rect width="800" height="400" fill="#BFE6FF"/><rect y="280" width="800" height="120" fill="#8BC34A"/><g transform="translate(140,300)">${Art.prop('house', { roof: '#E53935' })}<text y="20" text-anchor="middle" font-weight="900" font-size="22">成語學堂</text></g><g transform="translate(330,300)">${Art.prop('house', { roof: '#7B1FA2', c: '#E1BEE7' })}<text y="20" text-anchor="middle" font-weight="900" font-size="22">技巧訓練場</text></g><g transform="translate(520,300)">${Art.prop('house', { roof: '#C2185B', c: '#F8BBD0' })}<text y="20" text-anchor="middle" font-weight="900" font-size="22">成語圖鑑</text></g><g transform="translate(700,300)">${Art.prop('house', { roof: '#2E7D32', c: '#C8E6C9' })}<text y="20" text-anchor="middle" font-weight="900" font-size="22">考考你擂台</text></g></svg></div>`; }
 function townBubble(text, who) {
   if (!TownV || !TownV.townRefs) return; const t = TownV.townRefs.teacher;
   TownV.bubble(who || t, `<span class="who">${who ? '' : '陳老師'}</span>${esc(text)}${spk({ t: text, role: who ? (App.prof.g === 'f' ? 'girl' : 'boy') : 'teacher' })}`, 2.2);
 }
 function townPick(id, obj) {
   const v = TownV;
-  if (id === 'teacher') { D3.wave(v, obj); const t = `我係陳老師。想學新成語，就入「成語學堂」；想練高手技巧，就去「技巧訓練場」。`; townBubble(t); Voice.aside({ t, role: 'teacher' }); return; }
+  if (id === 'teacher') { D3.wave(v, obj); const t = `我係陳老師。想學新成語，就入「成語學堂」；想挑戰記住幾多，就去「考考你擂台」；想練高手技巧，就去「技巧訓練場」。`; townBubble(t); Voice.aside({ t, role: 'teacher' }); return; }
   if (id === 'me') { D3.wave(v, obj); const t = `我係${App.prof.name || '你'}！我學識咗 ${learnedCount()} 個成語喇。`; townBubble(t, obj); Voice.aside({ t, role: App.prof.g === 'f' ? 'girl' : 'boy' }); return; }
   if (id && id.startsWith('b:')) {
     const b = obj.userData.info; const t = `${b.sign}：${b.desc}。`;
-    const go = { learn: 'catalog', skill: 'skills', dex: 'dex', read: 'read' }[b.id];
+    const go = { learn: 'catalog', skill: 'skills', dex: 'dex', read: 'read', quiz: 'quiz' }[b.id];
     v.bubble(obj.userData.signMesh || obj, `<span class="who">🪧 招牌</span>${esc(t)}${spk(t)}<div style="margin-top:6px"><button class="btn main" style="min-height:40px;padding:4px 14px;font-size:15px" data-act="go" data-arg="${go}">入去 ▶</button></div>`, .9);
     Voice.aside(t);
   }
@@ -18110,7 +18186,7 @@ SCR.dex = () => {
   const chs = CHAPTERS.filter(c => got.some(d => d.ch === c.id));
   const lead = got.length ? '撳張卡反轉睇意思；夠三個就可以玩隨機溫習。' : '你未學完任何成語。去目錄學完一個，佢就會收入圖鑑。';
   $('#scrDex').innerHTML = `<div class="wrap"><p class="lead">${esc(lead)}${spk(lead)}</p>
-    ${got.length >= 3 ? `<p><button class="btn pink" data-act="review">🔁 隨機溫習 5 題</button></p>` : got.length ? '<p class="muted">再學多幾個（最少三個）就可以玩隨機溫習。</p>' : '<p><button class="btn main" data-act="go" data-arg="catalog">📚 去學成語</button></p>'}
+    <div class="lr wrapbtn" style="margin:6px 0 12px">${got.length >= 3 ? `<button class="btn pink" data-act="review">🔁 快速溫習 5 題</button>` : ''}<button class="btn green" data-act="go" data-arg="quiz">🎯 考考你大挑戰</button><button class="btn main" data-act="openStickers">🌟 貼紙簿（${qzStore().stickers.length}／${STICKERS.length}）</button>${!got.length ? `<button class="btn ghost" data-act="go" data-arg="catalog">📚 去學成語</button>` : ''}</div>
     <div class="dexgrid">${got.map(d => `<div class="dexwrap"><div class="flip" role="button" tabindex="0" data-act="flip" aria-label="${esc(d.w)}，撳我反轉"><div class="in"><div class="fa"><div class="muted">No. ${d.n + 1}</div><div class="w">${esc(d.w)}</div><div class="pthpy">${esc(d.py || '')}</div>${pthBtn(d.w)}<div>${'⭐'.repeat(stars(d.id))}</div><div class="muted">撳我反轉</div></div><div class="fb2">${esc(d.mean)}<br><br>例：${esc(d.ex[0].s)}</div></div></div>${spk([d.w + '。', d.mean, '例句：' + d.ex[0].s])}<button class="btn ghost save" data-act="saveCard" data-arg="${d.id}">💾 存做圖片</button></div>`).join('')}</div>
     ${chs.length ? `<h2 class="sec">📇 章節總結卡</h2><p class="muted">每章一張：重點、一句講法、一個例子。</p><div class="lr wrapbtn">${chs.map(c => `<button class="btn ghost" data-act="saveCh" data-arg="${c.id}">💾 ${esc(c.name.split('：')[0])}</button>`).join('')}</div>` : ''}</div>`;
   Voice.stage({ t: lead, role: 'teacher' });
@@ -18168,6 +18244,759 @@ function rvAns(i) {
   if (o.ok) { q.solved = 1; btn.classList.add('right'); $$('.opt').forEach(b => b.disabled = true); const h = App.praise() + '！'; $('#fb').innerHTML = `<div class="fb ok has-spk"><div class="head">🎉 ${h}</div>${esc(o.fb)}${spk([h, o.fb])}</div>`; const nb = $('#btnNext'); nb.disabled = false; nb.textContent = '下一題 ▶'; nb.dataset.act = 'rvNext'; nb.classList.add('pulse'); Sfx.ok(); Voice.stage([h, o.fb]); }
   else { btn.classList.add('tried'); btn.disabled = true; $('#fb').innerHTML = `<div class="fb no has-spk"><div class="head">🤔 差少少！</div>${esc(o.fb)} 再揀過。${spk(['差少少！', o.fb, '再揀過。'])}</div>`; Sfx.soft(); Voice.stage(['差少少！', o.fb, '再揀過。']); }
 }
+/* ---------- 🎯 考考你（三級智能記憶出題＋積分與驚喜貼紙簿） ---------- */
+const QZ_DEMO_IDS = ['shouzhu', 'huashe', 'wangyang', 'yaner', 'kezhou', 'bamiao', 'maodun', 'duiniu', 'yixin', 'wuyan'];
+const QZ_STK_STEP = 50; // 每儲滿 50 分解鎖 1 個「必出新貼紙」驚喜禮物盒
+
+/* 24 張主題貼紙（4 大主題 × 6 張，全部用向量插畫即時繪製，保證高清零外連） */
+const STICKER_THEMES = [
+  { id: 'pet', name: '🐾 小鎮萌寵' },
+  { id: 'myth', name: '🐉 靈獸神話' },
+  { id: 'art', name: '🏮 文房雅物' },
+  { id: 'hero', name: '⚔️ 奇兵徽章' }
+];
+const STICKERS = [
+  // 🐾 小鎮萌寵
+  { id: 'stk_rabbit', th: 'pet', name: '守株小兔', w: '守株待兔', motto: '唔靠好運，靠自己努力最叻！', bg: '#FCE4EC', ring: '#F48FB1', prop: 'rabbit', tx: 54, ty: 88, sc: .95 },
+  { id: 'stk_cow', th: 'pet', name: '聽琴小牛', w: '對牛彈琴', motto: '講嘢睇對象，大家先聽得明！', bg: '#E8F5E9', ring: '#81C784', prop: 'cow', tx: 54, ty: 86, sc: .62 },
+  { id: 'stk_sheep', th: 'pet', name: '補牢綿羊', w: '亡羊補牢', motto: '知錯即刻改，幾時都未遲！', bg: '#E3F2FD', ring: '#64B5F6', prop: 'sheep', tx: 54, ty: 86, sc: 1.05 },
+  { id: 'stk_rooster', th: 'pet', name: '聞雞公雞', w: '聞雞起舞', motto: '早起勤力練習，志氣滿分！', bg: '#FFF3E0', ring: '#FFB74D', prop: 'rooster', tx: 64, ty: 94, sc: .88 },
+  { id: 'stk_horse', th: 'pet', name: '塞翁駿馬', w: '塞翁失馬', motto: '遇到不如意唔使灰心，隨時變好事！', bg: '#EFEBE9', ring: '#A1887F', prop: 'horse', tx: 52, ty: 94, sc: .56 },
+  { id: 'stk_elephant', th: 'pet', name: '摸象大象', w: '盲人摸象', motto: '睇嘢要睇全面，唔好只睇一半！', bg: '#ECEFF1', ring: '#90A4AE', prop: 'elephant', tx: 52, ty: 92, sc: .38 },
+  // 🐉 靈獸神話
+  { id: 'stk_dragon', th: 'myth', name: '點睛金龍', w: '畫龍點睛', motto: '加上最關鍵一筆，作品即時生動晒！', bg: '#E3F2FD', ring: '#42A5F5', prop: 'dragon', tx: 54, ty: 78, sc: .27 },
+  { id: 'stk_deer', th: 'myth', name: '梅花小鹿', w: '指鹿為馬', motto: '明辨是非，堅持講真話！', bg: '#FFF8E1', ring: '#FFD54F', prop: 'deer', tx: 52, ty: 98, sc: .58 },
+  { id: 'stk_monkey', th: 'myth', name: '機靈小猴', w: '朝三暮四', motto: '諗清楚先決定，做人要有主見！', bg: '#FBE9E7', ring: '#FF8A65', prop: 'monkey', tx: 56, ty: 94, sc: .92 },
+  { id: 'stk_tiger', th: 'myth', name: '威武小虎', w: '三人成虎', motto: '唔好亂信謠言，查清楚先算！', bg: '#FFF3E0', ring: '#FFA726', prop: 'tiger', tx: 52, ty: 88, sc: .66 },
+  { id: 'stk_fish', th: 'myth', name: '靈巧小魚', w: '魚目混珠', motto: '練就火眼金睛，一眼分清真假！', bg: '#E0F7FA', ring: '#4DD0E1', prop: 'fish', tx: 66, ty: 76, sc: 1.15, o: { c: '#FF7043' } },
+  { id: 'stk_firefly', th: 'myth', name: '囊螢夜燈', w: '囊螢映雪', motto: '點樣環境都肯用心讀書，好叻！', bg: '#283593', ring: '#FFD54F', prop: 'firefly', tx: 58, ty: 88, sc: 1.15 },
+  // 🏮 文房雅物
+  { id: 'stk_bamboo', th: 'art', name: '胸中翠竹', w: '胸有成竹', motto: '事前準備充足，做咩都咁有把握！', bg: '#E8F5E9', ring: '#66BB6A', prop: 'bamboo', tx: 60, ty: 100, sc: .32 },
+  { id: 'stk_brush', th: 'art', name: '生花妙筆', w: '妙筆生花', motto: '越寫越有文采，變身小作家！', bg: '#F3E5F5', ring: '#BA68C8', prop: 'brush', tx: 60, ty: 86, sc: 1.25 },
+  { id: 'stk_qin', th: 'art', name: '雅韻古琴', w: '改弦更張', motto: '舊方法唔啱用，敢於轉新方法！', bg: '#FFF8E1', ring: '#BCAAA4', prop: 'qin', tx: 60, ty: 78, sc: .64 },
+  { id: 'stk_lantern', th: 'art', name: '五光花燈', w: '五光十色', motto: '成語世界精彩繽紛，越學越有趣！', bg: '#FFEBEE', ring: '#EF5350', prop: 'lantern', tx: 60, ty: 108, sc: 1.1 },
+  { id: 'stk_jade', th: 'art', name: '和氏美玉', w: '完璧歸趙', motto: '守信用又有智慧，人人都欣賞！', bg: '#E8F5E9', ring: '#43A047', prop: 'jade', tx: 60, ty: 88, sc: 1.55 },
+  { id: 'stk_chest', th: 'art', name: '雕花寶箱', w: '買櫝還珠', motto: '分清輕重，捉緊最重要嘅核心！', bg: '#FFF3E0', ring: '#FB8C00', prop: 'chest', tx: 60, ty: 84, sc: .92, o: { c: '#C62828', carve: 1 } },
+  // ⚔️ 奇兵徽章
+  { id: 'stk_bow', th: 'hero', name: '百步神弓', w: '百發百中', motto: '日日熟練基本功，次次都答中！', bg: '#FFEBEE', ring: '#E53935', prop: 'bow', tx: 54, ty: 60, sc: .62 },
+  { id: 'stk_target', th: 'hero', name: '紅心箭靶', w: '有的放矢', motto: '訂好明確目標，學習事半功倍！', bg: '#E3F2FD', ring: '#1E88E5', prop: 'target', tx: 60, ty: 108, sc: .66 },
+  { id: 'stk_shield', th: 'hero', name: '堅固金盾', w: '自相矛盾', motto: '講嘢前後一致，邏輯最清晰！', bg: '#EFEBE9', ring: '#8D6E63', prop: 'shield', tx: 60, ty: 100, sc: .82 },
+  { id: 'stk_sword', th: 'hero', name: '破竹寶劍', w: '勢如破竹', motto: '過關斬將，越答越順手！', bg: '#ECEFF1', ring: '#546E7A', prop: 'sword', tx: 60, ty: 82, sc: .88, o: { r: 22 } },
+  { id: 'stk_ship', th: 'hero', name: '借箭戰艦', w: '草船借箭', motto: '冷靜用智慧，難題都變輕鬆！', bg: '#E1F5FE', ring: '#0288D1', prop: 'ship', tx: 60, ty: 94, sc: .42, o: { straw: 1, arrows: 1 } },
+  { id: 'stk_rainbow', th: 'hero', name: '滿分彩虹', w: '十全十美', motto: '努力唔怕錯，每一步都閃閃發光！', bg: '#F3E5F5', ring: '#AB47BC', prop: 'rainbow', tx: 60, ty: 82, sc: .26 }
+];
+const STK_BYID = {}; STICKERS.forEach(s => { STK_BYID[s.id] = s; });
+
+function stickerSVG(s, locked, cls) {
+  if (locked || !s) {
+    return `<svg viewBox="0 0 120 120" class="${cls || 'stk-svg'}" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" fill="#E8E2D5" stroke="#fff" stroke-width="5"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#CFC7B8" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="60" y="74" text-anchor="middle" font-size="44" font-weight="900" fill="#9E9589">?</text>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 120 120" class="${cls || 'stk-svg'}" aria-hidden="true">
+    <circle cx="60" cy="60" r="54" fill="#fff"/>
+    <circle cx="60" cy="60" r="49" fill="${s.bg}" stroke="${s.ring}" stroke-width="4"/>
+    <g transform="translate(${s.tx},${s.ty}) scale(${s.sc})">${Art.prop(s.prop, s.o || {})}</g>
+    <circle cx="24" cy="24" r="3" fill="#FFD54F"/>
+    <circle cx="96" cy="26" r="2.5" fill="#FFD54F"/>
+  </svg>`;
+}
+
+let QZ_CFG = { count: 5, qtype: 'mix', chId: CHAPTERS[0].id, chAll: false };
+let QZ = null;
+
+function qzStore() {
+  if (!App.prog.qz) App.prog.qz = { play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, miss: {}, mem: {} };
+  const qz = App.prog.qz;
+  if (typeof qz.pts !== 'number') qz.pts = 0;
+  if (typeof qz.unboxed !== 'number') qz.unboxed = 0;
+  if (typeof qz.round !== 'number') qz.round = qz.play || 0;
+  if (!Array.isArray(qz.stickers)) qz.stickers = [];
+  if (typeof qz.fav !== 'string') qz.fav = '';
+  if (!qz.miss) qz.miss = {};
+  if (!qz.mem) qz.mem = {};
+  // 無縫遷移舊版 miss 紀錄到三級記憶表 mem
+  Object.keys(qz.miss).forEach(id => {
+    if (!qz.mem[id] && qz.miss[id] > 0) {
+      qz.mem[id] = { lv: qz.miss[id] >= 2 ? 3 : 2, ok: 0, ng: qz.miss[id], last: 0 };
+    }
+  });
+  return qz;
+}
+function qzPendingBoxes() {
+  const st = qzStore();
+  const remain = STICKERS.length - st.stickers.length;
+  if (remain <= 0) return 0;
+  const earned = Math.floor((st.pts || 0) / QZ_STK_STEP);
+  return Math.max(0, Math.min(remain, earned - (st.unboxed || 0)));
+}
+function qzPtsToNext() {
+  const st = qzStore();
+  if (st.stickers.length >= STICKERS.length) return 0;
+  const rem = (st.pts || 0) % QZ_STK_STEP;
+  return QZ_STK_STEP - rem;
+}
+function qzSeenIds() {
+  return IDS.filter(id => {
+    const p = App.prog.l[id];
+    return !!(p && (p.done || p.d3 || p.ex || stars(id) > 0));
+  });
+}
+function qzStar3Ids() { return IDS.filter(id => stars(id) === 3); }
+function qzLowStarIds() { return qzSeenIds().filter(id => stars(id) < 3); }
+function qzShuf(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+/* 三級優先級權重（間隔重複）：
+   lv=3（成日答錯）最高權重；lv=2（第一次錯、第二次啱）中等權重；
+   未考過（!m）中高權重；lv=1（一 take pass 答啱）最低權重，大幅減低重複出現機率！ */
+function qzWeight(id) {
+  const st = qzStore(), m = st.mem[id];
+  if (!m) return 20;
+  const curRound = (st.round || 0) + 1;
+  const gap = Math.max(0, curRound - (m.last || 0));
+  if (m.lv === 3) {
+    let w = 55 + Math.min(30, (m.ng || 1) * 6);
+    if (gap <= 1) w *= 0.45; // 剛考完留一局小冷卻，避免連續同一題
+    return w;
+  }
+  if (m.lv === 2) {
+    let w = 24 + Math.min(8, (m.ng || 1) * 2);
+    if (gap <= 1) w *= 0.45;
+    return w;
+  }
+  // lv === 1：一 take pass 答啱，排到最低 priority
+  let w = (m.ok || 0) >= 2 ? 1.5 : 3;
+  if (gap >= 8) w += Math.min(5, (gap - 7) * 0.5); // 隔好耐先偶爾回溫
+  return w;
+}
+function qzWeightedSample(ids, count) {
+  const pool = [...new Set(ids)];
+  const out = [];
+  while (pool.length && out.length < count) {
+    const ws = pool.map(qzWeight);
+    const total = ws.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total, idx = pool.length - 1;
+    for (let i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) { idx = i; break; } }
+    out.push(pool.splice(idx, 1)[0]);
+  }
+  return out;
+}
+function qzRecordMem(id, missedCount) {
+  const st = qzStore();
+  const prev = st.mem[id] || { lv: 2, ok: 0, ng: 0, last: 0 };
+  const curRound = (st.round || 0) + 1;
+  let lv = prev.lv, ok = prev.ok || 0, ng = prev.ng || 0;
+  if (missedCount === 0) {
+    // 一 take pass 答啱：即降去最低 priority（lv = 1）
+    lv = 1;
+    ok = ok + 1;
+    if (st.miss[id]) { st.miss[id] = Math.max(0, st.miss[id] - 1); if (!st.miss[id]) delete st.miss[id]; }
+  } else if (missedCount === 1) {
+    // 第一次答錯、第二次答啱：priority 喺中間（若累計錯達 3 次以上則升為高優先）
+    ok = 0;
+    ng = ng + 1;
+    lv = ng >= 3 ? 3 : 2;
+    st.miss[id] = (st.miss[id] || 0) + 1;
+  } else {
+    // 答錯兩次或以上（成日答錯）：排最高 priority（lv = 3）
+    ok = 0;
+    ng = ng + missedCount;
+    lv = 3;
+    st.miss[id] = (st.miss[id] || 0) + missedCount;
+  }
+  st.mem[id] = { lv, ok, ng, last: curRound };
+  App.save();
+  return st.mem[id];
+}
+function qzMemCounts() {
+  const st = qzStore(), c = { hi: 0, mid: 0, ok: 0 };
+  Object.keys(st.mem).forEach(id => {
+    const m = st.mem[id];
+    if (!m) return;
+    if (m.lv === 3) c.hi++;
+    else if (m.lv === 2) c.mid++;
+    else if (m.lv === 1) c.ok++;
+  });
+  return c;
+}
+/* 清理題目同提示，確保唔會意外洩漏成語答案 */
+function qzHasWord(txt, d) {
+  if (!txt) return false;
+  if (txt.includes(d.w)) return true;
+  if (d.alt) { for (const a of d.alt) if (a && txt.includes(a)) return true; }
+  return false;
+}
+function qzReplaceWord(txt, d, rep) {
+  let s = String(txt || '').split(d.w).join(rep);
+  if (d.alt) d.alt.forEach(a => { if (a) s = s.split(a).join(rep); });
+  return s;
+}
+function qzCleanMean(d) {
+  let s = String(d.mean || '');
+  s = s.replace(/（[^）]*）/g, m => qzHasWord(m, d) ? '' : m).trim();
+  const sents = s.match(/[^。！？]+[。！？]?/g) || [s];
+  const kept = sents.filter(x => !qzHasWord(x, d)).join('').trim();
+  let out = kept.length >= 8 ? kept : qzReplaceWord(s, d, '＿＿＿＿');
+  if (out.length < 6) out = qzReplaceWord(d.short, d, '＿＿＿＿');
+  return out;
+}
+function qzCleanLit(d) {
+  let s = String(d.lit || '');
+  s = s.replace(/（[^）]*）/g, m => qzHasWord(m, d) ? '' : m).trim();
+  s = qzReplaceWord(s, d, '＿＿＿＿');
+  return s || ('短義：' + qzReplaceWord(d.short, d, '＿＿＿＿'));
+}
+function qzPickDistractors(d, qtype, seenSet) {
+  const nearSet = new Set(d.near || []);
+  const okCand = o => {
+    if (o.id === d.id || o.w === d.w) return false;
+    if (o.short === d.short) return false;
+    if (qtype === 'fill' && (nearSet.has(o.w) || (o.near && o.near.includes(d.w)))) return false;
+    return true;
+  };
+  const all = IDIOMS.filter(okCand);
+  const b1 = [], b2 = [], b3 = [], b4 = [], b5 = [], b6 = [];
+  all.forEach(o => {
+    const isSeen = seenSet.has(o.id);
+    const isSameCh = o.ch === d.ch;
+    const isNear = nearSet.has(o.w);
+    if (qtype === 'mean' && isSeen && isNear) b1.push(o);
+    else if (isSeen && isSameCh) b2.push(o);
+    else if (isSeen && o.tone === d.tone) b3.push(o);
+    else if (isSeen) b4.push(o);
+    else if (isSameCh) b5.push(o);
+    else b6.push(o);
+  });
+  const out = [];
+  const take = (arr, limit) => {
+    for (const o of qzShuf(arr)) {
+      if (out.length >= 3 || limit <= 0) break;
+      if (!out.some(x => x.id === o.id)) { out.push(o); limit--; }
+    }
+  };
+  if (b1.length) take(b1, 1);
+  take(b2, 3); take(b3, 3); take(b4, 3); take(b5, 3); take(b6, 3);
+  return out.slice(0, 3);
+}
+function qzBuildQuestion(d, qtype, seenSet) {
+  const dists = qzPickDistractors(d, qtype, seenSet);
+  const meanTxt = qzCleanMean(d);
+  let qText = '', sayQ = '', okFb = '';
+  if (qtype === 'fill') {
+    qText = `邊個成語最啱填入下面句子？\n${d.fill.s}`;
+    sayQ = `邊個成語最啱填入呢句？${d.fill.s.replace(/＿+/g, '空格')}`;
+    okFb = d.fill.why || d.mean;
+  } else {
+    qText = `邊個成語嘅意思係：\n「${meanTxt}」`;
+    sayQ = `邊個成語嘅意思係：${meanTxt.replace(/＿+/g, '邊個成語')}`;
+    okFb = `「${d.w}」：${d.mean}`;
+  }
+  const opts = qzShuf([
+    { id: d.id, t: d.w, ok: 1, fb: okFb, short: d.short }
+  ].concat(dists.map(o => ({
+    id: o.id, t: o.w, ok: 0, short: o.short,
+    fb: `「${o.w}」係講「${o.short}」。`
+  }))));
+  return { id: d.id, type: qtype, q: qText, sayQ, opts, solved: 0, missed: 0, hintUsed: 0 };
+}
+function qzSelectPool(mode) {
+  const st = qzStore(), mem = st.mem || {};
+  const seen = qzSeenIds(), s3 = qzStar3Ids(), low = qzLowStarIds();
+  const cnt = QZ_CFG.count;
+  if (mode === 'demo') return qzWeightedSample(QZ_DEMO_IDS.filter(id => BYID[id]), cnt);
+  if (mode === 'star3') return qzWeightedSample(s3, cnt);
+  if (mode === 'low') {
+    const weak3 = s3.filter(id => mem[id] && mem[id].lv >= 2);
+    return qzWeightedSample(low.concat(weak3), cnt);
+  }
+  if (mode === 'chapter') {
+    const chIds = IDIOMS.filter(d => d.ch === QZ_CFG.chId).map(d => d.id);
+    const seenSet = new Set(seen);
+    const pool = QZ_CFG.chAll ? chIds : chIds.filter(id => seenSet.has(id));
+    return qzWeightedSample(pool, cnt);
+  }
+  // mode === 'smart'：約 6 成未滿星／中高優先易錯詞 + 約 4 成三星重溫，兩組內均按三級權重抽題
+  const prioSet = new Set(low);
+  s3.forEach(id => { if (mem[id] && mem[id].lv >= 2) prioSet.add(id); });
+  const prioIds = [...prioSet];
+  const solidIds = s3.filter(id => !prioSet.has(id));
+  const wantPrio = Math.ceil(cnt * 0.6);
+  const picked = qzWeightedSample(prioIds, wantPrio);
+  const needSolid = cnt - picked.length;
+  picked.push(...qzWeightedSample(solidIds, needSolid));
+  if (picked.length < cnt) {
+    const used = new Set(picked);
+    const rest = prioIds.concat(solidIds).filter(id => !used.has(id));
+    picked.push(...qzWeightedSample(rest, cnt - picked.length));
+  }
+  return qzShuf(picked);
+}
+const QZ_MODE_META = {
+  smart: { name: '🚀 每日智能混考', badge: '智能配題', desc: '按三級記憶優先度自動配題：易錯優先重練、一 Take Pass 減少重複！' },
+  star3: { name: '⭐ 三星重溫戰', badge: '溫故知新', desc: '專抽你攞齊三粒星嘅成語，答啱過嘅會慢慢減少出，專溫最容易忘記嗰啲！' },
+  low: { name: '🎯 衝星特訓', badge: '1–2 粒星專攻', desc: '專攻未滿三粒星（1–2 粒星）同中高優先易錯成語，答啱照儲分拆貼紙！' },
+  chapter: { name: '🗂️ 按章節抽考', badge: '專題温習', desc: '揀一個章節集中考，仲可以開「全章挑戰」試吓未學嘅成語。' },
+  demo: { name: '🎮 新手體驗試玩', badge: '免解鎖試玩', desc: '精選入門成語四選一，試玩一樣儲到積分拆貼紙！' }
+};
+
+function qzStickerBarHTML() {
+  const st = qzStore();
+  const pending = qzPendingBoxes();
+  const allGot = st.stickers.length >= STICKERS.length;
+  const inStep = allGot ? QZ_STK_STEP : ((st.pts || 0) % QZ_STK_STEP);
+  const pct = allGot ? 100 : (pending > 0 ? 100 : Math.round(inStep * 100 / QZ_STK_STEP));
+  const need = qzPtsToNext();
+  const fav = st.fav && STK_BYID[st.fav] ? STK_BYID[st.fav] : null;
+  return `<div class="qz-pbar-wrap">
+    <div class="qz-pbar-top">
+      <span>🏆 挑戰積分：<b>${st.pts || 0}</b> 分</span>
+      ${fav ? `<span class="fav-chip">${stickerSVG(fav, false, '')}招牌：${esc(fav.name)}</span>` : `<span>🌟 貼紙：${st.stickers.length}／${STICKERS.length}</span>`}
+    </div>
+    <div class="qz-pbar"><div class="qz-pfill" style="width:${pct}%"></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <span class="muted" style="font-weight:700">${allGot ? '🎉 全部 24 張主題貼紙集齊晒！你係成語小鎮大收藏家！' : pending > 0 ? `🎁 儲夠分喇！你有 ${pending} 個驚喜貼紙盒等緊你拆（必出新貼紙）！` : `再儲 <b>${need} 分</b> 就可以拆下一個驚喜貼紙盒（每 ${QZ_STK_STEP} 分必出新貼紙）！`}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${pending > 0 ? `<button class="btn qz-giftbtn" style="min-height:42px;padding:6px 14px;font-size:15px" data-act="qzUnbox">🎁 拆新貼紙（×${pending}）</button>` : ''}
+        <button class="btn ghost" style="min-height:42px;padding:6px 12px;font-size:15px" data-act="openStickers">🌟 貼紙簿（${st.stickers.length}／${STICKERS.length}）</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+SCR.quiz = () => {
+  showScreen('scrQuiz');
+  QZ = null;
+  const st = qzStore();
+  const seen = qzSeenIds(), s3 = qzStar3Ids(), low = qzLowStarIds();
+  const weak3 = s3.filter(id => st.mem[id] && st.mem[id].lv >= 2);
+  const weakAll = low.length + weak3.length;
+  const mc = qzMemCounts();
+  const seenSet = new Set(seen);
+  const chHasSeen = CHAPTERS.find(c => IDIOMS.some(d => d.ch === c.id && seenSet.has(d.id)));
+  if (!CHAPTERS.some(c => c.id === QZ_CFG.chId)) QZ_CFG.chId = (chHasSeen || CHAPTERS[0]).id;
+  if (!QZ_CFG.chTouched && chHasSeen) QZ_CFG.chId = chHasSeen.id;
+  const curCh = CHAPTERS.find(c => c.id === QZ_CFG.chId) || CHAPTERS[0];
+  const curChAll = IDIOMS.filter(d => d.ch === curCh.id);
+  const curChSeen = curChAll.filter(d => seenSet.has(d.id));
+  const curChAvail = QZ_CFG.chAll ? curChAll.length : curChSeen.length;
+  const pending = qzPendingBoxes();
+
+  bar({ title: '🎯 考考你', sub: `積分 ${st.pts} · 貼紙 ${st.stickers.length}／${STICKERS.length}`, back: true });
+  const lead = pending > 0
+    ? `嘩！你有 ${pending} 個驚喜貼紙盒可以拆！快啲撳下面拆禮物，或者再玩一局賺分！`
+    : seen.length
+      ? `歡迎嚟到「考考你」！答啱題目就賺積分，每儲滿 ${QZ_STK_STEP} 分就可以拆一張必出新貼紙！`
+      : `歡迎嚟到「考考你」！未學過都可以先玩新手體驗版，一樣賺到積分拆貼紙！`;
+
+  const qtLabel = { mix: '🎲 混合（意思＋填充）', mean: '💡 睇意思估成語', fill: '📝 情境填充' };
+
+  $('#scrQuiz').innerHTML = `<div class="wrap">
+    <p class="lead">${esc(lead)}${spk(lead)}</p>
+    ${qzStickerBarHTML()}
+
+    <div class="qz-stats">
+      <span class="pill">📚 已睇過 ${seen.length} 個</span>
+      <span class="pill">⭐⭐⭐ 三星 ${s3.length} 個</span>
+      <span class="pill">🎯 未滿三星 ${low.length} 個</span>
+      <span class="pill">🔥 最高連勝 ${st.best || 0}</span>
+      <span class="pill">🎖️ 獎章 ${st.badges || 0}</span>
+    </div>
+
+    ${(mc.hi + mc.mid + mc.ok) > 0 ? `<div class="qz-membar" title="智能記憶優先級：越易錯越常重溫，一 Take Pass 減少重複">
+      <span class="qz-mempill ok">🟢 一 Take Pass 熟練 ${mc.ok} 個（低優先）</span>
+      <span class="qz-mempill mid">🟡 半熟重溫 ${mc.mid} 個（中優先）</span>
+      <span class="qz-mempill hi">🔴 重點加油 ${mc.hi} 個（高優先）</span>
+    </div>` : ''}
+
+    <div class="card">
+      <div class="qz-opts">
+        <div class="g"><span class="gl">每局題數：</span><div class="seg">
+          <button class="${QZ_CFG.count === 5 ? 'on' : ''}" data-act="qzCfg" data-arg="count:5">5 題（快玩）</button>
+          <button class="${QZ_CFG.count === 10 ? 'on' : ''}" data-act="qzCfg" data-arg="count:10">10 題（挑戰）</button>
+        </div></div>
+        <div class="g"><span class="gl">題型：</span><div class="seg">
+          ${['mix', 'mean', 'fill'].map(k => `<button class="${QZ_CFG.qtype === k ? 'on' : ''}" data-act="qzCfg" data-arg="qtype:${k}">${qtLabel[k]}</button>`).join('')}
+        </div></div>
+      </div>
+    </div>
+
+    ${!seen.length ? `<div class="card" style="border:3px dashed var(--orange);background:var(--orange-l)">
+      <h3>🌱 新手未學過成語都玩得！</h3>
+      <p style="margin:4px 0 10px">可以先試玩「新手體驗版」，答啱一局已經差唔多夠分拆第一張貼紙！之後去目錄學多啲成語，系統就會幫你自動配專屬題目。</p>
+      <div class="lr wrapbtn"><button class="btn main" data-act="qzStart" data-arg="demo">🎮 新手體驗試玩（${QZ_CFG.count} 題）</button><button class="btn ghost" data-act="go" data-arg="catalog">📚 去目錄學成語</button></div>
+    </div>` : ''}
+
+    <div class="qz-modes">
+      <button class="qz-mcard rec" data-act="qzStart" data-arg="smart" ${seen.length ? '' : 'disabled'}>
+        <div class="mt">🚀 每日智能混考 <span class="mb">推薦</span></div>
+        <div class="md">智能記憶出題：成日答錯排最高優先、半熟詞居中、一 Take Pass 自動大幅減少重複！</div>
+        <div class="mc">${seen.length ? `可抽題庫：${seen.length} 個已睇過成語` : '學完或睇過最少 1 個成語即解鎖'}</div>
+      </button>
+
+      <button class="qz-mcard s3" data-act="qzStart" data-arg="star3" ${s3.length ? '' : 'disabled'}>
+        <div class="mt">⭐ 三星重溫戰 <span class="mb">溫故知新</span></div>
+        <div class="md">專抽三粒星成語，記實晒嘅會排去最低優先，集中幫你溫未考過或易忘嘅三星詞！</div>
+        <div class="mc">${s3.length ? `已有 ${s3.length} 個三粒星成語` : '攞齊三粒星嘅成語會喺呢度出現'}</div>
+      </button>
+
+      <button class="qz-mcard low" data-act="qzStart" data-arg="low" ${weakAll ? '' : 'disabled'}>
+        <div class="mt">🎯 衝星特訓 <span class="mb">1–2 粒星專攻</span></div>
+        <div class="md">專攻未滿三粒星（1–2 粒星）同中高優先易錯詞，答錯即出字面拆解，肯諗到啱照加分！</div>
+        <div class="mc">${weakAll ? `有 ${low.length} 個未滿星${weak3.length ? `＋${weak3.length} 個三星易錯詞` : ''}等緊你特訓！` : (seen.length ? '太勁喇！暫時冇未滿星或者易錯成語！' : '睇過故事或者做過練習未滿三星就會喺呢度出現')}</div>
+      </button>
+    </div>
+
+    <div class="card" style="border:3px solid #90CAF9;background:#F5FAFF">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">🗂️ 按章節抽考</h3>
+        <button class="tog ${QZ_CFG.chAll ? 'on' : ''}" data-act="qzCfg" data-arg="chAll:toggle" aria-pressed="${QZ_CFG.chAll}" style="font-size:14px;padding:4px 12px">${QZ_CFG.chAll ? '全章挑戰：開' : '只考已學'}</button>
+      </div>
+      <p class="muted" style="margin:4px 0 6px">${QZ_CFG.chAll ? '已開啟全章挑戰：未學過嘅成語都可以先試估，一樣有積分！' : '只抽呢一章你已經睇過／學過嘅成語。'}</p>
+      <select id="qzChSel" class="qz-chsel" aria-label="揀章節">
+        ${CHAPTERS.map(c => {
+          const tot = IDIOMS.filter(d => d.ch === c.id).length;
+          const sn = IDIOMS.filter(d => d.ch === c.id && seenSet.has(d.id)).length;
+          return `<option value="${c.id}" ${c.id === curCh.id ? 'selected' : ''}>${esc(c.name)}（已睇 ${sn}／${tot}）</option>`;
+        }).join('')}
+      </select>
+      <button class="btn" data-act="qzStart" data-arg="chapter" style="width:100%" ${curChAvail ? '' : 'disabled'}>${curChAvail ? `▶ 開始抽考呢一章（可抽 ${curChAvail} 個）` : '呢章仲未有睇過嘅成語（撳右上角可開「全章挑戰」）'}</button>
+    </div>
+
+    ${seen.length ? `<p style="text-align:center;margin-top:10px"><button class="btn ghost" style="min-height:44px;font-size:15px" data-act="qzStart" data-arg="demo">🎮 試玩精選入門題（含未學）</button></p>` : ''}
+  </div>`;
+
+  const sel = $('#qzChSel');
+  if (sel) sel.addEventListener('change', () => { QZ_CFG.chId = +sel.value; QZ_CFG.chTouched = true; SCR.quiz(); });
+  Voice.stage({ t: lead, role: 'teacher' });
+};
+
+function startQuiz(mode) {
+  const pool = qzSelectPool(mode);
+  if (!pool.length) {
+    const t = '呢個模式暫時未有合適嘅成語，試吓揀另一個模式或者先去學幾個成語！';
+    UI.toast(t); Voice.stage({ t, role: 'teacher' }); return;
+  }
+  const seenSet = new Set(qzSeenIds());
+  const qs = pool.map((id, idx) => {
+    const d = BYID[id];
+    let qt = QZ_CFG.qtype;
+    if (qt === 'mix') qt = idx % 2 === 0 ? 'mean' : 'fill';
+    return qzBuildQuestion(d, qt, seenSet);
+  });
+  QZ = { mode, qs, i: 0, streak: 0, maxStreak: 0, firstRight: 0, earnedPts: 0, results: [] };
+  renderQuizPlay();
+}
+
+function renderQuizPlay() {
+  if (!QZ) return SCR.quiz();
+  if (QZ.i >= QZ.qs.length) return renderQuizDone();
+  const q = QZ.qs[QZ.i], d = BYID[q.id], K = 'ABCD';
+  const meta = QZ_MODE_META[QZ.mode] || QZ_MODE_META.smart;
+  const st = stars(d.id), mem = qzStore().mem[d.id];
+  const stBadge = st === 3 ? '⭐⭐⭐ 三星詞' : st > 0 ? `${'⭐'.repeat(st)}${'☆'.repeat(3 - st)} 衝星詞` : '🌱 新挑戰';
+  const memTag = mem ? (mem.lv === 3 ? '<span class="qz-pill" style="background:#FFEBEE;color:#C62828">🔴 重點詞</span>' : mem.lv === 2 ? '<span class="qz-pill" style="background:#FFF8E1;color:#E65100">🟡 重溫詞</span>' : '<span class="qz-pill" style="background:#E8F5E9;color:#2E7D32">🟢 熟練回溫</span>') : '';
+  const typeBadge = q.type === 'fill' ? '📝 情境填充' : '💡 睇意思估成語';
+  const lead = QZ.i === 0 ? `${meta.name.replace(/^[^\u4e00-\u9fffA-Za-z]+/, '')}開始！一共 ${QZ.qs.length} 題，加油！` : '';
+
+  $('#scrQuiz').innerHTML = `<div class="wrap">
+    <div class="qz-strip">
+      <span class="qz-pill">第 ${QZ.i + 1}／${QZ.qs.length} 題 · 🏆 +${QZ.earnedPts} 分</span>
+      <span class="qz-pill type">${typeBadge}</span>
+      <span class="qz-pill" style="background:#FFFDE7;color:#F57F17">${stBadge}</span>
+      ${memTag}
+      ${QZ.streak >= 2 ? `<span class="qz-pill combo">🔥 連中 ${QZ.streak} 題！</span>` : ''}
+    </div>
+    <div class="card qcard has-spk">
+      <div class="q">${esc(q.q).replace(/\n/g, '<br>')}</div>${spk(qSay(q))}
+      <div class="opts">${q.opts.map((o, i) => `<div class="optrow"><button class="opt" data-act="qzAns" data-arg="${i}"><span class="k">${K[i]}</span><span>${esc(o.t)}</span></button>${spk({ t: `${K[i]}，${o.t}` })}</div>`).join('')}</div>
+      <div id="qzHintArea"><button class="hintbtn" data-act="qzHint">💡 俾少少提示</button></div>
+      <div id="fb"></div>
+    </div>
+  </div>`;
+
+  const last = QZ.i === QZ.qs.length - 1;
+  bar({
+    title: meta.name,
+    sub: `第 ${QZ.i + 1}／${QZ.qs.length} 題 · +${QZ.earnedPts} 分`,
+    back: true,
+    bot: `<button class="btn ghost" data-act="qzBackHub">◀ 換模式</button><button class="btn main" id="btnNext" disabled>${last ? '答啱睇成績' : '答啱先可以下一題'}</button>`
+  });
+  Voice.stage((lead ? [{ t: lead, role: 'teacher' }] : []).concat(qSay(q)));
+}
+
+function qzShowHint() {
+  if (!QZ) return;
+  const q = QZ.qs[QZ.i], d = BYID[q.id];
+  if (q.solved) return;
+  q.hintUsed = 1;
+  const ch = CHAPTERS.find(c => c.id === d.ch);
+  const chShort = ch ? (ch.name.split('：')[1] || ch.name) : '';
+  const toneT = { p: '讚人（褒義）', n: '彈人（貶義）', z: '唔讚唔彈（中性）' }[d.tone];
+  const txt = `主題屬於「${chShort}」，第一個字係「${d.w[0]}」，語氣係${toneT}。`;
+  const box = $('#qzHintArea');
+  if (box) box.innerHTML = `<div class="hintbox has-spk">💡 <b>小提示：</b>${esc(txt)}${spk(txt)}</div>`;
+  Sfx.tap();
+  Voice.stage({ t: '小提示：' + txt, role: 'teacher' });
+}
+
+function qzAnswer(i) {
+  if (!QZ) return;
+  const q = QZ.qs[QZ.i], d = BYID[q.id], o = q.opts[i], btn = $$('#scrQuiz .opt')[i];
+  if (!btn || q.solved || btn.classList.contains('tried')) return;
+  const fb = $('#fb');
+
+  if (o.ok) {
+    q.solved = 1; btn.classList.add('right'); $$('#scrQuiz .opt').forEach(b => b.disabled = true);
+    const hintBtn = $('#qzHintArea .hintbtn'); if (hintBtn) hintBtn.disabled = true;
+    const firstTry = !q.missed;
+    let gain = 0, comboBonus = 0;
+    if (firstTry) {
+      QZ.firstRight++;
+      QZ.streak++;
+      if (QZ.streak > QZ.maxStreak) QZ.maxStreak = QZ.streak;
+      comboBonus = QZ.streak >= 3 ? Math.min(6, (QZ.streak - 2) * 2) : 0;
+      gain = 10 + comboBonus;
+    } else if (q.missed === 1) {
+      gain = 5; // 第一次答錯、第二次答啱：正面鼓勵 +5 分
+    } else {
+      gain = 3; // 堅持諗到啱：一樣有 +3 鼓勵分
+    }
+    QZ.earnedPts += gain;
+    const memRec = qzRecordMem(d.id, q.missed);
+    QZ.results.push({ id: d.id, ok: firstTry, missed: q.missed, lv: memRec.lv, gain, type: q.type });
+
+    const comboTxt = firstTry && QZ.streak >= 2 ? ` 🔥 連中 ${QZ.streak} 題！` : '';
+    const head = firstTry
+      ? `${App.praise()}！${App.prof.name ? App.prof.name + '，' : ''}一 Take Pass 答啱！${comboTxt}`
+      : `做得好！肯繼續諗就答啱咗！`;
+    const ptTxt = comboBonus ? `+${gain} 分（含連勝 +${comboBonus}）` : `+${gain} 分`;
+    const memTip = memRec.lv === 1
+      ? '🟢 已標記為「一 Take Pass 熟練」，之後會大大減少重複考呢題！'
+      : memRec.lv === 2
+        ? '🟡 已放入「中優先重溫」，下次再一 Take Pass 就變熟練！'
+        : '🔴 已放入「高優先重點」，之後會多啲幫你重溫到記實為止！';
+    const st = stars(d.id);
+    const starTip = st < 3 ? `<div class="muted" style="margin-top:4px">⭐ 呢個成語目前有 ${st} 粒星，完局後可以一撳去原課補攞第三粒星！</div>` : '';
+
+    fb.innerHTML = `<div class="fb ok has-spk">
+      <div class="head">🎉 ${esc(head)} <span class="qz-ptpill">🏆 ${ptTxt}</span></div>
+      ${pthBar(d, true)}
+      <div>${esc(o.fb)}</div>
+      <div style="margin-top:6px;font-size:16px"><b>例句：</b>${esc(d.ex[0].s)}</div>
+      <div class="muted" style="margin-top:6px;font-weight:700">${memTip}</div>
+      ${starTip}
+      ${spk([head.replace(/🔥/g, '') + `，加 ${gain} 分。`, o.fb, '例句：' + d.ex[0].s])}
+    </div>`;
+    Sfx.ok();
+    if (firstTry) UI.confetti();
+
+    const last = QZ.i === QZ.qs.length - 1;
+    const nb = $('#btnNext');
+    nb.disabled = false; nb.textContent = last ? '睇成績 ▶' : '下一題 ▶'; nb.dataset.act = 'qzNext'; nb.classList.add('pulse');
+    Voice.stage([{ t: head.replace(/🔥/g, '') + `，加 ${gain} 分。`, role: 'teacher' }, { t: o.fb, role: 'teacher' }, { t: last ? '撳「睇成績」睇你今局積分同貼紙進度！' : '撳「下一題」。', role: 'teacher' }]);
+  } else {
+    q.missed++;
+    QZ.streak = 0;
+    btn.classList.add('tried'); btn.disabled = true;
+    const litHint = qzCleanLit(d);
+    const head = '差少少，唔緊要！';
+    const enc = q.missed === 1 ? '睇完提示再揀啱，一樣有 +5 鼓勵分！' : '慢慢諗唔使急，答啱一樣有鼓勵分！';
+    fb.innerHTML = `<div class="fb no has-spk">
+      <div class="head">🤔 ${head}</div>
+      你揀咗「${esc(o.t)}」——${esc(o.fb)}<br>
+      <div style="margin-top:6px"><b>🔍 字面提示：</b>${esc(litHint)}</div>
+      <div style="margin-top:6px"><b>${enc}</b></div>
+      <div style="margin-top:8px"><button class="btn ghost" style="min-height:38px;padding:4px 12px;font-size:14px" data-act="openIdiom" data-arg="${d.id}">👀 重溫呢個故事</button></div>
+      ${spk([head, `你揀咗${o.t}。`, o.fb, '小提示：' + litHint.replace(/＿+/g, '呢個成語'), enc])}
+    </div>`;
+    Sfx.soft();
+    Voice.stage([{ t: head, role: 'teacher' }, { t: o.fb, role: 'teacher' }, { t: '小提示：' + litHint.replace(/＿+/g, '呢個成語'), role: 'teacher' }, { t: enc, role: 'teacher' }]);
+  }
+}
+
+function renderQuizDone() {
+  const st = qzStore();
+  const total = QZ.qs.length, okN = QZ.firstRight, pct = total ? Math.round(okN * 100 / total) : 0;
+  if (!QZ.savedDone) {
+    QZ.savedDone = true;
+    const finishBonus = total >= 5 ? 5 : 0;
+    const perfectBonus = (okN === total && total >= 3) ? 10 : 0;
+    QZ.bonusPts = finishBonus + perfectBonus;
+    QZ.totalPts = QZ.earnedPts + QZ.bonusPts;
+    st.play = (st.play || 0) + 1;
+    st.round = (st.round || 0) + 1;
+    st.right = (st.right || 0) + okN;
+    st.pts = (st.pts || 0) + QZ.totalPts;
+    if (QZ.maxStreak > (st.best || 0)) st.best = QZ.maxStreak;
+    QZ.badgeName = '';
+    if (okN === total && total >= 3) {
+      st.badges = (st.badges || 0) + 1;
+      QZ.badgeName = QZ.mode === 'low' ? '🎖️ 衝星特訓獎章' : QZ.mode === 'star3' ? '🏆 三星記憶王獎章' : '🏅 滿分小狀元獎章';
+    }
+    App.save();
+  }
+
+  const pending = qzPendingBoxes();
+  const missedRes = QZ.results.filter(r => !r.ok);
+  const missedIds = [...new Set(missedRes.map(r => r.id))];
+  const rightIds = [...new Set(QZ.results.filter(r => r.ok).map(r => r.id))];
+  const boostIds = [...new Set(QZ.results.map(r => r.id).filter(id => stars(id) < 3))];
+  const meta = QZ_MODE_META[QZ.mode] || QZ_MODE_META.smart;
+  const lead = okN === total
+    ? `太犀利喇！${App.prof.name ? App.prof.name + '，' : ''}全對 ${okN} 題，今局一口氣賺咗 ${QZ.totalPts} 分！`
+    : `挑戰完成！今局一次答啱 ${okN}／${total} 題，總共賺咗 ${QZ.totalPts} 分！`;
+
+  const lvBadge = id => {
+    const m = st.mem[id];
+    if (!m) return '';
+    if (m.lv === 3) return '<span class="qz-mempill hi">🔴 高優先</span>';
+    if (m.lv === 2) return '<span class="qz-mempill mid">🟡 中優先</span>';
+    return '<span class="qz-mempill ok">🟢 熟練</span>';
+  };
+  const revCard = id => {
+    const d = BYID[id], sc = stars(id);
+    return `<div class="qz-rev">
+      <div class="rw"><span>${esc(d.w)} <small class="muted">（${'⭐'.repeat(sc)}${'☆'.repeat(3 - sc)}）</small> ${lvBadge(id)}</span>${spk([d.w + '。', d.mean], 'inline')}</div>
+      ${pthBar(d)}
+      <div class="rm">${esc(d.mean)}</div>
+      <div class="ra">
+        <button class="btn ghost" data-act="learn" data-arg="${d.id}">📖 重溫故事</button>
+        ${sc < 3 ? `<button class="btn green" data-act="practice" data-arg="${d.id}">⭐ 補攞第三粒星</button>` : `<button class="btn ghost" data-act="openIdiom" data-arg="${d.id}">🔍 睇詳情</button>`}
+      </div>
+    </div>`;
+  };
+
+  $('#scrQuiz').innerHTML = `<div class="wrap">
+    <div class="card done has-spk">
+      <h2>${okN === total ? '🏆' : '🎉'} ${esc(lead)}</h2>${spk([lead, QZ.badgeName ? '恭喜你獲得' + QZ.badgeName : '', pending > 0 ? `你有 ${pending} 個驚喜貼紙盒可以拆喇！` : ''])}
+      ${QZ.badgeName ? `<div class="qz-badge">${QZ.badgeName}</div>` : ''}
+      <div class="qz-stats" style="justify-content:center;margin-top:10px">
+        <span class="pill">🏆 今局 +${QZ.totalPts} 分${QZ.bonusPts ? `（含完賽獎勵 +${QZ.bonusPts}）` : ''}</span>
+        <span class="pill">✅ 一 Take Pass ${okN}／${total}（${pct}%）</span>
+        <span class="pill">🔥 今局連勝 ${QZ.maxStreak} 題</span>
+        <span class="pill">🎖️ 總獎章 ${st.badges}</span>
+      </div>
+    </div>
+
+    ${qzStickerBarHTML()}
+
+    ${missedIds.length ? `<div class="card"><h3 style="color:#E65100">💪 今次需要重溫（${missedIds.length} 個）</h3><p class="muted" style="margin:0 0 8px">系統已經自動調高呢幾個成語嘅出題優先級（🔴 高優先／🟡 中優先），下次會多啲幫你重溫：</p>${missedIds.map(revCard).join('')}</div>` : ''}
+
+    ${!missedIds.length && boostIds.length ? `<div class="card" style="background:var(--green-l);border:2px solid #81C784"><h3 style="color:var(--green)">⭐ 趁熱打鐵：去原課補攞第三粒星！</h3><p class="muted" style="margin:0 0 8px">你今局全部一 Take Pass！以下呢幾個成語仲未滿三粒星，趁記得咁清去原課拎埋第三粒星啦：</p>${boostIds.map(revCard).join('')}</div>` : ''}
+
+    ${rightIds.length ? `<div class="card"><h3>🟢 今次一 Take Pass（${rightIds.length} 個 · 已調低重出機率）</h3><div class="qz-okchips">${rightIds.map(id => `<button class="qz-okchip" data-act="openIdiom" data-arg="${id}">${esc(BYID[id].w)} ${'⭐'.repeat(stars(id))}</button>`).join('')}</div></div>` : ''}
+  </div>`;
+
+  bar({
+    title: meta.name + ' · 結算',
+    sub: `今局 +${QZ.totalPts} 分 · 累計 ${st.pts} 分`,
+    back: true,
+    bot: pending > 0
+      ? `<button class="btn qz-giftbtn" data-act="qzUnbox">🎁 拆新貼紙（×${pending}）</button><button class="btn main" data-act="qzReplay">🔁 再玩一局</button>`
+      : `<button class="btn ghost" data-act="qzBackHub">🎯 換個模式</button><button class="btn main pulse" data-act="qzReplay">🔁 再玩一局</button>`
+  });
+  Sfx.win();
+  if (pct >= 60 || pending > 0) UI.confetti();
+  Voice.stage([
+    { t: lead, role: 'teacher' },
+    QZ.badgeName ? { t: '恭喜你獲得' + QZ.badgeName.replace(/^[^\u4e00-\u9fff]+/, ''), role: 'teacher' } : null,
+    pending > 0 ? { t: `好消息！你有 ${pending} 個驚喜貼紙盒可以拆，撳個禮物掣睇吓抽中邊張新貼紙！`, role: 'teacher' } : null
+  ]);
+}
+
+/* ---------- 🌟 必出新貼紙驚喜拆盒 ＋ 貼紙簿 ---------- */
+function qzUnboxSticker() {
+  const st = qzStore();
+  if (qzPendingBoxes() <= 0) { openStickers(); return; }
+  const locked = STICKERS.filter(s => !st.stickers.includes(s.id));
+  if (!locked.length) { openStickers(); return; }
+  const picked = locked[Math.floor(Math.random() * locked.length)];
+  st.stickers.push(picked.id);
+  st.unboxed = (st.unboxed || 0) + 1;
+  if (!st.fav) st.fav = picked.id;
+  App.save();
+
+  const more = qzPendingBoxes();
+  const speech = `恭喜你拆到新貼紙：${picked.name}！成語係「${picked.w}」。${picked.motto}`;
+  UI.modal(`<div class="stk-unbox">
+    <button class="spk" data-act="qzRefreshModalClose" aria-label="關閉" style="background:#ECEFF1;color:#333">✕</button>
+    <div class="muted" style="font-weight:800">🎉 必出新貼紙 · 第 ${st.stickers.length}／${STICKERS.length} 張</div>
+    ${stickerSVG(picked, false, 'stk-big')}
+    <div class="stk-title">${esc(picked.name)}</div>
+    <div style="font-size:17px;font-weight:800;color:#1565C0">成語：${esc(picked.w)}</div>
+    <div class="stk-motto has-spk">💬 ${esc(picked.motto)}${spk(speech)}</div>
+    <div class="lr wrapbtn" style="justify-content:center;margin-top:12px">
+      ${more > 0 ? `<button class="btn qz-giftbtn" data-act="qzUnbox">🎁 再拆下一個（仲有 ${more} 個）</button>` : ''}
+      <button class="btn main" data-act="setFavStk" data-arg="${picked.id}">⭐ 設做招牌貼紙</button>
+      <button class="btn ghost" data-act="openStickers">🌟 睇貼紙簿</button>
+      <button class="btn ghost" data-act="qzRefreshModalClose">✔ 收好</button>
+    </div>
+  </div>`);
+  Sfx.win();
+  UI.confetti();
+  Voice.stage({ t: speech, role: 'teacher' });
+}
+
+function openStickers() {
+  const st = qzStore(), gotSet = new Set(st.stickers);
+  const pending = qzPendingBoxes();
+  const need = qzPtsToNext();
+  const head = `🌟 我嘅成語貼紙簿（${st.stickers.length}／${STICKERS.length}）`;
+  const sub = st.stickers.length >= STICKERS.length
+    ? '你已經集齊晒全部 24 張貼紙！撳任何一張貼紙可以聽鼓勵說話，或者設做招牌貼紙。'
+    : pending > 0
+      ? `你有 ${pending} 個驚喜貼紙盒未拆！每張保證全新唔重複，快啲拆開睇吓啦！`
+      : `玩「考考你」每儲滿 ${QZ_STK_STEP} 分就可以拆一張新貼紙（依家 ${st.pts} 分，再儲 ${need} 分就拆得）！`;
+
+  let body = `<h3 style="margin-top:0">${head}</h3><button class="spk" data-act="qzRefreshModalClose" aria-label="關閉" style="background:#ECEFF1;color:#333">✕</button>
+    <p class="muted" style="margin:4px 0 8px;font-weight:700">${esc(sub)}</p>
+    ${pending > 0 ? `<p style="text-align:center;margin:8px 0"><button class="btn qz-giftbtn" data-act="qzUnbox">🎁 即刻拆驚喜貼紙盒（×${pending}）</button></p>` : ''}`;
+
+  STICKER_THEMES.forEach(th => {
+    const list = STICKERS.filter(s => s.th === th.id);
+    const cnt = list.filter(s => gotSet.has(s.id)).length;
+    body += `<div class="stk-theme"><span>${th.name}</span><span class="muted">${cnt}／${list.length}</span></div><div class="stk-grid">`;
+    list.forEach(s => {
+      const got = gotSet.has(s.id), isFav = st.fav === s.id;
+      if (got) {
+        body += `<button class="stk-card got ${isFav ? 'fav' : ''}" data-act="tapStk" data-arg="${s.id}" aria-label="${esc(s.name)}">
+          ${isFav ? '<span class="stk-ftag">招牌</span>' : ''}
+          ${stickerSVG(s, false)}
+          <span class="stk-n">${esc(s.name)}</span>
+          <span class="stk-id">${esc(s.w)}</span>
+        </button>`;
+      } else {
+        body += `<div class="stk-card lock" aria-label="未解鎖貼紙">
+          ${stickerSVG(s, true)}
+          <span class="stk-n">未解鎖</span>
+          <span class="stk-id">儲分拆禮物</span>
+        </div>`;
+      }
+    });
+    body += `</div>`;
+  });
+
+  body += `<p style="text-align:center;margin-top:12px"><button class="btn" data-act="qzRefreshModalClose">✔ 關閉</button></p>`;
+  UI.modal(body);
+}
+
+function tapSticker(id) {
+  const s = STK_BYID[id]; if (!s) return;
+  const st = qzStore();
+  st.fav = id;
+  App.save();
+  Sfx.ok();
+  const msg = `${s.name}！${s.w}：${s.motto}（已設做你嘅招牌貼紙！）`;
+  UI.toast(`⭐ 已將「${s.name}」設做招牌貼紙！`, 2400);
+  openStickers();
+  Voice.stage({ t: `${s.name}。${s.w}。${s.motto}`, role: 'teacher' });
+}
+
 /* ---------- 延伸閱讀 ---------- */
 SCR.read = () => {
   showScreen('scrRead'); bar({ title: '延伸閱讀／聽書', back: true });
@@ -18197,7 +19026,7 @@ const ACT = {
   pickG(g) { App.prof.g = g; if (!App.prof.nameEdited) $('#nameIn').value = g === 'f' ? '小欣' : '小明'; $$('.av').forEach(b => b.classList.toggle('sel', b.dataset.arg === g)); const t = g === 'f' ? '你揀咗女仔。' : '你揀咗男仔。'; Voice.stage({ t, role: g === 'f' ? 'girl' : 'boy' }); },
   avatarOk() { const v = ($('#nameIn').value || '').trim(); App.prof.name = v || (App.prof.g === 'f' ? '小欣' : '小明'); App.prof.chosen = true; App.save(); if (TownV && TownV.townRefs) { TownV.clear(); TownV.stop(); TownV = null; } App.hist = []; go('catalog', null, true); },
   go(n) { if (n === 'catalog') { App.hist = []; return go('catalog', null, true); } go(n); },
-  back() { back(); },
+  back() { if (App.cur && App.cur.name === 'quiz' && QZ) { QZ = null; SCR.quiz(); return; } back(); },
   openIdiom(id) { if (App.cur.name === 'lesson') { App.hist = App.hist.filter(h => h.name === 'catalog'); } L = null; go('hub', id); },
   learn(id) { L = null; go('lesson', { id, step: 0 }); },
   practice(id) { if (!L || L.id !== id) L = null; go('lesson', { id, step: 3 }, App.cur.name === 'lesson'); },
@@ -18215,12 +19044,24 @@ const ACT = {
   saveCh(id) { const c = CHAPTERS.find(x => x.id === +id || x.id === id), got = IDIOMS.filter(d => d.ch === c.id && isDone(d.id)); cardImage(c.name.split('：')[0], c.name.split('：')[1] || '', got.map(d => ({ h: d.w, b: d.short + '。例：' + d.ex[0].s })), 'chengyu-chapter-' + (CHAPTERS.indexOf(c) + 1)); },
   cardShare() { cardShare(); }, cardDl() { cardDl(); }, cardClose() { UI.close(); if (CARD) { setTimeout(() => URL.revokeObjectURL(CARD.url), 500); CARD = null; } },
   review() { startReview(); }, rvAns(i) { rvAns(+i); }, rvNext() { RV.i++; renderReview(); },
+  qzCfg(arg) { const [k, v] = String(arg).split(':'); if (k === 'count') QZ_CFG.count = +v; else if (k === 'qtype') QZ_CFG.qtype = v; else if (k === 'chAll') QZ_CFG.chAll = !QZ_CFG.chAll; Sfx.tap(); SCR.quiz(); },
+  qzStart(mode) { startQuiz(mode); },
+  qzAns(i) { qzAnswer(+i); },
+  qzHint() { qzShowHint(); },
+  qzNext() { if (!QZ) return; QZ.i++; renderQuizPlay(); },
+  qzReplay() { if (!QZ) return SCR.quiz(); startQuiz(QZ.mode); },
+  qzBackHub() { QZ = null; SCR.quiz(); },
+  qzUnbox() { qzUnboxSticker(); },
+  openStickers() { openStickers(); },
+  tapStk(id) { tapSticker(id); },
+  setFavStk(id) { if (!STK_BYID[id]) return; qzStore().fav = id; App.save(); Sfx.ok(); UI.toast(`⭐ 已將「${STK_BYID[id].name}」設做招牌貼紙！`); openStickers(); },
+  qzRefreshModalClose() { UI.close(); if (App.cur && App.cur.name === 'quiz') { if (QZ && QZ.i >= QZ.qs.length) renderQuizDone(); else if (!QZ) SCR.quiz(); } else if (App.cur && App.cur.name === 'catalog') SCR.catalog(); else if (App.cur && App.cur.name === 'dex') SCR.dex(); },
   settings() { openSettings(); }, closeModal() { UI.close(); },
   setTog(k) { App.set[k] = !App.set[k]; App.save(); openSettings(); if (k === 'auto' && !App.set.auto) Voice.cut(); },
   setRate(v) { App.set.rate = +v; App.save(); openSettings(); Voice.say('試吓呢個速度。'); },
   editAvatar() { UI.close(); go('avatar'); },
   resetAsk() { UI.modal(`<h3>🗑️ 真係要重設？</h3><p>所有學過嘅成語、星星同技巧都會清除，返唔到轉頭。</p><div class="lr"><button class="btn ghost" data-act="settings">唔好，返去</button><button class="btn" style="background:#C62828;box-shadow:0 4px 0 #7F0000" data-act="resetDo">確定重設</button></div>`); Voice.say('真係要重設？所有學過嘅成語、星星同技巧都會清除。'); },
-  resetDo() { App.prog = { l: {}, sk: {} }; App.save(); L = null; SK = null; UI.close(); UI.toast('已經重設咗進度。'); App.hist = []; go('catalog', null, true); },
+  resetDo() { App.prog = { l: {}, sk: {}, qz: { play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, miss: {}, mem: {} } }; App.save(); L = null; SK = null; QZ = null; UI.close(); UI.toast('已經重設咗進度。'); App.hist = []; go('catalog', null, true); },
   pause() { Voice.toggle(); },
   home() { App.hist = []; go('catalog', null, true); }
 };
@@ -18239,7 +19080,7 @@ function boot() {
     const f = ACT[a.dataset.act]; if (f) { f(a.dataset.arg, a); } else console.warn('冇呢個動作', a.dataset.act);
   });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('flip')) { e.preventDefault(); ACT.flip(null, e.target); } });
-  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') UI.close(); });
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') { if ($('#modalBox .stk-unbox') || $('#modalBox .stk-grid')) ACT.qzRefreshModalClose(); else UI.close(); } });
   if (window.speechSynthesis && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)) document.addEventListener('visibilitychange', () => { if (document.hidden) Voice.pause(); });
   Voice.ui();
   go('start', null, true);
