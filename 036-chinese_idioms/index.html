@@ -355,6 +355,42 @@ h2.sec{margin:22px 0 4px;font-size:22px}
 .fav-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF8E1;border:2px solid #FFD54F;border-radius:999px;padding:2px 12px 2px 6px;font-size:14px;font-weight:800;color:#E65100}
 .fav-chip svg{width:28px;height:28px;display:block}
 
+.stk-th-badge{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px}
+.stk-th-badge.open{background:var(--green-l);color:var(--green)}
+.stk-th-badge.lock{background:#ECEFF1;color:#546E7A}
+.qz-lesson-pt{display:inline-flex;align-items:center;gap:6px;background:var(--orange-l);border:2px solid #FFB74D;color:#E65100;border-radius:999px;padding:4px 14px;font-size:16px;font-weight:900;margin:8px 0}
+.qz-unlock-box{background:linear-gradient(135deg,#FFF8E1,#FFF3E0);border:3px solid #FFB300;border-radius:16px;padding:10px 14px;margin:10px auto;max-width:520px;font-weight:800;color:#E65100}
+
+/* 6 級難度分級徽章與升級進度 */
+.lv-tag{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;border:1.5px solid transparent;line-height:1.35;white-space:nowrap}
+.lv-tag.lg{font-size:14px;padding:3px 12px}
+.lv-tag.lv1{background:#E8F5E9;color:#2E7D32;border-color:#A5D6A7}
+.lv-tag.lv2{background:#E3F2FD;color:#1565C0;border-color:#90CAF9}
+.lv-tag.lv3{background:#FFF3E0;color:#E65100;border-color:#FFCC80}
+.lv-tag.lv4{background:#F3E5F5;color:#6A1B9A;border-color:#CE93D8}
+.lv-tag.lv5{background:#FCE4EC;color:#AD1457;border-color:#F48FB1}
+.lv-tag.lv6{background:#FFF8E1;color:#8D5500;border-color:#FFD54F}
+.icard .meta-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-right:52px;margin-bottom:2px}
+.lv-panel{background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px 14px;margin:10px 0 12px;box-shadow:0 3px 0 var(--line)}
+.lv-panel-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.lv-panel-title{font-weight:900;font-size:17px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lv-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:6px}
+.lv-tab{border:2.5px solid var(--line);background:#FFFDF8;border-radius:14px;padding:6px 8px;text-align:left;display:flex;flex-direction:column;gap:2px;transition:transform .12s}
+.lv-tab:active{transform:scale(.97)}
+.lv-tab .lt1{font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.lv-tab .lt2{font-size:11.5px;color:var(--soft);font-weight:700}
+.lv-tab .ltbar{height:6px;background:#EFE9DC;border-radius:999px;overflow:hidden;margin-top:3px}
+.lv-tab .ltfill{height:100%;border-radius:999px;transition:width .35s}
+.lv-tab.on{border-color:var(--orange);background:var(--orange-l);box-shadow:0 2px 0 #F57C00}
+.lv-tab.on.lv1{border-color:#2E7D32;background:#E8F5E9;box-shadow:0 2px 0 #2E7D32}
+.lv-tab.on.lv2{border-color:#1565C0;background:#E3F2FD;box-shadow:0 2px 0 #1565C0}
+.lv-tab.on.lv3{border-color:#E65100;background:#FFF3E0;box-shadow:0 2px 0 #E65100}
+.lv-tab.on.lv4{border-color:#6A1B9A;background:#F3E5F5;box-shadow:0 2px 0 #6A1B9A}
+.lv-tab.on.lv5{border-color:#AD1457;background:#FCE4EC;box-shadow:0 2px 0 #AD1457}
+.lv-tab.on.lv6{border-color:#8D5500;background:#FFF8E1;box-shadow:0 2px 0 #8D5500}
+.lv-banner{border-radius:16px;padding:10px 14px;margin:8px 0 4px;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qz-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:10px 0}
+
 </style>
 </head>
 <body>
@@ -17704,17 +17740,43 @@ const KEY = 'cyTown.v1';
 const App = {
   set: { auto: true, rate: 1, roles: true, unlockAll: false },
   prof: { name: '', g: 'm', chosen: false, nameEdited: false },
-  prog: { l: {}, sk: {}, qz: { play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, miss: {}, mem: {} } },
+  prog: { l: {}, sk: {}, qz: { play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, demoDone: 0, miss: {}, mem: {} } },
   cur: null, hist: [],
-  load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(this.set, d.set || {}); Object.assign(this.prof, d.prof || {}); this.prog = Object.assign({ l: {}, sk: {} }, d.prog || {}); this.prog.qz = Object.assign({ play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, miss: {}, mem: {} }, this.prog.qz || {}); if (!Array.isArray(this.prog.qz.stickers)) this.prog.qz.stickers = []; if (!this.prog.qz.miss) this.prog.qz.miss = {}; if (!this.prog.qz.mem) this.prog.qz.mem = {}; } } catch (e) { } },
+  load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(this.set, d.set || {}); Object.assign(this.prof, d.prof || {}); this.prog = Object.assign({ l: {}, sk: {} }, d.prog || {}); this.prog.qz = Object.assign({ play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, demoDone: 0, miss: {}, mem: {} }, this.prog.qz || {}); if (!Array.isArray(this.prog.qz.stickers)) this.prog.qz.stickers = []; if (!this.prog.qz.miss) this.prog.qz.miss = {}; if (!this.prog.qz.mem) this.prog.qz.mem = {}; } } catch (e) { } },
   save() { try { localStorage.setItem(KEY, JSON.stringify({ set: this.set, prof: this.prof, prog: this.prog })); } catch (e) { } },
   praise() { return this.prof.g === 'f' ? '叻女' : '叻仔'; }
 };
 const IDIOM_PY = {"shouzhu":"shǒu zhū dài tù","huashe":"huà shé tiān zú","wangyang":"wáng yáng bǔ láo","yaner":"yǎn ěr dào líng","kezhou":"kè zhōu qiú jiàn","bamiao":"bá miáo zhù zhǎng","maodun":"zì xiāng máo dùn","duiniu":"duì niú tán qín","beigong":"bēi gōng shé yǐng","yegong":"yè gōng hào lóng","lanyu":"làn yú chōng shù","hualong":"huà lóng diǎn jīng","mozhen":"mó chǔ chéng zhēn","bantu":"bàn tú ér fèi","wenji":"wén jī qǐ wǔ","saiweng":"sài wēng shī mǎ","yugong":"yú gōng yí shān","mengmu":"mèng mǔ sān qiān","zaobi":"záo bì tōu guāng","xiongzhu":"xiōng yǒu chéng zhú","zhengren":"zhèng rén mǎi lǚ","nanyuan":"nán yuán běi zhé","handan":"hán dān xué bù","dongshi":"dōng shī xiào pín","maidu":"mǎi dú huán zhū","qiren":"qǐ rén yōu tiān","mangren":"máng rén mō xiàng","zhaosan":"zhāo sān mù sì","yilin":"yí lín dào fǔ","yiye":"yī yè zhàng mù","hulun":"hú lún tūn zǎo","yelang":"yè láng zì dà","zhilu":"zhǐ lù wéi mǎ","sanren":"sān rén chéng hǔ","jinggong":"jīng gōng zhī niǎo","wangmei":"wàng méi zhǐ kě","huabing":"huà bǐng chōng jī","banmen":"bān mén nòng fǔ","antu":"àn tú suǒ jì","zhishang":"zhǐ shàng tán bīng","mingluo":"míng luò sūn shān","huangliang":"huáng liáng yī mèng","tianyi":"tiān yī wú fèng","yumu":"yú mù hùn zhū","nongqiao":"nòng qiǎo chéng zhuō","yiming":"yī míng jīng rén","caochuan":"cǎo chuán jiè jiàn","jinyu":"jīn yù qí wài","nangying":"náng yíng yìng xuě","chengmen":"chéng mén lì xuě","weibian":"wéi biān sān jué","shoubu":"shǒu bù shì juàn","shuidi":"shuǐ dī shí chuān","shuneng":"shú néng shēng qiǎo","zhuanxin":"zhuān xīn zhì zhì","yipu":"yī pù shí hán","feiqin":"fèi qǐn wàng shí","chizhi":"chí zhī yǐ héng","qieer":"qiè ér bù shě","youzhi":"yǒu zhì jìng chéng","jingyi":"jīng yì qiú jīng","xuewu":"xué wú zhǐ jìng","weiyu":"wèi yǔ chóu móu","juan":"jū ān sī wēi","qutu":"qū tū xǐ xīn","fangwei":"fáng wēi dù jiàn","qianche":"qián chē zhī jiàn","linke":"lín kě jué jǐng","huiji":"huì jí jì yī","duizheng":"duì zhèng xià yào","juyi":"jǔ yī fǎn sān","wengu":"wēn gù zhī xīn","buchi":"bù chǐ xià wèn","qingchu":"qīng chū yú lán","guamu":"guā mù xiāng kàn","daqi":"dà qì wǎn chéng","lebu":"lè bù sī shǔ","chunwang":"chún wáng chǐ hán","yiyezhi":"yī yè zhī qiū","beishui":"bēi shuǐ chē xīn","yixin":"yī xīn yī yì","sanxin":"sān xīn liǎng yì","qishang":"qī shàng bā xià","qizui":"qī zuǐ bā shé","luanqi":"luàn qī bā zāo","simian":"sì miàn bā fāng","wuyan":"wǔ yán liù sè","wuguang":"wǔ guāng shí sè","jiuniu":"jiǔ niú yī máo","jiusi":"jiǔ sǐ yī shēng","shiquan":"shí quán shí měi","yigan":"yī gān èr jìng","wanzhong":"wàn zhòng yī xīn","banjin":"bàn jīn bā liǎng","yiwu":"yī wǔ yī shí","yiju":"yī jǔ liǎng dé","yijian":"yī jiàn shuāng diāo","qianjun":"qiān jūn yī fà","baifa":"bǎi fā bǎi zhòng","yinuo":"yī nuò qiān jīn","kongrong":"kǒng róng ràng lí","fujing":"fù jīng qǐng zuì","wanbi":"wán bì guī zhào","dagong":"dà gōng wú sī","tiemian":"tiě miàn wú sī","liangxiu":"liǎng xiù qīng fēng","ximu":"xǐ mù lì xìn","yaner2":"yán ér yǒu xìn","xuezhong":"xuě zhōng sòng tàn","jinshang":"jǐn shàng tiān huā","jushou":"jǔ shǒu zhī láo","zhuren":"zhù rén wéi lè","shijin":"shí jīn bù mèi","yifan":"yī fàn qiān jīn","zunshi":"zūn shī zhòng dào","tuiji":"tuī jǐ jí rén","yide":"yǐ dé bào yuàn","huannan":"huàn nàn yǔ gòng","tongzhou":"tóng zhōu gòng jì","shouwang":"shǒu wàng xiāng zhù","woxin":"wò xīn cháng dǎn","pofu":"pò fǔ chén zhōu","beishuiz":"bèi shuǐ yī zhàn","simian2":"sì miàn chǔ gē","caomu":"cǎo mù jiē bīng","yigu":"yī gǔ zuò qì","tuibi":"tuì bì sān shè","weiwei":"wéi wèi jiù zhào","maosui":"máo suì zì jiàn","sangu":"sān gù cǎo lú","shiru":"shì rú pò zhú","toubi":"tóu bǐ cóng róng","buru":"bù rù hǔ xué","xianfa":"xiān fā zhì rén","chuqi":"chū qí zhì shèng","zhiji":"zhī jǐ zhī bǐ","jingzhong":"jīng zhōng bào guó","jugong":"jū gōng jìn cuì","jiegan":"jiē gān ér qǐ","laoma":"lǎo mǎ shí tú","xinbu":"xīn bù zài yān","quanshen":"quán shén guàn zhù","mubu":"mù bù zhuǎn jīng","shoumang":"shǒu máng jiǎo luàn","zuoli":"zuò lì bù ān","xinggao":"xìng gāo cǎi liè","chuitou":"chuí tóu sàng qì","xinxi":"xīn xǐ ruò kuáng","xinhua":"xīn huā nù fàng","tixin":"tí xīn diào dǎn","danzhan":"dǎn zhàn xīn jīng","huangran":"huǎng rán dà wù","pobu":"pò bù jí dài","yiyi":"yī yī bù shě","xichu":"xǐ chū wàng wài","tixiao":"tí xiào jiē fēi","ruowu":"ruò wú qí shì","ziyan":"zì yán zì yǔ","mianhong":"miàn hóng ěr chì","zhangkou":"zhāng kǒu jié shé","rumu":"rù mù sān fēn","yizi":"yī zì qiān jīn","luoyang":"luò yáng zhǐ guì","qibu":"qī bù chéng shī","caigao":"cái gāo bā dǒu","xuefu":"xué fù wǔ chē","jianglang":"jiāng láng cái jìn","yaowen":"yǎo wén jiáo zì","chukou":"chū kǒu chéng zhāng","miaobi":"miào bǐ shēng huā","yanjian":"yán jiǎn yì gāi","duida":"duì dá rú liú","kouruo":"kǒu ruò xuán hé","taotao":"tāo tāo bù jué","yuzhong":"yǔ zhòng xīn cháng","paozhuan":"pāo zhuān yǐn yù","yinren":"yǐn rén rù shèng","xuxu":"xǔ xǔ rú shēng","yizishi":"yī zì zhī shī","wenyi":"wén yī zhī shí","kuafu":"kuā fù zhú rì","nvwa":"nǚ wā bǔ tiān","houyi":"hòu yì shè rì","kaitian":"kāi tiān pì dì","shiwai":"shì wài táo yuán","paoding":"páo dīng jiě niú","youren":"yóu rèn yǒu yú","baxian":"bā xiān guò hǎi","jieze":"jié zé ér yú","canghai":"cāng hǎi sāng tián","daiji":"dāi ruò mù jī","yiri":"yī rì qiān lǐ","baihua":"bǎi huā qí fàng","chunfeng":"chūn fēng huà yǔ","fenghe":"fēng hé rì lì","bingtian":"bīng tiān xuě dì","shanming":"shān míng shuǐ xiù","tianfan":"tiān fān dì fù","wangyang2":"wàng yáng xīng tàn","qiaoduo":"qiǎo duó tiān gōng","jingdi":"jǐng dǐ zhī wā","zuojing":"zuò jǐng guān tiān","hujia":"hú jiǎ hǔ wēi","yuanmu":"yuán mù qiú yú","tangbi":"táng bì dǎng chē","toushu":"tóu shǔ jì qì","yishi":"yī shí èr niǎo","duyi":"dú yī wú èr","sanyan":"sān yán liǎng yǔ","wuhua":"wǔ huā bā mén","qianjun2":"qiān jūn wàn mǎ","qianfang":"qiān fāng bǎi jì","liangbai":"liǎng bài jù shāng","yisi":"yī sī bù gǒu","fengsheng":"fēng shēng hè lì","jiazhi":"jià zhí lián chéng","dianshi":"diǎn shí chéng jīn","tanhua":"tán huā yī xiàn","jingtao":"jīng tāo hài làng","botao":"bō tāo xiōng yǒng","fengping":"fēng píng làng jìng","haikuo":"hǎi kuò tiān kōng","tianchang":"tiān cháng dì jiǔ","shuiluo":"shuǐ luò shí chū","shuidao":"shuǐ dào qú chéng","jujing":"jù jīng huì shén","jinxin":"jìn xīn jìn lì","quanli":"quán lì yǐ fù","jianchi":"jiān chí bù xiè","yeyi":"yè yǐ jì rì","tongxiao":"tōng xiāo dá dàn","zhengfen":"zhēng fēn duó miǎo","zhizheng":"zhǐ zhēng zhāo xī","kuxin":"kǔ xīn gū yì","jingwei":"jīng wèi tián hǎi","cuxin":"cū xīn dà yì","xiaoxin":"xiǎo xīn yì yì","cuzhi":"cū zhī dà yè","deguo":"dé guò qiě guò","shier":"shì ér bù jiàn","tinger":"tīng ér bù wén","shushi":"shú shì wú dǔ","fuyan":"fū yǎn sè zé","benmo":"běn mò dào zhì","sheben":"shě běn zhú mò","zouma":"zǒu mǎ kàn huā","tuoni":"tuō ní dài shuǐ","mudeng":"mù dèng kǒu dāi","meifei":"méi fēi sè wǔ","huantian":"huān tiān xǐ dì","choumei":"chóu méi kǔ liǎn","xingzhi":"xìng zhì bó bó","yiran":"yí rán zì dé","nuqi":"nù qì chōng chōng","kuxiao":"kū xiào bù dé","qingbu":"qíng bù zì jīn","wuyou":"wú yōu wú lǜ","ziyou":"zì yóu zì zài","wuju":"wú jū wú shù","xiaoyao":"xiāo yáo zì zài","jinjin":"jīn jīn yǒu wèi","weitong":"wèi tóng jiáo là","jibu":"jí bù kě dài","congrong":"cóng róng bù pò","mantiao":"màn tiáo sī lǐ","banxin":"bàn xìn bàn yí","duri":"dù rì rú nián","yanming":"yǎn míng shǒu kuài","guangming":"guāng míng zhèng dà","tangtang":"táng táng zhèng zhèng","leiluo":"guāng míng lěi luò","toutou":"tōu tōu mō mō","guigui":"guǐ guǐ suì suì","jiagong":"jiǎ gōng jì sī","sunren":"sǔn rén lì jǐ","leyu":"lè yú zhù rén","jianyi":"jiàn yì yǒng wéi","jiansi":"jiàn sǐ bù jiù","xiushou":"xiù shǒu páng guān","gean":"gé àn guān huǒ","xingzai":"xìng zāi lè huò","luojing":"luò jǐng xià shí","yinshui":"yǐn shuǐ sī yuán","zhien":"zhī ēn tú bào","enjiang":"ēn jiāng chóu bào","wangen":"wàng ēn fù yì","guohe":"guò hé chāi qiáo","xiemo":"xiè mò shā lǘ","niaojin":"niǎo jìn gōng cáng","koushi":"kǒu shì xīn fēi","xinkou":"xīn kǒu rú yī","biaoli":"biǎo lǐ rú yī","yangfeng":"yáng fèng yīn wéi","liangmian":"liǎng miàn sān dāo","koumi":"kǒu mì fù jiàn","xiaoli":"xiào lǐ cáng dāo","fokou":"fó kǒu shé xīn","yanren":"yǎn rén ěr mù","longxu":"nòng xū zuò jiǎ","shishi":"shí shì qiú shì","yanwu":"yán ér wú xìn","guomu":"guò mù bù wàng","bowen":"bó wén qiáng jì","buqiu":"bù qiú shèn jiě","ronghui":"róng huì guàn tōng","chulei":"chù lèi páng tōng","zhencai":"zhēn cái shí xué","buxue":"bù xué wú shù","caishu":"cái shū xué qiǎn","boda":"bó dà jīng shēn","decai":"dé cái jiān bèi","pinxue":"pǐn xué jiān yōu","erru":"ěr rú mù rǎn","yizhi":"yī zhī bàn jiě","yiqiao":"yī qiào bù tōng","yiwusuo":"yī wú suǒ zhī","luezhi":"lüè zhī yī èr","buyue":"bù yuē ér tóng","zhongzhi":"zhòng zhì chéng chéng","qixin":"qí xīn xié lì","jisi":"jí sī guǎng yì","gebien":"gè bèn qián chéng","fendao":"fēn dào yáng biāo","zhitong":"zhì tóng dào hé","qingtou":"qíng tóu yì hé","yijianru":"yī jiàn rú gù","xingying":"xíng yǐng bù lí","xingdan":"xíng dān yǐng zhī","gukuling":"gū kǔ líng dīng","wuyi":"wú yī wú kào","yikou":"yì kǒu tóng shēng","geshu":"gè shū jǐ jiàn","guangyin":"guāng yīn sì jiàn","riyue":"rì yuè rú suō","yike":"yī kè qiān jīn","cuotuo":"cuō tuó suì yuè","xudu":"xū dù guāng yīn","rixin":"rì xīn yuè yì","jinfei":"jīn fēi xī bǐ","jinshi":"jīn shì zuó fēi","zuoyou":"zuǒ yòu wéi nán","jintui":"jìn tuì liǎng nán","jintuiwg":"jìn tuì wéi gǔ","qihu":"qí hǔ nán xià","shushou":"shù shǒu wú cè","yichou":"yī chóu mò zhǎn","wukenai":"wú kě nài hé","pobude":"pò bù dé yǐ","huobudan":"huò bù dān xíng","xueshang":"xuě shàng jiā shuāng","huoshang":"huǒ shàng jiā yóu","fuzhi":"fú zhì xīn líng","jiren":"jí rén tiān xiàng","fengxiong":"féng xiōng huà jí","zhuanwei":"zhuǎn wēi wéi ān","huaxian":"huà xiǎn wéi yí","anran":"ān rán wú yàng","pingan":"píng ān wú shì","yifanfs":"yī fān fēng shùn","shunshui":"shùn shuǐ tuī zhōu","nishui":"nì shuǐ xíng zhōu","renshan":"rén shān rén hǎi","xiangche":"xiǎng chè yún xiāo","zhener":"zhèn ěr yù lóng","yaque":"yā què wú shēng","wanlai":"wàn lài jù jì","rensheng":"rén shēng dǐng fèi","menting":"mén tíng ruò shì","cheshui":"chē shuǐ mǎ lóng","xixi":"xī xī rǎng rǎng","luoyi":"luò yì bù jué","chuanliu":"chuān liú bù xī","fenzhi":"fēn zhì tà lái","jiezhong":"jiē zhǒng ér zhì","fengyong":"fēng yōng ér zhì","yiyong":"yī yōng ér shàng","yihongsan":"yī hòng ér sàn","yihongqi":"yī hòng ér qǐ","yuyin":"yú yīn rào liáng","nairen":"nài rén xún wèi","huiwei":"huí wèi wú qióng","hushuo":"hú shuō bā dào","xinkoukh":"xìn kǒu kāi hé","tianhua":"tiān huā luàn zhuì","chenmo":"chén mò guǎ yán","kaimen":"kāi mén jiàn shān","chuyan":"chū yán bù xùn","kukou":"kǔ kǒu pó xīn","kouzhu":"kǒu zhū bǐ fá","gegong":"gē gōng sòng dé","jiaotou":"jiāo tóu jiē ěr","qieqie":"qiè qiè sī yǔ","gaotan":"gāo tán kuò lùn","kankan":"kǎn kǎn ér tán","yakou":"yǎ kǒu wú yán","liqu":"lǐ qū cí qióng","lizhi":"lǐ zhí qì zhuàng","yizheng":"yì zhèng cí yán","zhenzhen":"zhèn zhèn yǒu cí","chenci":"chén cí làn diào","laosheng":"lǎo shēng cháng tán","feifu":"fèi fǔ zhī yán","youzhong":"yóu zhōng zhī yán","yanbu":"yán bù yóu zhōng","xier":"xǐ ěr gōng tīng","huisheng":"huì shēng huì sè","huoling":"huó líng huó xiàn","zhijie":"zhí jié liǎo dàng","linwei":"lín wēi bù luàn","chuleibc":"chū lèi bá cuì","xiangde":"xiāng dé yì zhāng","duoduo":"duō duō bī rén","yijing":"yǐ jìng zhì dòng","yiyi2":"yǐ yì dài láo","anbing":"àn bīng bù dòng","jingguan":"jìng guān qí biàn","siji":"sì jī ér dòng","taoguang":"tāo guāng yǎng huì","budong":"bù dòng shēng sè","chubian":"chǔ biàn bù jīng","wenru":"wěn rú tài shān","gongxiang":"gòng xiāng shàn jǔ","xingxing":"xīng xīng xiāng xī","xuyu":"xū yǔ wēi yí","yuezu":"yuè zǔ dài páo","qiji":"qí jì yín qiǎo","shijun":"shì jūn lì dí","qigu":"qí gǔ xiāng dāng","mantian":"mán tiān guò hǎi","chenhuo":"chèn huǒ dǎ jié","shengdong":"shēng dōng jī xī","wuzhong":"wú zhōng shēng yǒu","andu":"àn dù chén cāng","lidai":"lǐ dài táo jiāng","shunshou":"shùn shǒu qiān yáng","dacao":"dǎ cǎo jīng shé","diaohu":"diào hǔ lí shān","yuqin":"yù qín gù zòng","qinzei":"qín zéi qín wáng","fudi":"fǔ dǐ chōu xīn","hunshui":"hún shuǐ mō yú","jinchan":"jīn chán tuō qiào","guanmen":"guān mén zhuō zéi","yuanjiao":"yuǎn jiāo jìn gōng","jiadao":"jiǎ dào fá guó","touliang":"tōu liáng huàn zhù","zhisang":"zhǐ sāng mà huái","shangwu":"shàng wū chōu tī","shushang":"shù shàng kāi huā","fanke":"fǎn kè wéi zhǔ","zouwei":"zǒu wéi shàng jì","jiedao":"jiè dāo shā rén","yubang":"yù bàng xiāng zhēng","tanglang":"táng láng bǔ chán","qianlv":"qián lǘ jì qióng","yimao":"yī máo bù bá","heli":"hè lì jī qún","gouwei":"gǒu wěi xù diāo","bole":"bó lè xiàng mǎ","toutao":"tóu táo bào lǐ","pojing":"pò jìng chóng yuán","gaoshan":"gāo shān liú shuǐ","guanbao":"guǎn bào zhī jiāo","xuanliang":"xuán liáng cì gǔ","wobing":"wò bīng qiú lǐ","guatian":"guā tián lǐ xià","dongshan":"dōng shān zài qǐ","ruyu":"rú yú dé shuǐ","ruhu":"rú hǔ tiān yì","maogu":"máo gǔ sǒng rán","wangchuan":"wàng chuān qiū shuǐ","huadi":"huà dì wéi láo","wangkai":"wǎng kāi yī miàn","duijiu":"duì jiǔ dāng gē","laodang":"lǎo dāng yì zhuàng","chezai":"chē zài dǒu liáng","menke":"mén kě luó què","fengmao":"fèng máo lín jiǎo","jingjing":"jǐng jǐng yǒu tiáo","anbu":"àn bù jiù bān","tuoying":"tuō yǐng ér chū","minglie":"míng liè qián máo","yingren":"yíng rèn ér jiě","huoran":"huò rán kāi lǎng","xunxu":"xún xù jiàn jìn","zaijie":"zài jiē zài lì","baizhe":"bǎi zhé bù náo","bugan":"bù gān shì ruò","xinkuang":"xīn kuàng shén yí","rushi":"rú shì zhòng fù","shencai":"shén cǎi yì yì","luoluo":"luò luò dà fāng","binbin":"bīn bīn yǒu lǐ","wuwei":"wú wēi bù zhì","mingfu":"míng fù qí shí","xiangfu":"xiāng fǔ xiāng chéng","jieran":"jié rán bù tóng","tianrang":"tiān rǎng zhī bié","juzu":"jǔ zú qīng zhòng","weibu":"wēi bù zú dào","liangli":"liàng lì ér wéi","jianwei":"jiàn wēi zhī zhù","yunchou":"yùn chóu wéi wò","tonggan":"tóng gān gòng kǔ","bingjia":"bìng jià qí qū","youran":"yóu rán ér shēng","lili":"lì lì zài mù","kujin":"kǔ jìn gān lái","pojian":"pò jiǎn chéng dié","pijing":"pī jīng zhǎn jí","tiandao":"tiān dào chóu qín","houji":"hòu jī bó fā","shenmou":"shēn móu yuǎn lǜ","zhuigen":"zhuī gēn jiū dǐ","chousi":"chōu sī bō jiǎn","ouxin":"ǒu xīn lì xuè","fanfu":"fǎn fù tuī qiāo","qianchui":"qiān chuí bǎi liàn","juzhong":"jǔ zhòng ruò qīng","tairan":"tài rán chǔ zhī","bailian":"bǎi liàn chéng gāng","zhifeng":"zhì fēng mù yǔ","jianku":"jiān kǔ zhuó jué","niaoyu":"niǎo yǔ huā xiāng","chunnuan":"chūn nuǎn huā kāi","wanzi":"wàn zǐ qiān hóng","lieri":"liè rì dāng kōng","qiugao":"qiū gāo qì shuǎng","luoye":"luò yè fēn fēi","tianhan":"tiān hán dì dòng","qingkong":"qíng kōng wàn lǐ","wuyun":"wū yún mì bù","qingpen":"qīng pén dà yǔ","dianshan":"diàn shǎn léi míng","lvshu":"lǜ shù chéng yīn","shuiqing":"shuǐ qīng jiàn dǐ","shengji":"shēng jī bó bó","meibu":"měi bù shèng shōu","liulian":"liú lián wàng fǎn","guse":"gǔ sè gǔ xiāng","jinbi":"jīn bì huī huáng","liuguang":"liú guāng yì cǎi","wanjia":"wàn jiā dēng huǒ","heai":"hé ǎi kě qīn","cimei":"cí méi shàn mù","jingshen":"jīng shén dǒu sǒu","rongguang":"róng guāng huàn fā","jiongjiong":"jiǒng jiǒng yǒu shén","angshou":"áng shǒu tǐng xiōng","xiaozhu":"xiào zhú yán kāi","meikai":"méi kāi yǎn xiào","wujing":"wú jīng dǎ cǎi","zhumu":"yǐn rén zhù mù","shouwu":"shǒu wǔ zú dǎo","hanliu":"hàn liú jiā bèi","dahan":"dà hàn lín lí","qichuan":"qì chuǎn xū xū","jinpi":"jīn pí lì jìn","dabu":"dà bù liú xīng","nieshou":"niè shǒu niè jiǎo","dongzhang":"dōng zhāng xī wàng","mubuxie":"mù bù xié shì","chuixian":"chuí xián yù dī","tante":"tǎn tè bù ān","xinji":"xīn jí rú fén","jinghuang":"jīng huāng shī cuò","xiukui":"xiū kuì nán dāng","zhuihui":"zhuī huǐ mò jí","daoge":"xīn rú dāo gē","menmen":"mèn mèn bù lè","nuhuo":"nù huǒ zhōng shāo","dashi":"dà shī suǒ wàng","xiji":"xǐ jí ér qì","baigan":"bǎi gǎn jiāo jí","lebuke":"lè bù kě zhī","aibu":"ài bù shì shǒu","mingji":"míng jì yú xīn","nanyi":"nán yǐ wàng huái","niannian":"niàn niàn bù wàng","ganji":"gǎn jī bù jìn","ganren":"gǎn rén fèi fǔ","xinxian":"kòu rén xīn xián","ledao":"jīn jīn lè dào","buzhi":"bù zhī bù jué","zhuanyan":"zhuǎn yǎn zhī jiān","tanzhi":"tán zhǐ zhī jiān","yeshen":"yè shēn rén jìng","huansheng":"huān shēng xiào yǔ","zhangdeng":"zhāng dēng jié cǎi","rehuo":"rè huǒ cháo tiān","shuixie":"shuǐ xiè bù tōng","zuowu":"zuò wú xū xí","zhangsheng":"zhǎng shēng léi dòng","tianlun":"tiān lún zhī lè","xiangqin":"xiāng qīn xiāng ài","titie":"tǐ tiē rù wēi","xuhan":"xū hán wèn nuǎn","buci":"bù cí láo kǔ","renlao":"rèn láo rèn yuàn","sheshen":"shè shēn chǔ dì","tingshen":"tǐng shēn ér chū","qingtong":"qíng tóng shǒu zú","bingshi":"bīng shì qián xián","ruji":"rú jī sì kě","maose":"máo sè dùn kāi","shouyi":"shòu yì fěi qiǎn","huoyi":"huò yì liáng duō","dakai":"dà kāi yǎn jiè","lingji":"líng jī yī dòng","biechu":"bié chū xīn cái","nizhui":"nǐ zhuī wǒ gǎn","zhengxian":"zhēng xiān kǒng hòu","gongkui":"gōng kuī yī kuì","linlang":"lín láng mǎn mù","yingyou":"yīng yǒu jìn yǒu","mubuxia":"mù bù xiá jǐ","zanbu":"zàn bù jué kǒu","yichen":"yī chén bù rǎn","huanran":"huàn rán yī xīn","shiban":"shì bàn gōng bèi","shibei":"shì bèi gōng bàn","jiaota":"jiǎo tà shí dì","yinxiao":"yīn xiǎo shī dà","shunxi":"shùn xī wàn biàn","shiguo":"shí guò jìng qiān","wuhuan":"wù huàn xīng yí","shaozong":"shāo zòng jí shì","pozai":"pò zài méi jié","yushi":"yǔ shí bìng jìn","riji":"rì jī yuè lěi","jiuer":"jiǔ ér jiǔ zhī","yicu":"yī cù ér jiù","jingjiu":"jīng jiǔ bù shuāi","zhenxin":"zhēn xīn shí yì","xuqing":"xū qíng jiǎ yì","biaolibu":"biǎo lǐ bù yī","yanxing":"yán xíng yī zhì","mingcha":"míng chá qiū háo","zhenping":"zhēn píng shí jù","zhenxiang":"zhēn xiàng dà bái","mingbufu":"míng bù fù shí","xuyou":"xū yǒu qí biǎo","bieyou":"bié yǒu yòng xīn","shanqiong":"shān qióng shuǐ jìn","liuan":"liǔ àn huā míng","juechu":"jué chù féng shēng","yingnan":"yíng nán ér shàng","liwan":"lì wǎn kuáng lán","linweiju":"lín wēi bù jù","jiaotoulan":"jiāo tóu làn é","weizai":"wēi zài dàn xī","jiji":"jí jí kě wēi","juantu":"juǎn tǔ chóng lái","yizhen":"yī zhēn jiàn xuè","yiyu":"yī yǔ zhòng dì","zhiyan":"zhí yán bù huì","weiweidao":"wěi wěi dào lái","nengyan":"néng yán shàn biàn","wuxie":"wú xiè kě jī","ziyuan":"zì yuán qí shuō","qiangci":"qiǎng cí duó lǐ","tuntun":"tūn tūn tǔ tǔ","yuwu":"yǔ wú lún cì","kaijuan":"kāi juàn yǒu yì","bogu":"bó gǔ tōng jīn","xueyi":"xué yǐ zhì yòng","zizhen":"zì zhēn jù zhuó","wensi":"wén sī quán yǒng","yiqi":"yī qì hē chéng","shenru":"shēn rù qiǎn chū","yueran":"yuè rán zhǐ shàng","kuaizhi":"kuài zhì rén kǒu","faren":"fā rén shēn xǐng","pingyi":"píng yì jìn rén","wenwen":"wēn wén ěr yǎ","xuhuai":"xū huái ruò gǔ","bubei":"bù bēi bù kàng","gangzheng":"gāng zhèng bù ē","dangji":"dāng jī lì duàn","yourou":"yōu róu guǎ duàn","jinjinji":"jīn jīn jì jiào","gufang":"gū fāng zì shǎng","gangbi":"gāng bì zì yòng","tongli":"tōng lì hé zuò","qunce":"qún cè qún lì","yipai":"yī pāi jí hé","zhiqu":"zhì qù xiāng tóu","bumou":"bù móu ér hé","yibu":"yì bù róng cí","rongru":"róng rǔ yǔ gòng","gege":"gé gé bù rù","yipan":"yī pán sǎn shā","tuisan":"tuī sān zǔ sì","shoudang":"shǒu dāng qí chōng","chaqiang":"chā qiáng rén yì","buyiweiran":"bù yǐ wéi rán","buyiweiyi":"bù yǐ wéi yì","meilun":"měi lún měi huàn","zhishou":"zhì shǒu kě rè","wangchen":"wàng chén mò jí","renjun":"rěn jùn bù jīn","tanwei":"tàn wéi guān zhǐ","ermu":"ěr mù yī xīn","chuchu":"chū chū máo lú","tuqiong":"tú qióng bǐ xiàn","yuefa":"yuē fǎ sān zhāng","dandao":"dān dāo fù huì","qiqin":"qī qín qī zòng","guagu":"guā gǔ liáo dú","zhenge":"zhěn gē dài dàn","huangpao":"huáng páo jiā shēn","xuanhu":"xuán hú jì shì","xinglin":"xìng lín chūn nuǎn","shanqing":"shān qīng shuǐ xiù","huguang":"hú guāng shān sè","shuitian":"shuǐ tiān yī sè","bolan":"bō lán zhuàng kuò","haohan":"hào hàn wú yín","xingluo":"xīng luó qí bù","yuyu":"yù yù cōng cōng","yinzhuang":"yín zhuāng sù guǒ","yuanyuan":"yuán yuǎn liú cháng","xinhuo":"xīn huǒ xiāng chuán","zizhi":"zì zhī zhī míng","sanxing":"sān xǐng wú shēn","fangong":"fǎn gōng zì xǐng","fanqiu":"fǎn qiú zhū jǐ","menxin":"mén xīn zì wèn","jiangxin":"jiāng xīn bǐ xīn","buwang":"bù wàng chū xīn","zhixing":"zhī xíng hé yī","fanpu":"fǎn pú guī zhēn","jianting":"jiān tīng zé míng","quwei":"qù wěi cún zhēn","mingbian":"míng biàn shì fēi","zhuiben":"zhuī běn sù yuán","gewu":"gé wù zhì zhī","yanzhi":"yán zhī záo záo","huanhuan":"huán huán xiāng kòu","guci":"gù cǐ shī bǐ","huafan":"huà fán wéi jiǎn","quwu":"qù wú cún jīng","xunxun":"xún xún shàn yòu","jiaoxue":"jiào xué xiāng zhǎng","tashan":"tā shān zhī shí","lubai":"lǚ bài lǚ zhàn","houlai":"hòu lái jū shàng","tianma":"tiān mǎ xíng kōng","tuichen":"tuī chén chū xīn","jianshou":"jiān shōu bìng xù","wuji":"wù jí bì fǎn","youde":"yǒu dì fàng shǐ","shichu":"shī chū yǒu míng","bupo":"bù pò bù lì","gaixian":"gǎi xián gēng zhāng","lingqi":"lìng qǐ lú zào","zhuangshi":"zhuàng shì duàn wàn","houfa":"hòu fā zhì rén","hezong":"hé zòng lián héng","yihua":"yí huā jiē mù"};
+const LEVELS = [
+  { lv: 1, ic: '🌱', name: '萌芽級', short: '萌芽', grade: '小一～小二', desc: '字形淺易、畫面具體、日常常聽，最適合由零開始打好基礎。', c: '#2E7D32', bg: '#E8F5E9', bd: '#A5D6A7' },
+  { lv: 2, ic: '⭐', name: '新星級', short: '新星', grade: '小三～小四', desc: '經典寓言、生動情緒同生活比喻，開始豐富作文用詞。', c: '#1565C0', bg: '#E3F2FD', bd: '#90CAF9' },
+  { lv: 3, ic: '🚀', name: '進階級', short: '進階', grade: '小五～小六', desc: '高小作文核心詞與經典典故，令表達更生動有文采。', c: '#E65100', bg: '#FFF3E0', bd: '#FFCC80' },
+  { lv: 4, ic: '🛡️', name: '少年級', short: '少年', grade: '中一～中二', desc: '初中閱讀與議論文常用成語，深入歷史故事與思辨。', c: '#6A1B9A', bg: '#F3E5F5', bd: '#CE93D8' },
+  { lv: 5, ic: '📜', name: '才子級', short: '才子', grade: '中三～中四', desc: '文言底蘊較重，涵蓋謀略應變、精妙修辭與深層比喻。', c: '#AD1457', bg: '#FCE4EC', bd: '#F48FB1' },
+  { lv: 6, ic: '👑', name: '狀元級', short: '狀元', grade: '中五～中六', desc: '高階典故與文言精華加分詞，全面挑戰成語最高峰！', c: '#8D5500', bg: '#FFF8E1', bd: '#FFD54F' }
+];
+const LV_META = {}; LEVELS.forEach(x => { LV_META[x.lv] = x; });
+const IDIOM_LV = {"shouzhu":1,"wangyang":1,"bamiao":1,"jingdi":1,"zuojing":1,"mangren":1,"duiniu":1,"yixin":1,"sanxin":1,"qishang":1,"qizui":1,"luanqi":1,"simian":1,"wuyan":1,"wuguang":1,"shiquan":1,"yigan":1,"yiwu":1,"baifa":1,"duyi":1,"shoumang":1,"zuoli":1,"xinggao":1,"xinhua":1,"ziyan":1,"mianhong":1,"huantian":1,"choumei":1,"nuqi":1,"wuyou":1,"ziyou":1,"meikai":1,"dongzhang":1,"menmen":1,"aibu":1,"renshan":1,"yaque":1,"yeshen":1,"huansheng":1,"zhangsheng":1,"yugong":1,"bantu":1,"shuneng":1,"zhuanxin":1,"jinxin":1,"quanli":1,"jianchi":1,"nizhui":1,"jiaota":1,"cuxin":1,"xiaoxin":1,"dakai":1,"kongrong":1,"zhuren":1,"jushou":1,"leyu":1,"guangming":1,"toutou":1,"xiangqin":1,"heai":1,"ganji":1,"koushi":1,"zhenxin":1,"xuqing":1,"guomu":1,"pinxue":1,"qixin":1,"xingying":1,"yikou":1,"guangyin":1,"buzhi":1,"zhuanyan":1,"hushuo":1,"kaimen":1,"jiaotou":1,"tuntun":1,"zuoyou":1,"jintui":1,"huoshang":1,"pingan":1,"yifanfs":1,"bingtian":1,"fenghe":1,"fengping":1,"tianchang":1,"niaoyu":1,"chunnuan":1,"luoye":1,"tianhan":1,"qingkong":1,"wuyun":1,"qingpen":1,"dianshan":1,"shuiqing":1,"shanqing":1,"lingji":1,"huashe":2,"yaner":2,"kezhou":2,"maodun":2,"hujia":2,"zhaosan":2,"jiuniu":2,"jiusi":2,"wanzhong":2,"banjin":2,"yiju":2,"yishi":2,"wuhua":2,"qianjun2":2,"qianfang":2,"sanyan":2,"yimao":2,"xinbu":2,"quanshen":2,"mubu":2,"xinxi":2,"tixin":2,"huangran":2,"xichu":2,"meifei":2,"wuju":2,"jibu":2,"xiaozhu":2,"jinpi":2,"dabu":2,"xinji":2,"jinghuang":2,"nuhuo":2,"xiji":2,"nanyi":2,"jinjin":2,"chuitou":2,"pobu":2,"yiyi":2,"mudeng":2,"kuxiao":2,"banxin":2,"yanming":2,"wujing":2,"zhumu":2,"shouwu":2,"qichuan":2,"dashi":2,"niannian":2,"zhener":2,"cheshui":2,"wanjia":2,"rehuo":2,"yingyou":2,"yiyong":2,"yegong":2,"hualong":2,"sanren":2,"huabing":2,"zhenxiang":2,"mozhen":2,"mengmu":2,"shuidi":2,"youzhi":2,"jujing":2,"riji":2,"zhengxian":2,"yingnan":2,"zhengfen":2,"duizheng":2,"jingjing":2,"liangli":2,"saiweng":2,"yinxiao":2,"shijin":2,"xuezhong":2,"yaner2":2,"dagong":2,"zunshi":2,"guigui":2,"sunren":2,"jianyi":2,"jiansi":2,"mingji":2,"jiangxin":2,"pingyi":2,"jinjinji":2,"tangtang":2,"yanxing":2,"yanwu":2,"xinkou":2,"yizhi":2,"luezhi":2,"zhuigen":2,"huoyi":2,"yiwusuo":2,"tongli":2,"buyue":2,"xingdan":2,"yipan":2,"tonggan":2,"wuyi":2,"jiuer":2,"riyue":2,"huanran":2,"rixin":2,"sangu":2,"jingzhong":2,"laoma":2,"duida":2,"zanbu":2,"miaobi":2,"chukou":2,"xinkoukh":2,"chenmo":2,"qieqie":2,"zhijie":2,"yakou":2,"wukenai":2,"xueshang":2,"anran":2,"liuan":2,"kuafu":2,"nvwa":2,"houyi":2,"baxian":2,"baihua":2,"qiugao":2,"shengji":2,"wanzi":2,"shuiluo":2,"guse":2,"jinbi":2,"huguang":2,"shuitian":2,"shanming":2,"haikuo":2,"lieri":2,"lvshu":2,"shunshou":2,"zouwei":2,"dacao":2,"guanmen":2,"linwei":2,"wenru":2,"wuzhong":2,"nanyuan":3,"yelang":3,"yijian":3,"qianjun":3,"yinuo":3,"liangbai":3,"yisi":3,"yichen":3,"danzhan":3,"ruowu":3,"zhangkou":3,"xingzhi":3,"qingbu":3,"xiaoyao":3,"duri":3,"xinkuang":3,"lili":3,"liulian":3,"jingshen":3,"angshou":3,"hanliu":3,"dahan":3,"xiukui":3,"zhuihui":3,"daoge":3,"tianlun":3,"xiangche":3,"chuanliu":3,"fengyong":3,"yihongsan":3,"huiwei":3,"zhangdeng":3,"zuowu":3,"beigong":3,"lanyu":3,"zhilu":3,"wangmei":3,"zhishang":3,"tianyi":3,"yumu":3,"yiming":3,"caochuan":3,"mingfu":3,"zhenping":3,"mingbian":3,"wenji":3,"zaobi":3,"feiqin":3,"chizhi":3,"jingyi":3,"xuewu":3,"tongxiao":3,"jingwei":3,"dongshan":3,"xunxu":3,"zaijie":3,"bugan":3,"kujin":3,"pojian":3,"buwang":3,"houlai":3,"xiongzhu":3,"weiyu":3,"juyi":3,"wengu":3,"qingchu":3,"guamu":3,"cuzhi":3,"deguo":3,"shier":3,"zouma":3,"tuoni":3,"anbu":3,"huoran":3,"weibu":3,"shiban":3,"shibei":3,"wanbi":3,"tiemian":3,"jinshang":3,"huannan":3,"tongzhou":3,"shouwang":3,"xiushou":3,"xingzai":3,"yinshui":3,"zhien":3,"enjiang":3,"wangen":3,"guohe":3,"wuwei":3,"titie":3,"buci":3,"renlao":3,"tingshen":3,"tuisan":3,"biaoli":3,"biaolibu":3,"liangmian":3,"xiaoli":3,"longxu":3,"shishi":3,"zhencai":3,"buxue":3,"caishu":3,"decai":3,"yiqiao":3,"tuoying":3,"minglie":3,"ruji":3,"kaijuan":3,"xueyi":3,"zhongzhi":3,"zhitong":3,"yijianru":3,"geshu":3,"ruyu":3,"ruhu":3,"xiangfu":3,"qingtong":3,"yipai":3,"gege":3,"yike":3,"xudu":3,"tanzhi":3,"shunxi":3,"yushi":3,"ermu":3,"xinhuo":3,"woxin":3,"simian2":3,"yigu":3,"shiru":3,"zhiji":3,"yizi":3,"qibu":3,"caigao":3,"xuefu":3,"taotao":3,"yuzhong":3,"yinren":3,"xuxu":3,"xinxian":3,"biechu":3,"yizhen":3,"nengyan":3,"wensi":3,"yiqi":3,"yueran":3,"tianma":3,"tianhua":3,"kukou":3,"lizhi":3,"xier":3,"huisheng":3,"huoling":3,"qiangci":3,"yuwu":3,"shushou":3,"pobude":3,"fengxiong":3,"zhuanwei":3,"huaxian":3,"shunshui":3,"nishui":3,"kaitian":3,"shiwai":3,"yiri":3,"tianfan":3,"dianshi":3,"jingtao":3,"botao":3,"shuidao":3,"meibu":3,"mantian":3,"chenhuo":3,"shengdong":3,"hunshui":3,"jiedao":3,"yourou":3,"qiren":4,"yilin":4,"yiye":4,"banmen":4,"mingluo":4,"nongqiao":4,"nangying":4,"chengmen":4,"shoubu":4,"qieer":4,"juan":4,"qianche":4,"linke":4,"buchi":4,"daqi":4,"lebu":4,"yiyezhi":4,"beishui":4,"fujing":4,"liangxiu":4,"tuiji":4,"yide":4,"pofu":4,"beishuiz":4,"caomu":4,"maosui":4,"buru":4,"xianfa":4,"chuqi":4,"tixiao":4,"rumu":4,"jianglang":4,"yaowen":4,"kouruo":4,"paozhuan":4,"daiji":4,"chunfeng":4,"qiaoduo":4,"jiazhi":4,"tanhua":4,"yeyi":4,"tinger":4,"shushi":4,"yiran":4,"congrong":4,"mantiao":4,"leiluo":4,"gean":4,"luojing":4,"yanren":4,"bowen":4,"buqiu":4,"ronghui":4,"boda":4,"erru":4,"jisi":4,"gebien":4,"qingtou":4,"gukuling":4,"jinfei":4,"qihu":4,"yichou":4,"huobudan":4,"rensheng":4,"yihongqi":4,"gaotan":4,"liqu":4,"zhenzhen":4,"laosheng":4,"yijing":4,"yiyi2":4,"anbing":4,"jingguan":4,"budong":4,"chubian":4,"shijun":4,"qigu":4,"diaohu":4,"qinzei":4,"jinchan":4,"fanke":4,"heli":4,"bole":4,"pojing":4,"maogu":4,"laodang":4,"yingren":4,"baizhe":4,"rushi":4,"shencai":4,"luoluo":4,"binbin":4,"jieran":4,"juzu":4,"youran":4,"tiandao":4,"shenmou":4,"fanfu":4,"qianchui":4,"bailian":4,"cimei":4,"rongguang":4,"jiongjiong":4,"mubuxie":4,"chuixian":4,"baigan":4,"lebuke":4,"ganren":4,"ledao":4,"shuixie":4,"xuhan":4,"sheshen":4,"maose":4,"shouyi":4,"linlang":4,"mubuxia":4,"shiguo":4,"jingjiu":4,"mingbufu":4,"bieyou":4,"shanqiong":4,"juechu":4,"linweiju":4,"jiaotoulan":4,"weizai":4,"juantu":4,"ziyuan":4,"shenru":4,"dangji":4,"qunce":4,"zhiqu":4,"bumou":4,"yibu":4,"buyiweiran":4,"buyiweiyi":4,"renjun":4,"chuchu":4,"yuefa":4,"qiqin":4,"bolan":4,"yuanyuan":4,"zizhi":4,"menxin":4,"huanhuan":4,"huafan":4,"jiaoxue":4,"lingqi":4,"yihua":4,"bupo":5,"cuotuo":5,"dongshi":5,"fangwei":5,"gangzheng":5,"gufang":5,"huangliang":5,"hulun":5,"jieze":5,"jintuiwg":5,"kuaizhi":5,"liwan":5,"meilun":5,"mingcha":5,"niaojin":5,"paoding":5,"weibian":5,"xiemo":5,"ximu":5,"xuhuai":5,"yanjian":5,"yicu":5,"yipu":5,"yunchou":5,"zhixing":5,"zhuangshi":5,"zhengren":5,"handan":5,"tangbi":5,"yubang":5,"tanglang":5,"weitong":5,"wangchuan":5,"nieshou":5,"tante":5,"jiezhong":5,"menting":5,"xixi":5,"luoyi":5,"nairen":5,"jinggong":5,"jinyu":5,"xuyou":5,"quwei":5,"xuanliang":5,"gongkui":5,"zhizheng":5,"pijing":5,"lubai":5,"huiji":5,"chunwang":5,"fuyan":5,"houji":5,"benmo":5,"sheben":5,"tianrang":5,"guci":5,"yifan":5,"wenwen":5,"jiagong":5,"koumi":5,"yangfeng":5,"chulei":5,"chuleibc":5,"fengmao":5,"chousi":5,"bogu":5,"wangchen":5,"xunxun":5,"fendao":5,"xiangde":5,"gaoshan":5,"bingjia":5,"bingshi":5,"rongru":5,"wuhuan":5,"shaozong":5,"tuichen":5,"wuji":5,"tuibi":5,"weiwei":5,"toubi":5,"jugong":5,"jiegan":5,"fengsheng":5,"dandao":5,"guagu":5,"shichu":5,"houfa":5,"luoyang":5,"wenyi":5,"ouxin":5,"yiyu":5,"weiweidao":5,"wuxie":5,"faren":5,"tanwei":5,"chuyan":5,"gegong":5,"kankan":5,"yizheng":5,"chenci":5,"feifu":5,"youzhong":5,"yanbu":5,"zhiyan":5,"pozai":5,"jiji":5,"shoudang":5,"jiren":5,"youren":5,"canghai":5,"liuguang":5,"xingluo":5,"yuyu":5,"siji":5,"andu":5,"yuqin":5,"fudi":5,"touliang":5,"zhisang":5,"tairan":5,"youde":5,"gaixian":5,"maidu":6,"yuanmu":6,"toushu":6,"qianlv":6,"wanlai":6,"fenzhi":6,"yuyin":6,"menke":6,"antu":6,"kuxin":6,"zhifeng":6,"jianku":6,"qutu":6,"qiji":6,"guatian":6,"huadi":6,"jianwei":6,"gangbi":6,"chaqiang":6,"sanxing":6,"fangong":6,"fanqiu":6,"fanpu":6,"jianting":6,"tashan":6,"jianshou":6,"gongxiang":6,"yuezu":6,"toutao":6,"wobing":6,"wangkai":6,"bubei":6,"zhishou":6,"xuanhu":6,"xinglin":6,"xuyu":6,"fokou":6,"chezai":6,"gewu":6,"zhuiben":6,"guanbao":6,"xingxing":6,"jinshi":6,"duijiu":6,"tuqiong":6,"zhenge":6,"huangpao":6,"hezong":6,"yizishi":6,"gouwei":6,"zizhen":6,"quwu":6,"kouzhu":6,"yanzhi":6,"duoduo":6,"fuzhi":6,"wangyang2":6,"haohan":6,"yinzhuang":6,"taoguang":6,"lidai":6,"yuanjiao":6,"jiadao":6,"shangwu":6,"shushang":6,"juzhong":6};
+function lvBadge(lv, full) {
+  const m = LV_META[lv] || LV_META[3];
+  return `<span class="lv-tag lv${m.lv}${full ? ' lg' : ''}">${m.ic} Lv ${m.lv} ${full ? `${m.name}（${m.grade}）` : m.short}</span>`;
+}
+function lvStats(lv) {
+  let done = 0, total = 0;
+  IDIOMS.forEach(d => { if (d.lv === lv) { total++; if (isDone(d.id)) done++; } });
+  return { done, total };
+}
+function curUserLv() {
+  for (const x of LEVELS) {
+    const s = lvStats(x.lv);
+    if (s.done < s.total) return x.lv;
+  }
+  return 6;
+}
 const IDS = [], BYID = {};
 function initData() {
   const ORD = {}; CHAPTERS.forEach(c => ORD[c.id] = c.ord); IDIOMS.forEach(d => { if (ORD[d.ch] == null) console.warn('冇章', d.id); }); IDIOMS.sort((a, b) => ORD[a.ch] - ORD[b.ch]);
-  IDIOMS.forEach((d, i) => { d.n = i; if (!d.py && IDIOM_PY[d.id]) d.py = IDIOM_PY[d.id]; IDS.push(d.id); BYID[d.id] = d; });
+  IDIOMS.forEach((d, i) => { d.n = i; if (!d.py && IDIOM_PY[d.id]) d.py = IDIOM_PY[d.id]; d.lv = IDIOM_LV[d.id] || 3; IDS.push(d.id); BYID[d.id] = d; });
 }
 const P = id => App.prog.l[id] || (App.prog.l[id] = { st: [0, 0, 0], done: 0, ex: 0, d3: 0 });
 const isDone = id => !!(App.prog.l[id] && App.prog.l[id].done);
@@ -17809,19 +17871,64 @@ SCR.avatar = () => {
   Voice.stage({ t: lead, role: 'teacher' });
 };
 let CATQ = '';
-/* 目錄搜尋：成語、又講、意思、編號都搵得到 */
+let CAT_LV = 0; // 0 = 全部級數，1..6 = 指定難度級數
+let CAT_VIEW = 'ch'; // 'ch' = 按 18 主題章節，'lv' = 按 6 級由淺入深
+/* 目錄搜尋：成語、又講、意思、編號、難度級數都搵得到 */
 function filterCat(v) {
-  const n = v.replace(/^no\.?\s*/i, '');
+  const n = String(v || '').trim().replace(/^no\.?\s*/i, '').toLowerCase();
   let hit = 0;
-  $$('#scrCatalog .chapter').forEach(sec => { let k = 0; sec.querySelectorAll('.icard').forEach(c => { const ok = !n || c.dataset.s.includes(n) || c.dataset.s.split(' ').pop() === n; c.style.display = ok ? '' : 'none'; if (ok) k++; }); sec.style.display = k ? '' : 'none'; hit += k; });
+  $$('#scrCatalog .chapter').forEach(sec => {
+    let k = 0;
+    sec.querySelectorAll('.icard').forEach(c => {
+      const ds = (c.dataset.s || '').toLowerCase();
+      const ok = !n || ds.includes(n) || ds.split(' ').pop() === n;
+      c.style.display = ok ? '' : 'none';
+      if (ok) k++;
+    });
+    sec.style.display = k ? '' : 'none';
+    hit += k;
+  });
   const e = $('#catNone'); if (e) e.style.display = hit ? 'none' : '';
+}
+function catCardHTML(d) {
+  const dnn = isDone(d.id), st = stars(d.id), started = st > 0 || (App.prog.l[d.id] && (App.prog.l[d.id].d3 || App.prog.l[d.id].ex));
+  const lm = LV_META[d.lv] || LV_META[3];
+  const sData = [d.w, ...(d.alt || []), d.short, `lv${d.lv}`, `lv ${d.lv}`, lm.name, lm.short, lm.grade, d.n + 1].join(' ');
+  return `<button class="icard ${dnn ? 'done' : started ? 'new' : ''}" data-act="openIdiom" data-arg="${d.id}" data-s="${esc(sData)}" aria-label="${esc(d.w)}，${lm.name}">
+    <span class="tag" ${dnn || started ? '' : 'style="background:#90A4AE"'}>${dnn ? '已完成' : started ? '學緊' : '未學'}</span>
+    <span class="meta-row"><span class="no">No. ${d.n + 1}</span>${lvBadge(d.lv)}</span>
+    <span class="w">${esc(d.w)}</span><span class="m">${esc(d.short)}${d.alt ? `（又講「${esc(d.alt.join('」「'))}」）` : ''}</span>
+    <span class="st">${'⭐'.repeat(st)}${'<span style="opacity:.25">⭐</span>'.repeat(3 - st)}</span></button>`;
 }
 SCR.catalog = () => {
   showScreen('scrCatalog');
   const L = learnedCount(), N = IDIOMS.length;
-  bar({ title: '成語目錄', sub: `已學 ${L}／${N} 個成語`, noHome: true });
-  const nextId = IDS.find(id => !isDone(id));
-  const lead = nextId ? `想學邊個就撳邊張卡，有星即係學過。未諗到？可以試吓「${BYID[nextId].w}」。` : '全部學晒！可以去圖鑑溫習，或者去技巧訓練場。';
+  const curLv = curUserLv(), curM = LV_META[curLv];
+  bar({ title: '成語目錄', sub: `已學 ${L}／${N} · 目前主攻 Lv ${curLv} ${curM.short}`, noHome: true });
+  const recPool = CAT_LV ? IDIOMS.filter(d => d.lv === CAT_LV) : IDIOMS.slice().sort((a, b) => a.lv - b.lv || a.n - b.n);
+  const nextD = recPool.find(d => !isDone(d.id));
+  const lead = nextD
+    ? (CAT_LV
+      ? `而家睇緊 Lv ${CAT_LV} ${LV_META[CAT_LV].name}（${LV_META[CAT_LV].grade}），可以試吓先學「${nextD.w}」！`
+      : `想由淺入深升級？建議由 Lv ${nextD.lv} ${LV_META[nextD.lv].name}嘅「${nextD.w}」開始，亦可以自由揀任何一級挑戰！`)
+    : (CAT_LV
+      ? `太犀利喇！你已經學晒 Lv ${CAT_LV} ${LV_META[CAT_LV].name}全部成語，快啲升級挑戰下一級啦！`
+      : '全部 760 個成語學晒！你可以去考考你或者圖鑑溫習！');
+
+  let lvTabs = `<button class="lv-tab ${CAT_LV === 0 ? 'on' : ''}" data-act="catLv" data-arg="0">
+    <span class="lt1"><span>🌈 全部</span><span>${L}／${N}</span></span>
+    <span class="lt2">小一～中六全收錄</span>
+    <div class="ltbar"><div class="ltfill" style="width:${Math.round(L * 100 / N)}%;background:var(--orange)"></div></div>
+  </button>`;
+  LEVELS.forEach(x => {
+    const s = lvStats(x.lv), pct = s.total ? Math.round(s.done * 100 / s.total) : 0;
+    lvTabs += `<button class="lv-tab lv${x.lv} ${CAT_LV === x.lv ? 'on' : ''}" data-act="catLv" data-arg="${x.lv}">
+      <span class="lt1"><span>${x.ic} Lv ${x.lv} ${x.short}</span><span>${s.done}／${s.total}</span></span>
+      <span class="lt2">${x.grade}${s.done === s.total && s.total > 0 ? ' ✅' : ''}</span>
+      <div class="ltbar"><div class="ltfill" style="width:${pct}%;background:${x.c}"></div></div>
+    </button>`;
+  });
+
   let h = `<div class="wrap"><p class="lead">${esc(lead)}${spk(lead)}</p>
     <div class="prog"><span class="pill">📚 已學 ${L}／${N}</span><span class="pill">⭐ ${starCount()}／${N * 3}</span><span class="pill">🧠 技巧 ${skillCount()}／${SKILLS.length}</span><span class="pill">🌟 貼紙 ${qzStore().stickers.length}／${STICKERS.length}</span></div>
     <div class="lr" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:6px 0 4px">
@@ -17831,22 +17938,40 @@ SCR.catalog = () => {
       <button class="btn pink" data-act="go" data-arg="dex" style="min-height:56px">📒 成語圖鑑</button>
       <button class="btn ghost" data-act="go" data-arg="read" style="min-height:56px">📖 延伸閱讀</button>
     </div>
-    <div class="catq"><input id="catQ" type="search" placeholder="🔍 搵成語／編號" aria-label="搵成語或者編號" autocomplete="off"></div><p id="catNone" class="muted" style="display:none">搵唔到，試吓打少啲字。</p>`;
-  CHAPTERS.forEach((c, ci) => {
-    const ids = IDIOMS.filter(d => d.ch === c.id);
-    if (!ids.length) return;
-    const dn = ids.filter(d => isDone(d.id)).length;
-    const say = `${c.name}。${c.desc}`;
-    h += `<section class="chapter"><h3>${esc(c.name)} <span class="cbadge">${dn}／${ids.length}</span>${spk(say, 'inline')}</h3><p class="muted" style="margin:0 0 8px">${esc(c.desc)}</p><div class="grid">`;
-    ids.forEach(d => {
-      const dnn = isDone(d.id), st = stars(d.id), started = st > 0 || (App.prog.l[d.id] && (App.prog.l[d.id].d3 || App.prog.l[d.id].ex));
-      h += `<button class="icard ${dnn ? 'done' : started ? 'new' : ''}" data-act="openIdiom" data-arg="${d.id}" data-s="${esc([d.w, ...(d.alt || []), d.short, d.n + 1].join(' '))}" aria-label="${esc(d.w)}">
-        <span class="tag" ${dnn || started ? '' : 'style="background:#90A4AE"'}>${dnn ? '已完成' : started ? '學緊' : '未學'}</span>
-        <span class="no">No. ${d.n + 1}</span><span class="w">${esc(d.w)}</span><span class="m">${esc(d.short)}${d.alt ? `（又講「${esc(d.alt.join('」「'))}」）` : ''}</span>
-        <span class="st">${'⭐'.repeat(st)}${'<span style="opacity:.25">⭐</span>'.repeat(3 - st)}</span></button>`;
+
+    <div class="lv-panel">
+      <div class="lv-panel-top">
+        <div class="lv-panel-title">📈 6 級升級之路 <span class="muted">（由淺入深，亦可隨時越級）</span></div>
+        <div class="seg">
+          <button class="${CAT_VIEW === 'ch' ? 'on' : ''}" data-act="catView" data-arg="ch">📚 按主題章節</button>
+          <button class="${CAT_VIEW === 'lv' ? 'on' : ''}" data-act="catView" data-arg="lv">📈 按難度排</button>
+        </div>
+      </div>
+      <div class="lv-tabs">${lvTabs}</div>
+      ${CAT_LV ? (() => { const m = LV_META[CAT_LV], s = lvStats(CAT_LV); return `<div class="lv-banner" style="background:${m.bg};border-color:${m.bd};color:${m.c}"><span><b>${m.ic} Lv ${m.lv} ${m.name}（${m.grade}）</b>：${esc(m.desc)}</span><span style="font-weight:900">進度 ${s.done}／${s.total}</span></div>`; })() : ''}
+    </div>
+
+    <div class="catq"><input id="catQ" type="search" placeholder="🔍 搵成語／編號／級數（例如 Lv1、萌芽、小一）" aria-label="搵成語、編號或者難度級數" autocomplete="off"></div><p id="catNone" class="muted" style="display:none">搵唔到，試吓打少啲字或者揀返「全部」級數。</p>`;
+
+  if (CAT_VIEW === 'lv') {
+    const showLvs = CAT_LV ? [LV_META[CAT_LV]] : LEVELS;
+    showLvs.forEach(m => {
+      const ids = IDIOMS.filter(d => d.lv === m.lv);
+      if (!ids.length) return;
+      const dn = ids.filter(d => isDone(d.id)).length;
+      const say = `Lv ${m.lv} ${m.name}，參考${m.grade}。${m.desc}`;
+      h += `<section class="chapter"><h3>${m.ic} Lv ${m.lv} ${m.name}（${m.grade}） <span class="cbadge" style="background:${m.bg};color:${m.c}">${dn}／${ids.length}</span>${spk(say, 'inline')}</h3><p class="muted" style="margin:0 0 8px">${esc(m.desc)}</p><div class="grid">${ids.map(catCardHTML).join('')}</div></section>`;
     });
-    h += `</div></section>`;
-  });
+  } else {
+    CHAPTERS.forEach(c => {
+      const ids = IDIOMS.filter(d => d.ch === c.id && (!CAT_LV || d.lv === CAT_LV));
+      if (!ids.length) return;
+      const dn = ids.filter(d => isDone(d.id)).length;
+      const say = `${c.name}。${c.desc}`;
+      h += `<section class="chapter"><h3>${esc(c.name)} <span class="cbadge">${dn}／${ids.length}</span>${spk(say, 'inline')}</h3><p class="muted" style="margin:0 0 8px">${esc(c.desc)}</p><div class="grid">${ids.map(catCardHTML).join('')}</div></section>`;
+    });
+  }
+
   h += `</div>`;
   $('#scrCatalog').innerHTML = h;
   const q = $('#catQ'); if (q) { if (CATQ) { q.value = CATQ; filterCat(CATQ); } q.addEventListener('input', () => { CATQ = q.value.trim(); filterCat(CATQ); }); }
@@ -17862,7 +17987,7 @@ SCR.hub = id => {
     <p class="lead">${esc(lead)}${spk(lead)}</p>
     <div class="hubw">${esc(d.w)}</div>
     ${pthBar(d)}
-    <div class="hubj">No. ${d.n + 1} · ${esc(CHAPTERS.find(c => c.id === d.ch).name)} · ${isDone(id) ? '✅ 已完成' : '未完成'}</div>${d.alt ? `<div class="hubj">又講：「${esc(d.alt.join('」「'))}」</div>` : ''}
+    <div class="hubj" style="margin:4px 0">${lvBadge(d.lv, true)}</div><div class="hubj">No. ${d.n + 1} · ${esc(CHAPTERS.find(c => c.id === d.ch).name)} · ${isDone(id) ? '✅ 已完成' : '未完成'}</div>${d.alt ? `<div class="hubj">又講：「${esc(d.alt.join('」「'))}」</div>` : ''}
     <div style="text-align:center;font-size:34px">${'⭐'.repeat(st)}<span style="opacity:.25">${'⭐'.repeat(3 - st)}</span></div>
     <div class="lr">
       <button class="btn main" data-act="learn" data-arg="${id}">📖 學<small>聽故事 → 意思 → 例句</small></button>
@@ -17884,7 +18009,7 @@ SCR.lesson = arg => {
   showScreen('scrLesson');
   if (!L || L.id !== id) L = { id, step: 0, d3done: !!P(id).d3, story: null };
   L.step = step;
-  bar({ title: d.w, sub: `No. ${d.n + 1}／${IDIOMS.length} · ${STEPS[step].slice(2)}`, back: true });
+  bar({ title: d.w, sub: `No. ${d.n + 1}／${IDIOMS.length} · Lv ${d.lv} ${LV_META[d.lv].short} · ${STEPS[step].slice(2)}`, back: true });
   const p = P(id);
   const okStep = [p.st[0] || L.step > 0, L.d3done, !!p.ex, isDone(id)];
   $('#scrLesson').innerHTML = `<div class="wrap"><div class="stepper">${STEPS.map((s, i) => `<button data-act="toStep" data-arg="${i}" class="${i === step ? 'cur' : okStep[i] ? 'ok' : ''}">${okStep[i] && i !== step ? '✓ ' : ''}${s}</button>`).join('')}</div><div id="lessonBody"></div></div>`;
@@ -18053,17 +18178,35 @@ function answer(i) {
   }
 }
 function finishLesson(d) {
-  const p = P(d.id); const first = !p.done; p.done = 1; if (L.miss === 0) p.st[2] = 1; App.save();
+  const p = P(d.id);
+  const firstDone = !p.done;
+  const firstStar3 = (L.miss === 0 && !p.st[2]);
+  p.done = 1;
+  if (L.miss === 0) p.st[2] = 1;
+  const qz = qzStore();
+  let lessonPts = 0, ptParts = [];
+  if (firstDone) { lessonPts += 5; ptParts.push('學完新成語 +5'); }
+  if (firstStar3) { lessonPts += 3; ptParts.push('首攞第三粒星 +3'); }
+  if (lessonPts > 0) qz.pts = (qz.pts || 0) + lessonPts;
+  App.save();
+  const learnedNow = learnedCount();
+  const unlockedTh = firstDone ? STICKER_THEMES.find(th => th.need > 0 && th.need === learnedNow) : null;
+  const openBoxes = qzPendingBoxes();
   const st = stars(d.id); const nx = IDIOMS[d.n + 1];
   const nmsg = nx ? `下一個係「${nx.w}」。` : '你已經學晒全部成語！';
+  const ptMsg = lessonPts > 0 ? `額外送你 ${lessonPts} 分挑戰積分！` : '';
+  const thMsg = unlockedTh ? `恭喜你學滿 ${unlockedTh.need} 個成語，解鎖咗全新貼紙主題「${unlockedTh.name}」！` : '';
   const lead = `做得好！你學識咗「${d.w}」，攞到 ${st} 粒星。`;
-  $('#lessonBody').innerHTML = `<div class="card done has-spk"><h2>🏅 ${esc(lead)}</h2>${spk([lead, nmsg])}
+  $('#lessonBody').innerHTML = `<div class="card done has-spk"><h2>🏅 ${esc(lead)}</h2>${spk([lead, ptMsg, thMsg, nmsg])}
     <div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? '' : 'off'}">⭐</span>`).join('')}</div>
+    ${lessonPts > 0 ? `<div class="qz-lesson-pt">🏆 雙軌積分 +${lessonPts} 分（${esc(ptParts.join('、'))}）</div>` : ''}
+    ${unlockedTh ? `<div class="qz-unlock-box">🔓 新貼紙主題解鎖！<br>已學滿 ${unlockedTh.need} 個成語，開放「${esc(unlockedTh.name)}」貼紙系列！</div>` : ''}
+    ${openBoxes > 0 ? `<p style="margin:10px 0"><button class="btn qz-giftbtn" data-act="qzUnbox">🎁 儲夠分喇！即刻拆新貼紙（×${openBoxes}）</button></p>` : ''}
     <div class="why"><div>${p.st[0] ? '✅' : '⬜'} 聽完個故事</div><div>${p.st[1] ? '✅' : '⬜'} 玩完 3D 解意同睇完例句</div><div>${p.st[2] ? '✅' : '⬜'} 練習一次過全部答啱${p.st[2] ? '' : '（再練一次就有機會攞到）'}</div></div>
     <p>${esc(nmsg)}</p></div>`;
   bar({ title: d.w, sub: '已完成 ✅', back: true, bot: `<button class="btn ghost" data-act="practice" data-arg="${d.id}">🔁 再練</button>${nx ? `<button class="btn main pulse" data-act="openIdiom" data-arg="${nx.id}">下一個成語 ▶</button>` : `<button class="btn main" data-act="go" data-arg="dex">📒 去圖鑑</button>`}` });
   Sfx.win(); UI.confetti();
-  Voice.stage([{ t: lead, role: 'teacher' }, { t: nmsg, role: 'teacher' }]);
+  Voice.stage([{ t: lead, role: 'teacher' }, ptMsg ? { t: ptMsg, role: 'teacher' } : null, thMsg ? { t: thMsg, role: 'teacher' } : null, { t: nmsg, role: 'teacher' }]);
   $$('.stepper button')[3].classList.add('ok');
 }
 /* ---------- 小鎮 ---------- */
@@ -18187,7 +18330,7 @@ SCR.dex = () => {
   const lead = got.length ? '撳張卡反轉睇意思；夠三個就可以玩隨機溫習。' : '你未學完任何成語。去目錄學完一個，佢就會收入圖鑑。';
   $('#scrDex').innerHTML = `<div class="wrap"><p class="lead">${esc(lead)}${spk(lead)}</p>
     <div class="lr wrapbtn" style="margin:6px 0 12px">${got.length >= 3 ? `<button class="btn pink" data-act="review">🔁 快速溫習 5 題</button>` : ''}<button class="btn green" data-act="go" data-arg="quiz">🎯 考考你大挑戰</button><button class="btn main" data-act="openStickers">🌟 貼紙簿（${qzStore().stickers.length}／${STICKERS.length}）</button>${!got.length ? `<button class="btn ghost" data-act="go" data-arg="catalog">📚 去學成語</button>` : ''}</div>
-    <div class="dexgrid">${got.map(d => `<div class="dexwrap"><div class="flip" role="button" tabindex="0" data-act="flip" aria-label="${esc(d.w)}，撳我反轉"><div class="in"><div class="fa"><div class="muted">No. ${d.n + 1}</div><div class="w">${esc(d.w)}</div><div class="pthpy">${esc(d.py || '')}</div>${pthBtn(d.w)}<div>${'⭐'.repeat(stars(d.id))}</div><div class="muted">撳我反轉</div></div><div class="fb2">${esc(d.mean)}<br><br>例：${esc(d.ex[0].s)}</div></div></div>${spk([d.w + '。', d.mean, '例句：' + d.ex[0].s])}<button class="btn ghost save" data-act="saveCard" data-arg="${d.id}">💾 存做圖片</button></div>`).join('')}</div>
+    <div class="dexgrid">${got.map(d => `<div class="dexwrap"><div class="flip" role="button" tabindex="0" data-act="flip" aria-label="${esc(d.w)}，撳我反轉"><div class="in"><div class="fa"><div class="muted" style="display:flex;align-items:center;gap:5px;justify-content:center;flex-wrap:wrap">No. ${d.n + 1} ${lvBadge(d.lv)}</div><div class="w">${esc(d.w)}</div><div class="pthpy">${esc(d.py || '')}</div>${pthBtn(d.w)}<div>${'⭐'.repeat(stars(d.id))}</div><div class="muted">撳我反轉</div></div><div class="fb2">${esc(d.mean)}<br><br>例：${esc(d.ex[0].s)}</div></div></div>${spk([d.w + '。', d.mean, '例句：' + d.ex[0].s])}<button class="btn ghost save" data-act="saveCard" data-arg="${d.id}">💾 存做圖片</button></div>`).join('')}</div>
     ${chs.length ? `<h2 class="sec">📇 章節總結卡</h2><p class="muted">每章一張：重點、一句講法、一個例子。</p><div class="lr wrapbtn">${chs.map(c => `<button class="btn ghost" data-act="saveCh" data-arg="${c.id}">💾 ${esc(c.name.split('：')[0])}</button>`).join('')}</div>` : ''}</div>`;
   Voice.stage({ t: lead, role: 'teacher' });
 };
@@ -18244,40 +18387,43 @@ function rvAns(i) {
   if (o.ok) { q.solved = 1; btn.classList.add('right'); $$('.opt').forEach(b => b.disabled = true); const h = App.praise() + '！'; $('#fb').innerHTML = `<div class="fb ok has-spk"><div class="head">🎉 ${h}</div>${esc(o.fb)}${spk([h, o.fb])}</div>`; const nb = $('#btnNext'); nb.disabled = false; nb.textContent = '下一題 ▶'; nb.dataset.act = 'rvNext'; nb.classList.add('pulse'); Sfx.ok(); Voice.stage([h, o.fb]); }
   else { btn.classList.add('tried'); btn.disabled = true; $('#fb').innerHTML = `<div class="fb no has-spk"><div class="head">🤔 差少少！</div>${esc(o.fb)} 再揀過。${spk(['差少少！', o.fb, '再揀過。'])}</div>`; Sfx.soft(); Voice.stage(['差少少！', o.fb, '再揀過。']); }
 }
-/* ---------- 🎯 考考你（三級智能記憶出題＋積分與驚喜貼紙簿） ---------- */
+/* ---------- 🎯 考考你（三級智能記憶＋防刷分＋雙軌積分＋主題門檻貼紙簿） ---------- */
 const QZ_DEMO_IDS = ['shouzhu', 'huashe', 'wangyang', 'yaner', 'kezhou', 'bamiao', 'maodun', 'duiniu', 'yixin', 'wuyan'];
 const QZ_STK_STEP = 50; // 每儲滿 50 分解鎖 1 個「必出新貼紙」驚喜禮物盒
+const QZ_REWARM_GAP = 8; // 🟢 熟練詞隔滿 8 局先再有長期回溫分，防止短期重刷
 
-/* 24 張主題貼紙（4 大主題 × 6 張，全部用向量插畫即時繪製，保證高清零外連） */
+/* 4 大貼紙主題（按已學完成語數漸進解鎖：0 → 12 → 28 → 45） */
 const STICKER_THEMES = [
-  { id: 'pet', name: '🐾 小鎮萌寵' },
-  { id: 'myth', name: '🐉 靈獸神話' },
-  { id: 'art', name: '🏮 文房雅物' },
-  { id: 'hero', name: '⚔️ 奇兵徽章' }
+  { id: 'pet', name: '🐾 小鎮萌寵', need: 0 },
+  { id: 'myth', name: '🐉 靈獸神話', need: 12 },
+  { id: 'art', name: '🏮 文房雅物', need: 28 },
+  { id: 'hero', name: '⚔️ 奇兵徽章', need: 45 }
 ];
+const STK_TH_BYID = {}; STICKER_THEMES.forEach(t => { STK_TH_BYID[t.id] = t; });
+
 const STICKERS = [
-  // 🐾 小鎮萌寵
+  // 🐾 小鎮萌寵（0 個即開放）
   { id: 'stk_rabbit', th: 'pet', name: '守株小兔', w: '守株待兔', motto: '唔靠好運，靠自己努力最叻！', bg: '#FCE4EC', ring: '#F48FB1', prop: 'rabbit', tx: 54, ty: 88, sc: .95 },
   { id: 'stk_cow', th: 'pet', name: '聽琴小牛', w: '對牛彈琴', motto: '講嘢睇對象，大家先聽得明！', bg: '#E8F5E9', ring: '#81C784', prop: 'cow', tx: 54, ty: 86, sc: .62 },
   { id: 'stk_sheep', th: 'pet', name: '補牢綿羊', w: '亡羊補牢', motto: '知錯即刻改，幾時都未遲！', bg: '#E3F2FD', ring: '#64B5F6', prop: 'sheep', tx: 54, ty: 86, sc: 1.05 },
   { id: 'stk_rooster', th: 'pet', name: '聞雞公雞', w: '聞雞起舞', motto: '早起勤力練習，志氣滿分！', bg: '#FFF3E0', ring: '#FFB74D', prop: 'rooster', tx: 64, ty: 94, sc: .88 },
   { id: 'stk_horse', th: 'pet', name: '塞翁駿馬', w: '塞翁失馬', motto: '遇到不如意唔使灰心，隨時變好事！', bg: '#EFEBE9', ring: '#A1887F', prop: 'horse', tx: 52, ty: 94, sc: .56 },
   { id: 'stk_elephant', th: 'pet', name: '摸象大象', w: '盲人摸象', motto: '睇嘢要睇全面，唔好只睇一半！', bg: '#ECEFF1', ring: '#90A4AE', prop: 'elephant', tx: 52, ty: 92, sc: .38 },
-  // 🐉 靈獸神話
+  // 🐉 靈獸神話（學完 12 個成語解鎖）
   { id: 'stk_dragon', th: 'myth', name: '點睛金龍', w: '畫龍點睛', motto: '加上最關鍵一筆，作品即時生動晒！', bg: '#E3F2FD', ring: '#42A5F5', prop: 'dragon', tx: 54, ty: 78, sc: .27 },
   { id: 'stk_deer', th: 'myth', name: '梅花小鹿', w: '指鹿為馬', motto: '明辨是非，堅持講真話！', bg: '#FFF8E1', ring: '#FFD54F', prop: 'deer', tx: 52, ty: 98, sc: .58 },
   { id: 'stk_monkey', th: 'myth', name: '機靈小猴', w: '朝三暮四', motto: '諗清楚先決定，做人要有主見！', bg: '#FBE9E7', ring: '#FF8A65', prop: 'monkey', tx: 56, ty: 94, sc: .92 },
   { id: 'stk_tiger', th: 'myth', name: '威武小虎', w: '三人成虎', motto: '唔好亂信謠言，查清楚先算！', bg: '#FFF3E0', ring: '#FFA726', prop: 'tiger', tx: 52, ty: 88, sc: .66 },
   { id: 'stk_fish', th: 'myth', name: '靈巧小魚', w: '魚目混珠', motto: '練就火眼金睛，一眼分清真假！', bg: '#E0F7FA', ring: '#4DD0E1', prop: 'fish', tx: 66, ty: 76, sc: 1.15, o: { c: '#FF7043' } },
   { id: 'stk_firefly', th: 'myth', name: '囊螢夜燈', w: '囊螢映雪', motto: '點樣環境都肯用心讀書，好叻！', bg: '#283593', ring: '#FFD54F', prop: 'firefly', tx: 58, ty: 88, sc: 1.15 },
-  // 🏮 文房雅物
+  // 🏮 文房雅物（學完 28 個成語解鎖）
   { id: 'stk_bamboo', th: 'art', name: '胸中翠竹', w: '胸有成竹', motto: '事前準備充足，做咩都咁有把握！', bg: '#E8F5E9', ring: '#66BB6A', prop: 'bamboo', tx: 60, ty: 100, sc: .32 },
   { id: 'stk_brush', th: 'art', name: '生花妙筆', w: '妙筆生花', motto: '越寫越有文采，變身小作家！', bg: '#F3E5F5', ring: '#BA68C8', prop: 'brush', tx: 60, ty: 86, sc: 1.25 },
   { id: 'stk_qin', th: 'art', name: '雅韻古琴', w: '改弦更張', motto: '舊方法唔啱用，敢於轉新方法！', bg: '#FFF8E1', ring: '#BCAAA4', prop: 'qin', tx: 60, ty: 78, sc: .64 },
   { id: 'stk_lantern', th: 'art', name: '五光花燈', w: '五光十色', motto: '成語世界精彩繽紛，越學越有趣！', bg: '#FFEBEE', ring: '#EF5350', prop: 'lantern', tx: 60, ty: 108, sc: 1.1 },
   { id: 'stk_jade', th: 'art', name: '和氏美玉', w: '完璧歸趙', motto: '守信用又有智慧，人人都欣賞！', bg: '#E8F5E9', ring: '#43A047', prop: 'jade', tx: 60, ty: 88, sc: 1.55 },
   { id: 'stk_chest', th: 'art', name: '雕花寶箱', w: '買櫝還珠', motto: '分清輕重，捉緊最重要嘅核心！', bg: '#FFF3E0', ring: '#FB8C00', prop: 'chest', tx: 60, ty: 84, sc: .92, o: { c: '#C62828', carve: 1 } },
-  // ⚔️ 奇兵徽章
+  // ⚔️ 奇兵徽章（學完 45 個成語解鎖）
   { id: 'stk_bow', th: 'hero', name: '百步神弓', w: '百發百中', motto: '日日熟練基本功，次次都答中！', bg: '#FFEBEE', ring: '#E53935', prop: 'bow', tx: 54, ty: 60, sc: .62 },
   { id: 'stk_target', th: 'hero', name: '紅心箭靶', w: '有的放矢', motto: '訂好明確目標，學習事半功倍！', bg: '#E3F2FD', ring: '#1E88E5', prop: 'target', tx: 60, ty: 108, sc: .66 },
   { id: 'stk_shield', th: 'hero', name: '堅固金盾', w: '自相矛盾', motto: '講嘢前後一致，邏輯最清晰！', bg: '#EFEBE9', ring: '#8D6E63', prop: 'shield', tx: 60, ty: 100, sc: .82 },
@@ -18304,20 +18450,21 @@ function stickerSVG(s, locked, cls) {
   </svg>`;
 }
 
-let QZ_CFG = { count: 5, qtype: 'mix', chId: CHAPTERS[0].id, chAll: false };
+let QZ_CFG = { count: 5, qtype: 'mix', chId: CHAPTERS[0].id, chAll: false, lvId: 1, lvAll: false };
 let QZ = null;
 
 function qzStore() {
-  if (!App.prog.qz) App.prog.qz = { play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, miss: {}, mem: {} };
+  if (!App.prog.qz) App.prog.qz = { play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, demoDone: 0, miss: {}, mem: {} };
   const qz = App.prog.qz;
   if (typeof qz.pts !== 'number') qz.pts = 0;
   if (typeof qz.unboxed !== 'number') qz.unboxed = 0;
   if (typeof qz.round !== 'number') qz.round = qz.play || 0;
+  if (typeof qz.demoDone !== 'number') qz.demoDone = 0;
   if (!Array.isArray(qz.stickers)) qz.stickers = [];
+  if (qz.unboxed < qz.stickers.length) qz.unboxed = qz.stickers.length;
   if (typeof qz.fav !== 'string') qz.fav = '';
   if (!qz.miss) qz.miss = {};
   if (!qz.mem) qz.mem = {};
-  // 無縫遷移舊版 miss 紀錄到三級記憶表 mem
   Object.keys(qz.miss).forEach(id => {
     if (!qz.mem[id] && qz.miss[id] > 0) {
       qz.mem[id] = { lv: qz.miss[id] >= 2 ? 3 : 2, ok: 0, ng: qz.miss[id], last: 0 };
@@ -18325,12 +18472,29 @@ function qzStore() {
   });
   return qz;
 }
-function qzPendingBoxes() {
+function qzThemeOpen(th) { return learnedCount() >= (th.need || 0); }
+function qzAvailLockedStickers() {
+  const st = qzStore(), got = new Set(st.stickers);
+  return STICKERS.filter(s => !got.has(s.id) && qzThemeOpen(STK_TH_BYID[s.th]));
+}
+function qzNextLockedTheme() {
+  const L = learnedCount();
+  return STICKER_THEMES.find(th => L < th.need) || null;
+}
+function qzRawPendingBoxes() {
   const st = qzStore();
-  const remain = STICKERS.length - st.stickers.length;
-  if (remain <= 0) return 0;
+  const totalRemain = STICKERS.length - st.stickers.length;
+  if (totalRemain <= 0) return 0;
   const earned = Math.floor((st.pts || 0) / QZ_STK_STEP);
-  return Math.max(0, Math.min(remain, earned - (st.unboxed || 0)));
+  return Math.max(0, Math.min(totalRemain, earned - (st.unboxed || 0)));
+}
+/* 目前可以即刻拆嘅禮物盒（已儲夠分 AND 已解鎖主題入面仲有未收集貼紙） */
+function qzPendingBoxes() {
+  return Math.min(qzAvailLockedStickers().length, qzRawPendingBoxes());
+}
+/* 積分已夠但等緊學新成語解鎖下一個主題嘅「已存起禮物盒」 */
+function qzBankedBoxes() {
+  return Math.max(0, qzRawPendingBoxes() - qzPendingBoxes());
 }
 function qzPtsToNext() {
   const st = qzStore();
@@ -18361,7 +18525,7 @@ function qzWeight(id) {
   const gap = Math.max(0, curRound - (m.last || 0));
   if (m.lv === 3) {
     let w = 55 + Math.min(30, (m.ng || 1) * 6);
-    if (gap <= 1) w *= 0.45; // 剛考完留一局小冷卻，避免連續同一題
+    if (gap <= 1) w *= 0.45;
     return w;
   }
   if (m.lv === 2) {
@@ -18369,9 +18533,8 @@ function qzWeight(id) {
     if (gap <= 1) w *= 0.45;
     return w;
   }
-  // lv === 1：一 take pass 答啱，排到最低 priority
   let w = (m.ok || 0) >= 2 ? 1.5 : 3;
-  if (gap >= 8) w += Math.min(5, (gap - 7) * 0.5); // 隔好耐先偶爾回溫
+  if (gap >= QZ_REWARM_GAP) w += Math.min(5, (gap - QZ_REWARM_GAP + 1) * 0.5);
   return w;
 }
 function qzWeightedSample(ids, count) {
@@ -18392,18 +18555,15 @@ function qzRecordMem(id, missedCount) {
   const curRound = (st.round || 0) + 1;
   let lv = prev.lv, ok = prev.ok || 0, ng = prev.ng || 0;
   if (missedCount === 0) {
-    // 一 take pass 答啱：即降去最低 priority（lv = 1）
     lv = 1;
     ok = ok + 1;
     if (st.miss[id]) { st.miss[id] = Math.max(0, st.miss[id] - 1); if (!st.miss[id]) delete st.miss[id]; }
   } else if (missedCount === 1) {
-    // 第一次答錯、第二次答啱：priority 喺中間（若累計錯達 3 次以上則升為高優先）
     ok = 0;
     ng = ng + 1;
     lv = ng >= 3 ? 3 : 2;
     st.miss[id] = (st.miss[id] || 0) + 1;
   } else {
-    // 答錯兩次或以上（成日答錯）：排最高 priority（lv = 3）
     ok = 0;
     ng = ng + missedCount;
     lv = 3;
@@ -18508,7 +18668,7 @@ function qzSelectPool(mode) {
   const st = qzStore(), mem = st.mem || {};
   const seen = qzSeenIds(), s3 = qzStar3Ids(), low = qzLowStarIds();
   const cnt = QZ_CFG.count;
-  if (mode === 'demo') return qzWeightedSample(QZ_DEMO_IDS.filter(id => BYID[id]), cnt);
+  if (mode === 'demo') return qzShuf(QZ_DEMO_IDS.filter(id => BYID[id])).slice(0, cnt);
   if (mode === 'star3') return qzWeightedSample(s3, cnt);
   if (mode === 'low') {
     const weak3 = s3.filter(id => mem[id] && mem[id].lv >= 2);
@@ -18520,7 +18680,12 @@ function qzSelectPool(mode) {
     const pool = QZ_CFG.chAll ? chIds : chIds.filter(id => seenSet.has(id));
     return qzWeightedSample(pool, cnt);
   }
-  // mode === 'smart'：約 6 成未滿星／中高優先易錯詞 + 約 4 成三星重溫，兩組內均按三級權重抽題
+  if (mode === 'level') {
+    const lvIds = IDIOMS.filter(d => d.lv === QZ_CFG.lvId).map(d => d.id);
+    const seenSet = new Set(seen);
+    const pool = QZ_CFG.lvAll ? lvIds : lvIds.filter(id => seenSet.has(id));
+    return qzWeightedSample(pool, cnt);
+  }
   const prioSet = new Set(low);
   s3.forEach(id => { if (mem[id] && mem[id].lv >= 2) prioSet.add(id); });
   const prioIds = [...prioSet];
@@ -18540,18 +18705,30 @@ const QZ_MODE_META = {
   smart: { name: '🚀 每日智能混考', badge: '智能配題', desc: '按三級記憶優先度自動配題：易錯優先重練、一 Take Pass 減少重複！' },
   star3: { name: '⭐ 三星重溫戰', badge: '溫故知新', desc: '專抽你攞齊三粒星嘅成語，答啱過嘅會慢慢減少出，專溫最容易忘記嗰啲！' },
   low: { name: '🎯 衝星特訓', badge: '1–2 粒星專攻', desc: '專攻未滿三粒星（1–2 粒星）同中高優先易錯成語，答啱照儲分拆貼紙！' },
+  level: { name: '🏅 按難度級數挑戰', badge: '6 級升級戰', desc: '揀 Lv 1 至 Lv 6 任何一級集中考，仲可以開「全級越級挑戰」試做高年級成語！' },
   chapter: { name: '🗂️ 按章節抽考', badge: '專題温習', desc: '揀一個章節集中考，仲可以開「全章挑戰」試吓未學嘅成語。' },
-  demo: { name: '🎮 新手體驗試玩', badge: '免解鎖試玩', desc: '精選入門成語四選一，試玩一樣儲到積分拆貼紙！' }
+  demo: { name: '🎮 新手體驗試玩', badge: '首局迎新分', desc: '精選入門成語四選一，首次試玩送迎新積分體驗拆貼紙！' }
 };
 
 function qzStickerBarHTML() {
   const st = qzStore();
   const pending = qzPendingBoxes();
+  const banked = qzBankedBoxes();
+  const availLeft = qzAvailLockedStickers().length;
+  const nextTh = qzNextLockedTheme();
+  const L = learnedCount();
   const allGot = st.stickers.length >= STICKERS.length;
   const inStep = allGot ? QZ_STK_STEP : ((st.pts || 0) % QZ_STK_STEP);
-  const pct = allGot ? 100 : (pending > 0 ? 100 : Math.round(inStep * 100 / QZ_STK_STEP));
+  const pct = (allGot || pending > 0 || banked > 0) ? 100 : Math.round(inStep * 100 / QZ_STK_STEP);
   const need = qzPtsToNext();
   const fav = st.fav && STK_BYID[st.fav] ? STK_BYID[st.fav] : null;
+  let statusTxt = '';
+  if (allGot) statusTxt = '🎉 全部 24 張主題貼紙集齊晒！你係成語小鎮大收藏家！';
+  else if (pending > 0) statusTxt = `🎁 儲夠分喇！你有 ${pending} 個驚喜貼紙盒可以即刻拆（必出新貼紙）！`;
+  else if (banked > 0 && nextTh) statusTxt = `🔓 你已存起 ${banked} 個貼紙盒！去目錄學多 <b>${nextTh.need - L} 個</b>新成語，即刻解鎖「${nextTh.name}」拆新貼紙！`;
+  else if (availLeft === 0 && nextTh) statusTxt = `✨ 現時主題貼紙集齊晒！去目錄學多 <b>${nextTh.need - L} 個</b>新成語，就可以解鎖「${nextTh.name}」主題！`;
+  else statusTxt = `再儲 <b>${need} 分</b> 就拆到下一個驚喜貼紙盒（學新成語 +5、攞三星 +3、考新詞 +10）！`;
+
   return `<div class="qz-pbar-wrap">
     <div class="qz-pbar-top">
       <span>🏆 挑戰積分：<b>${st.pts || 0}</b> 分</span>
@@ -18559,9 +18736,10 @@ function qzStickerBarHTML() {
     </div>
     <div class="qz-pbar"><div class="qz-pfill" style="width:${pct}%"></div></div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <span class="muted" style="font-weight:700">${allGot ? '🎉 全部 24 張主題貼紙集齊晒！你係成語小鎮大收藏家！' : pending > 0 ? `🎁 儲夠分喇！你有 ${pending} 個驚喜貼紙盒等緊你拆（必出新貼紙）！` : `再儲 <b>${need} 分</b> 就可以拆下一個驚喜貼紙盒（每 ${QZ_STK_STEP} 分必出新貼紙）！`}</span>
+      <span class="muted" style="font-weight:700">${statusTxt}</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         ${pending > 0 ? `<button class="btn qz-giftbtn" style="min-height:42px;padding:6px 14px;font-size:15px" data-act="qzUnbox">🎁 拆新貼紙（×${pending}）</button>` : ''}
+        ${(!pending && (banked > 0 || (availLeft === 0 && nextTh))) ? `<button class="btn main" style="min-height:42px;padding:6px 14px;font-size:15px" data-act="go" data-arg="catalog">📚 去學新成語解鎖</button>` : ''}
         <button class="btn ghost" style="min-height:42px;padding:6px 12px;font-size:15px" data-act="openStickers">🌟 貼紙簿（${st.stickers.length}／${STICKERS.length}）</button>
       </div>
     </div>
@@ -18584,14 +18762,23 @@ SCR.quiz = () => {
   const curChAll = IDIOMS.filter(d => d.ch === curCh.id);
   const curChSeen = curChAll.filter(d => seenSet.has(d.id));
   const curChAvail = QZ_CFG.chAll ? curChAll.length : curChSeen.length;
-  const pending = qzPendingBoxes();
+  const lvHasSeen = LEVELS.find(x => IDIOMS.some(d => d.lv === x.lv && seenSet.has(d.id)));
+  if (!LV_META[QZ_CFG.lvId]) QZ_CFG.lvId = (lvHasSeen || LEVELS[0]).lv;
+  if (!QZ_CFG.lvTouched && lvHasSeen) QZ_CFG.lvId = lvHasSeen.lv;
+  const curLvObj = LV_META[QZ_CFG.lvId] || LEVELS[0];
+  const curLvAll = IDIOMS.filter(d => d.lv === curLvObj.lv);
+  const curLvSeen = curLvAll.filter(d => seenSet.has(d.id));
+  const curLvAvail = QZ_CFG.lvAll ? curLvAll.length : curLvSeen.length;
+  const pending = qzPendingBoxes(), banked = qzBankedBoxes(), nextTh = qzNextLockedTheme();
 
   bar({ title: '🎯 考考你', sub: `積分 ${st.pts} · 貼紙 ${st.stickers.length}／${STICKERS.length}`, back: true });
   const lead = pending > 0
     ? `嘩！你有 ${pending} 個驚喜貼紙盒可以拆！快啲撳下面拆禮物，或者再玩一局賺分！`
-    : seen.length
-      ? `歡迎嚟到「考考你」！答啱題目就賺積分，每儲滿 ${QZ_STK_STEP} 分就可以拆一張必出新貼紙！`
-      : `歡迎嚟到「考考你」！未學過都可以先玩新手體驗版，一樣賺到積分拆貼紙！`;
+    : (banked > 0 && nextTh)
+      ? `你已經儲夠分喇！去目錄學多 ${nextTh.need - learnedCount()} 個新成語，就可以解鎖「${nextTh.name}」主題拆新貼紙！`
+      : seen.length
+        ? `歡迎嚟到「考考你」！學新成語同答啱未熟練嘅成語都可以賺分，每 ${QZ_STK_STEP} 分拆一張必出新貼紙！`
+        : `歡迎嚟到「考考你」！未學過都可以先玩新手體驗版領迎新分，或者去目錄學新成語一齊儲分！`;
 
   const qtLabel = { mix: '🎲 混合（意思＋填充）', mean: '💡 睇意思估成語', fill: '📝 情境填充' };
 
@@ -18600,14 +18787,14 @@ SCR.quiz = () => {
     ${qzStickerBarHTML()}
 
     <div class="qz-stats">
-      <span class="pill">📚 已睇過 ${seen.length} 個</span>
+      <span class="pill">📚 已學完 ${learnedCount()} 個</span>
       <span class="pill">⭐⭐⭐ 三星 ${s3.length} 個</span>
       <span class="pill">🎯 未滿三星 ${low.length} 個</span>
       <span class="pill">🔥 最高連勝 ${st.best || 0}</span>
       <span class="pill">🎖️ 獎章 ${st.badges || 0}</span>
     </div>
 
-    ${(mc.hi + mc.mid + mc.ok) > 0 ? `<div class="qz-membar" title="智能記憶優先級：越易錯越常重溫，一 Take Pass 減少重複">
+    ${(mc.hi + mc.mid + mc.ok) > 0 ? `<div class="qz-membar" title="智能記憶優先級：越易錯越常重溫，一 Take Pass 減少重複並防刷分">
       <span class="qz-mempill ok">🟢 一 Take Pass 熟練 ${mc.ok} 個（低優先）</span>
       <span class="qz-mempill mid">🟡 半熟重溫 ${mc.mid} 個（中優先）</span>
       <span class="qz-mempill hi">🔴 重點加油 ${mc.hi} 個（高優先）</span>
@@ -18627,51 +18814,71 @@ SCR.quiz = () => {
 
     ${!seen.length ? `<div class="card" style="border:3px dashed var(--orange);background:var(--orange-l)">
       <h3>🌱 新手未學過成語都玩得！</h3>
-      <p style="margin:4px 0 10px">可以先試玩「新手體驗版」，答啱一局已經差唔多夠分拆第一張貼紙！之後去目錄學多啲成語，系統就會幫你自動配專屬題目。</p>
-      <div class="lr wrapbtn"><button class="btn main" data-act="qzStart" data-arg="demo">🎮 新手體驗試玩（${QZ_CFG.count} 題）</button><button class="btn ghost" data-act="go" data-arg="catalog">📚 去目錄學成語</button></div>
+      <p style="margin:4px 0 10px">${st.demoDone ? '你已經領咗體驗版迎新分喇！去目錄學新成語（每學完一個送 +5 分、攞三星再送 +3 分），再返嚟「考考你」繼續賺分拆貼紙！' : '第一次試玩「新手體驗版」會送迎新積分，答完一局即刻夠分拆第一張萌寵貼紙！'}</p>
+      <div class="lr wrapbtn"><button class="btn main" data-act="qzStart" data-arg="demo">🎮 新手體驗試玩（${st.demoDone ? '純熱身' : '首局送迎新分'}）</button><button class="btn ghost" data-act="go" data-arg="catalog">📚 去目錄學成語</button></div>
     </div>` : ''}
 
     <div class="qz-modes">
       <button class="qz-mcard rec" data-act="qzStart" data-arg="smart" ${seen.length ? '' : 'disabled'}>
         <div class="mt">🚀 每日智能混考 <span class="mb">推薦</span></div>
-        <div class="md">智能記憶出題：成日答錯排最高優先、半熟詞居中、一 Take Pass 自動大幅減少重複！</div>
+        <div class="md">智能記憶出題：新詞同易錯詞答啱賺全額 +10 分；熟練詞會大幅減少重複！</div>
         <div class="mc">${seen.length ? `可抽題庫：${seen.length} 個已睇過成語` : '學完或睇過最少 1 個成語即解鎖'}</div>
       </button>
 
       <button class="qz-mcard s3" data-act="qzStart" data-arg="star3" ${s3.length ? '' : 'disabled'}>
         <div class="mt">⭐ 三星重溫戰 <span class="mb">溫故知新</span></div>
-        <div class="md">專抽三粒星成語，記實晒嘅會排去最低優先，集中幫你溫未考過或易忘嘅三星詞！</div>
+        <div class="md">專抽三粒星成語，記實晒嘅會排去最低優先，隔滿 ${QZ_REWARM_GAP} 局回溫仲有回溫分！</div>
         <div class="mc">${s3.length ? `已有 ${s3.length} 個三粒星成語` : '攞齊三粒星嘅成語會喺呢度出現'}</div>
       </button>
 
       <button class="qz-mcard low" data-act="qzStart" data-arg="low" ${weakAll ? '' : 'disabled'}>
         <div class="mt">🎯 衝星特訓 <span class="mb">1–2 粒星專攻</span></div>
-        <div class="md">專攻未滿三粒星（1–2 粒星）同中高優先易錯詞，答錯即出字面拆解，肯諗到啱照加分！</div>
+        <div class="md">專攻未滿三粒星（1–2 粒星）同中高優先易錯詞，救星成功一樣賺 +10 全額分！</div>
         <div class="mc">${weakAll ? `有 ${low.length} 個未滿星${weak3.length ? `＋${weak3.length} 個三星易錯詞` : ''}等緊你特訓！` : (seen.length ? '太勁喇！暫時冇未滿星或者易錯成語！' : '睇過故事或者做過練習未滿三星就會喺呢度出現')}</div>
       </button>
     </div>
 
-    <div class="card" style="border:3px solid #90CAF9;background:#F5FAFF">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-        <h3 style="margin:0">🗂️ 按章節抽考</h3>
-        <button class="tog ${QZ_CFG.chAll ? 'on' : ''}" data-act="qzCfg" data-arg="chAll:toggle" aria-pressed="${QZ_CFG.chAll}" style="font-size:14px;padding:4px 12px">${QZ_CFG.chAll ? '全章挑戰：開' : '只考已學'}</button>
+    <div class="qz-grid2">
+      <div class="card" style="margin:0;border:3px solid #CE93D8;background:#FCF7FF">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <h3 style="margin:0">🏅 按難度級數挑戰</h3>
+          <button class="tog ${QZ_CFG.lvAll ? 'on' : ''}" data-act="qzCfg" data-arg="lvAll:toggle" aria-pressed="${QZ_CFG.lvAll}" style="font-size:14px;padding:4px 12px">${QZ_CFG.lvAll ? '全級越級：開' : '只考已學'}</button>
+        </div>
+        <p class="muted" style="margin:4px 0 6px">${QZ_CFG.lvAll ? '已開啟全級越級挑戰：未學過嘅同級／高年級成語都可以挑戰，答啱一樣賺分！' : '只抽呢一級你已經睇過／學過嘅成語。'}</p>
+        <select id="qzLvSel" class="qz-chsel" aria-label="揀難度級數">
+          ${LEVELS.map(x => {
+            const tot = IDIOMS.filter(d => d.lv === x.lv).length;
+            const sn = IDIOMS.filter(d => d.lv === x.lv && seenSet.has(d.id)).length;
+            return `<option value="${x.lv}" ${x.lv === curLvObj.lv ? 'selected' : ''}>${x.ic} Lv ${x.lv} ${x.name}（${x.grade} · 已睇 ${sn}／${tot}）</option>`;
+          }).join('')}
+        </select>
+        <button class="btn purple" data-act="qzStart" data-arg="level" style="width:100%" ${curLvAvail ? '' : 'disabled'}>${curLvAvail ? `▶ 挑戰 Lv ${curLvObj.lv} ${curLvObj.short}（可抽 ${curLvAvail} 個）` : '呢級仲未有睇過嘅成語（撳右上角可開「全級越級」）'}</button>
       </div>
-      <p class="muted" style="margin:4px 0 6px">${QZ_CFG.chAll ? '已開啟全章挑戰：未學過嘅成語都可以先試估，一樣有積分！' : '只抽呢一章你已經睇過／學過嘅成語。'}</p>
-      <select id="qzChSel" class="qz-chsel" aria-label="揀章節">
-        ${CHAPTERS.map(c => {
-          const tot = IDIOMS.filter(d => d.ch === c.id).length;
-          const sn = IDIOMS.filter(d => d.ch === c.id && seenSet.has(d.id)).length;
-          return `<option value="${c.id}" ${c.id === curCh.id ? 'selected' : ''}>${esc(c.name)}（已睇 ${sn}／${tot}）</option>`;
-        }).join('')}
-      </select>
-      <button class="btn" data-act="qzStart" data-arg="chapter" style="width:100%" ${curChAvail ? '' : 'disabled'}>${curChAvail ? `▶ 開始抽考呢一章（可抽 ${curChAvail} 個）` : '呢章仲未有睇過嘅成語（撳右上角可開「全章挑戰」）'}</button>
+
+      <div class="card" style="margin:0;border:3px solid #90CAF9;background:#F5FAFF">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <h3 style="margin:0">🗂️ 按章節抽考</h3>
+          <button class="tog ${QZ_CFG.chAll ? 'on' : ''}" data-act="qzCfg" data-arg="chAll:toggle" aria-pressed="${QZ_CFG.chAll}" style="font-size:14px;padding:4px 12px">${QZ_CFG.chAll ? '全章挑戰：開' : '只考已學'}</button>
+        </div>
+        <p class="muted" style="margin:4px 0 6px">${QZ_CFG.chAll ? '已開啟全章挑戰：未學過嘅成語都可以先試估，答啱一樣有積分！' : '只抽呢一章你已經睇過／學過嘅成語。'}</p>
+        <select id="qzChSel" class="qz-chsel" aria-label="揀章節">
+          ${CHAPTERS.map(c => {
+            const tot = IDIOMS.filter(d => d.ch === c.id).length;
+            const sn = IDIOMS.filter(d => d.ch === c.id && seenSet.has(d.id)).length;
+            return `<option value="${c.id}" ${c.id === curCh.id ? 'selected' : ''}>${esc(c.name)}（已睇 ${sn}／${tot}）</option>`;
+          }).join('')}
+        </select>
+        <button class="btn" data-act="qzStart" data-arg="chapter" style="width:100%" ${curChAvail ? '' : 'disabled'}>${curChAvail ? `▶ 開始抽考呢一章（可抽 ${curChAvail} 個）` : '呢章仲未有睇過嘅成語（撳右上角可開「全章挑戰」）'}</button>
+      </div>
     </div>
 
-    ${seen.length ? `<p style="text-align:center;margin-top:10px"><button class="btn ghost" style="min-height:44px;font-size:15px" data-act="qzStart" data-arg="demo">🎮 試玩精選入門題（含未學）</button></p>` : ''}
+    ${seen.length ? `<p style="text-align:center;margin-top:10px"><button class="btn ghost" style="min-height:44px;font-size:15px" data-act="qzStart" data-arg="demo">🎮 試玩精選入門題（${st.demoDone ? '純熱身練習' : '首局送迎新分'}）</button></p>` : ''}
   </div>`;
 
   const sel = $('#qzChSel');
   if (sel) sel.addEventListener('change', () => { QZ_CFG.chId = +sel.value; QZ_CFG.chTouched = true; SCR.quiz(); });
+  const lvSel = $('#qzLvSel');
+  if (lvSel) lvSel.addEventListener('change', () => { QZ_CFG.lvId = +lvSel.value; QZ_CFG.lvTouched = true; SCR.quiz(); });
   Voice.stage({ t: lead, role: 'teacher' });
 };
 
@@ -18682,13 +18889,15 @@ function startQuiz(mode) {
     UI.toast(t); Voice.stage({ t, role: 'teacher' }); return;
   }
   const seenSet = new Set(qzSeenIds());
+  const st = qzStore();
   const qs = pool.map((id, idx) => {
     const d = BYID[id];
     let qt = QZ_CFG.qtype;
     if (qt === 'mix') qt = idx % 2 === 0 ? 'mean' : 'fill';
     return qzBuildQuestion(d, qt, seenSet);
   });
-  QZ = { mode, qs, i: 0, streak: 0, maxStreak: 0, firstRight: 0, earnedPts: 0, results: [] };
+  const demoNoPts = (mode === 'demo' && !!st.demoDone);
+  QZ = { mode, qs, i: 0, streak: 0, maxStreak: 0, firstRight: 0, earnedPts: 0, freshCount: 0, demoNoPts, results: [] };
   renderQuizPlay();
 }
 
@@ -18697,15 +18906,26 @@ function renderQuizPlay() {
   if (QZ.i >= QZ.qs.length) return renderQuizDone();
   const q = QZ.qs[QZ.i], d = BYID[q.id], K = 'ABCD';
   const meta = QZ_MODE_META[QZ.mode] || QZ_MODE_META.smart;
-  const st = stars(d.id), mem = qzStore().mem[d.id];
+  const st = stars(d.id), store = qzStore(), mem = store.mem[d.id];
+  const curRound = (store.round || 0) + 1;
+  const gap = mem ? Math.max(0, curRound - (mem.last || 0)) : 999;
+  const isWarm = !QZ.demoNoPts && mem && mem.lv === 1 && gap < QZ_REWARM_GAP;
   const stBadge = st === 3 ? '⭐⭐⭐ 三星詞' : st > 0 ? `${'⭐'.repeat(st)}${'☆'.repeat(3 - st)} 衝星詞` : '🌱 新挑戰';
-  const memTag = mem ? (mem.lv === 3 ? '<span class="qz-pill" style="background:#FFEBEE;color:#C62828">🔴 重點詞</span>' : mem.lv === 2 ? '<span class="qz-pill" style="background:#FFF8E1;color:#E65100">🟡 重溫詞</span>' : '<span class="qz-pill" style="background:#E8F5E9;color:#2E7D32">🟢 熟練回溫</span>') : '';
+  const memTag = QZ.demoNoPts
+    ? '<span class="qz-pill" style="background:#ECEFF1;color:#546E7A">🎮 熱身練習（不重複計分）</span>'
+    : mem
+      ? (mem.lv === 3 ? '<span class="qz-pill" style="background:#FFEBEE;color:#C62828">🔴 重點詞（全額分）</span>'
+        : mem.lv === 2 ? '<span class="qz-pill" style="background:#FFF8E1;color:#E65100">🟡 救星詞（全額分）</span>'
+          : isWarm ? '<span class="qz-pill" style="background:#E8F5E9;color:#2E7D32">🟢 熟詞熱身（+1 分）</span>'
+            : '<span class="qz-pill" style="background:#E8F5E9;color:#2E7D32">🔄 長期回溫（+5 分）</span>')
+      : '';
   const typeBadge = q.type === 'fill' ? '📝 情境填充' : '💡 睇意思估成語';
   const lead = QZ.i === 0 ? `${meta.name.replace(/^[^\u4e00-\u9fffA-Za-z]+/, '')}開始！一共 ${QZ.qs.length} 題，加油！` : '';
 
   $('#scrQuiz').innerHTML = `<div class="wrap">
     <div class="qz-strip">
-      <span class="qz-pill">第 ${QZ.i + 1}／${QZ.qs.length} 題 · 🏆 +${QZ.earnedPts} 分</span>
+      <span class="qz-pill">第 ${QZ.i + 1}／${QZ.qs.length} 題${QZ.demoNoPts ? '' : ` · 🏆 +${QZ.earnedPts} 分`}</span>
+      ${lvBadge(d.lv)}
       <span class="qz-pill type">${typeBadge}</span>
       <span class="qz-pill" style="background:#FFFDE7;color:#F57F17">${stBadge}</span>
       ${memTag}
@@ -18722,7 +18942,7 @@ function renderQuizPlay() {
   const last = QZ.i === QZ.qs.length - 1;
   bar({
     title: meta.name,
-    sub: `第 ${QZ.i + 1}／${QZ.qs.length} 題 · +${QZ.earnedPts} 分`,
+    sub: `第 ${QZ.i + 1}／${QZ.qs.length} 題${QZ.demoNoPts ? ' · 熱身練習' : ` · +${QZ.earnedPts} 分`}`,
     back: true,
     bot: `<button class="btn ghost" data-act="qzBackHub">◀ 換模式</button><button class="btn main" id="btnNext" disabled>${last ? '答啱睇成績' : '答啱先可以下一題'}</button>`
   });
@@ -18748,49 +18968,87 @@ function qzAnswer(i) {
   if (!QZ) return;
   const q = QZ.qs[QZ.i], d = BYID[q.id], o = q.opts[i], btn = $$('#scrQuiz .opt')[i];
   if (!btn || q.solved || btn.classList.contains('tried')) return;
-  const fb = $('#fb');
+  const fb = $('#fb'), store = qzStore();
 
   if (o.ok) {
     q.solved = 1; btn.classList.add('right'); $$('#scrQuiz .opt').forEach(b => b.disabled = true);
     const hintBtn = $('#qzHintArea .hintbtn'); if (hintBtn) hintBtn.disabled = true;
     const firstTry = !q.missed;
-    let gain = 0, comboBonus = 0;
+    const prevMem = store.mem[d.id] ? Object.assign({}, store.mem[d.id]) : null;
+    const curRound = (store.round || 0) + 1;
+    const gap = prevMem ? Math.max(0, curRound - (prevMem.last || 0)) : 999;
+    const isShortWarm = !!(prevMem && prevMem.lv === 1 && gap < QZ_REWARM_GAP);
+    const isLongRewarm = !!(prevMem && prevMem.lv === 1 && gap >= QZ_REWARM_GAP);
+    const isRescue = !!(prevMem && prevMem.lv >= 2 && firstTry);
+
+    let gain = 0, comboBonus = 0, ptLabel = '';
     if (firstTry) {
       QZ.firstRight++;
       QZ.streak++;
       if (QZ.streak > QZ.maxStreak) QZ.maxStreak = QZ.streak;
-      comboBonus = QZ.streak >= 3 ? Math.min(6, (QZ.streak - 2) * 2) : 0;
-      gain = 10 + comboBonus;
-    } else if (q.missed === 1) {
-      gain = 5; // 第一次答錯、第二次答啱：正面鼓勵 +5 分
+    }
+
+    if (QZ.demoNoPts) {
+      gain = 0;
+      ptLabel = '體驗熱身';
+    } else if (isShortWarm) {
+      gain = firstTry ? 1 : 2;
+      ptLabel = firstTry ? `+${gain} 分（熟詞熱身）` : `+${gain} 分（重溫鼓勵）`;
+    } else if (isLongRewarm) {
+      QZ.freshCount++;
+      comboBonus = (firstTry && QZ.streak >= 3) ? 2 : 0;
+      gain = firstTry ? (5 + comboBonus) : 3;
+      ptLabel = `+${gain} 分（長期回溫）`;
     } else {
-      gain = 3; // 堅持諗到啱：一樣有 +3 鼓勵分
+      QZ.freshCount++;
+      if (firstTry) {
+        comboBonus = QZ.streak >= 3 ? Math.min(6, (QZ.streak - 2) * 2) : 0;
+        gain = 10 + comboBonus;
+        ptLabel = comboBonus ? `+${gain} 分（含連勝 +${comboBonus}）` : (isRescue ? `+${gain} 分（救星成功！）` : `+${gain} 分`);
+      } else if (q.missed === 1) {
+        gain = 5;
+        ptLabel = `+${gain} 分（鼓勵分）`;
+      } else {
+        gain = 3;
+        ptLabel = `+${gain} 分（堅持鼓勵分）`;
+      }
     }
     QZ.earnedPts += gain;
-    const memRec = qzRecordMem(d.id, q.missed);
-    QZ.results.push({ id: d.id, ok: firstTry, missed: q.missed, lv: memRec.lv, gain, type: q.type });
+
+    const shouldTrackMem = (QZ.mode !== 'demo') || qzSeenIds().includes(d.id);
+    const memRec = shouldTrackMem ? qzRecordMem(d.id, q.missed) : { lv: firstTry ? 1 : 2 };
+    QZ.results.push({ id: d.id, ok: firstTry, missed: q.missed, lv: memRec.lv, gain, warm: isShortWarm, type: q.type });
 
     const comboTxt = firstTry && QZ.streak >= 2 ? ` 🔥 連中 ${QZ.streak} 題！` : '';
     const head = firstTry
-      ? `${App.praise()}！${App.prof.name ? App.prof.name + '，' : ''}一 Take Pass 答啱！${comboTxt}`
+      ? (isRescue
+        ? `🌟 救星成功！${App.prof.name ? App.prof.name + '，' : ''}今次一 Take Pass 答啱！${comboTxt}`
+        : `${App.praise()}！${App.prof.name ? App.prof.name + '，' : ''}一 Take Pass 答啱！${comboTxt}`)
       : `做得好！肯繼續諗就答啱咗！`;
-    const ptTxt = comboBonus ? `+${gain} 分（含連勝 +${comboBonus}）` : `+${gain} 分`;
-    const memTip = memRec.lv === 1
-      ? '🟢 已標記為「一 Take Pass 熟練」，之後會大大減少重複考呢題！'
-      : memRec.lv === 2
-        ? '🟡 已放入「中優先重溫」，下次再一 Take Pass 就變熟練！'
-        : '🔴 已放入「高優先重點」，之後會多啲幫你重溫到記實為止！';
+
+    let memTip = '';
+    if (QZ.demoNoPts) {
+      memTip = '💡 呢局係體驗熱身練習；去目錄學新成語再玩「每日智能混考」，每題可以賺 +10 分！';
+    } else if (isShortWarm && firstTry) {
+      memTip = '🟢 呢個成語你已經好熟練，所以只計 +1 熱身維護分；學多啲新成語返嚟考就可以每題賺 +10 全額分！';
+    } else if (memRec.lv === 1) {
+      memTip = '🟢 已標記為「一 Take Pass 熟練」，之後會大大減少重複考呢題！';
+    } else if (memRec.lv === 2) {
+      memTip = '🟡 已放入「中優先重溫」，下次再一 Take Pass 就變熟練！';
+    } else {
+      memTip = '🔴 已放入「高優先重點」，之後會多啲幫你重溫到記實為止！';
+    }
     const st = stars(d.id);
-    const starTip = st < 3 ? `<div class="muted" style="margin-top:4px">⭐ 呢個成語目前有 ${st} 粒星，完局後可以一撳去原課補攞第三粒星！</div>` : '';
+    const starTip = st < 3 ? `<div class="muted" style="margin-top:4px">⭐ 呢個成語目前有 ${st} 粒星，去原課學完／補攞第三粒星仲會再送挑戰積分！</div>` : '';
 
     fb.innerHTML = `<div class="fb ok has-spk">
-      <div class="head">🎉 ${esc(head)} <span class="qz-ptpill">🏆 ${ptTxt}</span></div>
+      <div class="head">🎉 ${esc(head)} <span class="qz-ptpill">🏆 ${ptLabel}</span></div>
       ${pthBar(d, true)}
       <div>${esc(o.fb)}</div>
       <div style="margin-top:6px;font-size:16px"><b>例句：</b>${esc(d.ex[0].s)}</div>
       <div class="muted" style="margin-top:6px;font-weight:700">${memTip}</div>
       ${starTip}
-      ${spk([head.replace(/🔥/g, '') + `，加 ${gain} 分。`, o.fb, '例句：' + d.ex[0].s])}
+      ${spk([head.replace(/[🔥🌟]/g, '') + (gain > 0 ? `，加 ${gain} 分。` : '。'), o.fb, '例句：' + d.ex[0].s])}
     </div>`;
     Sfx.ok();
     if (firstTry) UI.confetti();
@@ -18798,14 +19056,14 @@ function qzAnswer(i) {
     const last = QZ.i === QZ.qs.length - 1;
     const nb = $('#btnNext');
     nb.disabled = false; nb.textContent = last ? '睇成績 ▶' : '下一題 ▶'; nb.dataset.act = 'qzNext'; nb.classList.add('pulse');
-    Voice.stage([{ t: head.replace(/🔥/g, '') + `，加 ${gain} 分。`, role: 'teacher' }, { t: o.fb, role: 'teacher' }, { t: last ? '撳「睇成績」睇你今局積分同貼紙進度！' : '撳「下一題」。', role: 'teacher' }]);
+    Voice.stage([{ t: head.replace(/[🔥🌟]/g, '') + (gain > 0 ? `，加 ${gain} 分。` : '。'), role: 'teacher' }, { t: o.fb, role: 'teacher' }, { t: last ? '撳「睇成績」睇你今局積分同貼紙進度！' : '撳「下一題」。', role: 'teacher' }]);
   } else {
     q.missed++;
     QZ.streak = 0;
     btn.classList.add('tried'); btn.disabled = true;
     const litHint = qzCleanLit(d);
     const head = '差少少，唔緊要！';
-    const enc = q.missed === 1 ? '睇完提示再揀啱，一樣有 +5 鼓勵分！' : '慢慢諗唔使急，答啱一樣有鼓勵分！';
+    const enc = QZ.demoNoPts ? '睇完提示再揀過另一個試吓！' : (q.missed === 1 ? '睇完提示再揀啱，一樣有鼓勵分！' : '慢慢諗唔使急，堅持諗到啱一樣有鼓勵分！');
     fb.innerHTML = `<div class="fb no has-spk">
       <div class="head">🤔 ${head}</div>
       你揀咗「${esc(o.t)}」——${esc(o.fb)}<br>
@@ -18824,34 +19082,42 @@ function renderQuizDone() {
   const total = QZ.qs.length, okN = QZ.firstRight, pct = total ? Math.round(okN * 100 / total) : 0;
   if (!QZ.savedDone) {
     QZ.savedDone = true;
-    const finishBonus = total >= 5 ? 5 : 0;
-    const perfectBonus = (okN === total && total >= 3) ? 10 : 0;
+    const hasEnoughFresh = QZ.freshCount >= Math.min(3, total);
+    let finishBonus = 0, perfectBonus = 0;
+    if (!QZ.demoNoPts && hasEnoughFresh) {
+      finishBonus = total >= 5 ? 5 : 0;
+      perfectBonus = (okN === total && total >= 3) ? 10 : 0;
+    }
+    QZ.warmOnly = !QZ.demoNoPts && !hasEnoughFresh;
     QZ.bonusPts = finishBonus + perfectBonus;
     QZ.totalPts = QZ.earnedPts + QZ.bonusPts;
     st.play = (st.play || 0) + 1;
-    st.round = (st.round || 0) + 1;
+    if (QZ.mode !== 'demo') st.round = (st.round || 0) + 1;
+    if (QZ.mode === 'demo') st.demoDone = 1;
     st.right = (st.right || 0) + okN;
     st.pts = (st.pts || 0) + QZ.totalPts;
     if (QZ.maxStreak > (st.best || 0)) st.best = QZ.maxStreak;
     QZ.badgeName = '';
-    if (okN === total && total >= 3) {
+    if (okN === total && total >= 3 && !QZ.demoNoPts && hasEnoughFresh) {
       st.badges = (st.badges || 0) + 1;
       QZ.badgeName = QZ.mode === 'low' ? '🎖️ 衝星特訓獎章' : QZ.mode === 'star3' ? '🏆 三星記憶王獎章' : '🏅 滿分小狀元獎章';
     }
     App.save();
   }
 
-  const pending = qzPendingBoxes();
+  const pending = qzPendingBoxes(), banked = qzBankedBoxes(), nextTh = qzNextLockedTheme();
   const missedRes = QZ.results.filter(r => !r.ok);
   const missedIds = [...new Set(missedRes.map(r => r.id))];
   const rightIds = [...new Set(QZ.results.filter(r => r.ok).map(r => r.id))];
   const boostIds = [...new Set(QZ.results.map(r => r.id).filter(id => stars(id) < 3))];
   const meta = QZ_MODE_META[QZ.mode] || QZ_MODE_META.smart;
-  const lead = okN === total
-    ? `太犀利喇！${App.prof.name ? App.prof.name + '，' : ''}全對 ${okN} 題，今局一口氣賺咗 ${QZ.totalPts} 分！`
-    : `挑戰完成！今局一次答啱 ${okN}／${total} 題，總共賺咗 ${QZ.totalPts} 分！`;
+  const lead = QZ.demoNoPts
+    ? `熱身完成！今局一次答啱 ${okN}／${total} 題，想去學新成語賺積分拆貼紙嗎？`
+    : okN === total
+      ? `太犀利喇！${App.prof.name ? App.prof.name + '，' : ''}全對 ${okN} 題，今局賺咗 ${QZ.totalPts} 分！`
+      : `挑戰完成！今局一次答啱 ${okN}／${total} 題，總共賺咗 ${QZ.totalPts} 分！`;
 
-  const lvBadge = id => {
+  const memBadge = id => {
     const m = st.mem[id];
     if (!m) return '';
     if (m.lv === 3) return '<span class="qz-mempill hi">🔴 高優先</span>';
@@ -18861,7 +19127,7 @@ function renderQuizDone() {
   const revCard = id => {
     const d = BYID[id], sc = stars(id);
     return `<div class="qz-rev">
-      <div class="rw"><span>${esc(d.w)} <small class="muted">（${'⭐'.repeat(sc)}${'☆'.repeat(3 - sc)}）</small> ${lvBadge(id)}</span>${spk([d.w + '。', d.mean], 'inline')}</div>
+      <div class="rw"><span>${esc(d.w)} ${lvBadge(d.lv)} <small class="muted">（${'⭐'.repeat(sc)}${'☆'.repeat(3 - sc)}）</small> ${memBadge(id)}</span>${spk([d.w + '。', d.mean], 'inline')}</div>
       ${pthBar(d)}
       <div class="rm">${esc(d.mean)}</div>
       <div class="ra">
@@ -18875,8 +19141,9 @@ function renderQuizDone() {
     <div class="card done has-spk">
       <h2>${okN === total ? '🏆' : '🎉'} ${esc(lead)}</h2>${spk([lead, QZ.badgeName ? '恭喜你獲得' + QZ.badgeName : '', pending > 0 ? `你有 ${pending} 個驚喜貼紙盒可以拆喇！` : ''])}
       ${QZ.badgeName ? `<div class="qz-badge">${QZ.badgeName}</div>` : ''}
+      ${QZ.warmOnly ? `<div class="qz-unlock-box">🌟 呢批成語你已經滾瓜爛熟喇！<br>去目錄學多幾個新成語，每學完一個送 +5 分，返嚟考新詞仲可以每題賺 +10 全額分同拎完賽獎！<div style="margin-top:8px"><button class="btn main" style="min-height:42px;padding:6px 14px;font-size:15px" data-act="go" data-arg="catalog">📚 去目錄學新成語</button></div></div>` : ''}
       <div class="qz-stats" style="justify-content:center;margin-top:10px">
-        <span class="pill">🏆 今局 +${QZ.totalPts} 分${QZ.bonusPts ? `（含完賽獎勵 +${QZ.bonusPts}）` : ''}</span>
+        <span class="pill">🏆 今局 +${QZ.totalPts} 分${QZ.bonusPts ? `（含完賽獎 +${QZ.bonusPts}）` : ''}</span>
         <span class="pill">✅ 一 Take Pass ${okN}／${total}（${pct}%）</span>
         <span class="pill">🔥 今局連勝 ${QZ.maxStreak} 題</span>
         <span class="pill">🎖️ 總獎章 ${st.badges}</span>
@@ -18887,7 +19154,7 @@ function renderQuizDone() {
 
     ${missedIds.length ? `<div class="card"><h3 style="color:#E65100">💪 今次需要重溫（${missedIds.length} 個）</h3><p class="muted" style="margin:0 0 8px">系統已經自動調高呢幾個成語嘅出題優先級（🔴 高優先／🟡 中優先），下次會多啲幫你重溫：</p>${missedIds.map(revCard).join('')}</div>` : ''}
 
-    ${!missedIds.length && boostIds.length ? `<div class="card" style="background:var(--green-l);border:2px solid #81C784"><h3 style="color:var(--green)">⭐ 趁熱打鐵：去原課補攞第三粒星！</h3><p class="muted" style="margin:0 0 8px">你今局全部一 Take Pass！以下呢幾個成語仲未滿三粒星，趁記得咁清去原課拎埋第三粒星啦：</p>${boostIds.map(revCard).join('')}</div>` : ''}
+    ${!missedIds.length && boostIds.length ? `<div class="card" style="background:var(--green-l);border:2px solid #81C784"><h3 style="color:var(--green)">⭐ 趁熱打鐵：去原課補攞第三粒星（送 +3 分）！</h3><p class="muted" style="margin:0 0 8px">你今局全部一 Take Pass！以下呢幾個成語仲未滿三粒星，趁記得咁清去原課拎埋第三粒星兼賺積分啦：</p>${boostIds.map(revCard).join('')}</div>` : ''}
 
     ${rightIds.length ? `<div class="card"><h3>🟢 今次一 Take Pass（${rightIds.length} 個 · 已調低重出機率）</h3><div class="qz-okchips">${rightIds.map(id => `<button class="qz-okchip" data-act="openIdiom" data-arg="${id}">${esc(BYID[id].w)} ${'⭐'.repeat(stars(id))}</button>`).join('')}</div></div>` : ''}
   </div>`;
@@ -18898,38 +19165,45 @@ function renderQuizDone() {
     back: true,
     bot: pending > 0
       ? `<button class="btn qz-giftbtn" data-act="qzUnbox">🎁 拆新貼紙（×${pending}）</button><button class="btn main" data-act="qzReplay">🔁 再玩一局</button>`
-      : `<button class="btn ghost" data-act="qzBackHub">🎯 換個模式</button><button class="btn main pulse" data-act="qzReplay">🔁 再玩一局</button>`
+      : (QZ.warmOnly || (banked > 0 && nextTh))
+        ? `<button class="btn ghost" data-act="qzBackHub">🎯 換個模式</button><button class="btn main pulse" data-act="go" data-arg="catalog">📚 去學新成語</button>`
+        : `<button class="btn ghost" data-act="qzBackHub">🎯 換個模式</button><button class="btn main pulse" data-act="qzReplay">🔁 再玩一局</button>`
   });
   Sfx.win();
   if (pct >= 60 || pending > 0) UI.confetti();
   Voice.stage([
     { t: lead, role: 'teacher' },
     QZ.badgeName ? { t: '恭喜你獲得' + QZ.badgeName.replace(/^[^\u4e00-\u9fff]+/, ''), role: 'teacher' } : null,
-    pending > 0 ? { t: `好消息！你有 ${pending} 個驚喜貼紙盒可以拆，撳個禮物掣睇吓抽中邊張新貼紙！`, role: 'teacher' } : null
+    pending > 0 ? { t: `好消息！你有 ${pending} 個驚喜貼紙盒可以拆，撳個禮物掣睇吓抽中邊張新貼紙！`, role: 'teacher' } : null,
+    (!pending && banked > 0 && nextTh) ? { t: `你已經存起 ${banked} 個貼紙盒！去目錄學多 ${nextTh.need - learnedCount()} 個新成語，即刻解鎖${nextTh.name}拆新貼紙！`, role: 'teacher' } : null
   ]);
 }
 
-/* ---------- 🌟 必出新貼紙驚喜拆盒 ＋ 貼紙簿 ---------- */
+/* ---------- 🌟 必出新貼紙驚喜拆盒 ＋ 貼紙簿（4 主題漸進解鎖） ---------- */
 function qzUnboxSticker() {
   const st = qzStore();
   if (qzPendingBoxes() <= 0) { openStickers(); return; }
-  const locked = STICKERS.filter(s => !st.stickers.includes(s.id));
-  if (!locked.length) { openStickers(); return; }
-  const picked = locked[Math.floor(Math.random() * locked.length)];
+  const avail = qzAvailLockedStickers();
+  if (!avail.length) { openStickers(); return; }
+  const picked = avail[Math.floor(Math.random() * avail.length)];
   st.stickers.push(picked.id);
   st.unboxed = (st.unboxed || 0) + 1;
   if (!st.fav) st.fav = picked.id;
   App.save();
 
   const more = qzPendingBoxes();
+  const banked = qzBankedBoxes();
+  const nextTh = qzNextLockedTheme();
+  const thName = (STK_TH_BYID[picked.th] || {}).name || '';
   const speech = `恭喜你拆到新貼紙：${picked.name}！成語係「${picked.w}」。${picked.motto}`;
   UI.modal(`<div class="stk-unbox">
     <button class="spk" data-act="qzRefreshModalClose" aria-label="關閉" style="background:#ECEFF1;color:#333">✕</button>
-    <div class="muted" style="font-weight:800">🎉 必出新貼紙 · 第 ${st.stickers.length}／${STICKERS.length} 張</div>
+    <div class="muted" style="font-weight:800">🎉 必出新貼紙 · ${esc(thName)} · 第 ${st.stickers.length}／${STICKERS.length} 張</div>
     ${stickerSVG(picked, false, 'stk-big')}
     <div class="stk-title">${esc(picked.name)}</div>
     <div style="font-size:17px;font-weight:800;color:#1565C0">成語：${esc(picked.w)}</div>
     <div class="stk-motto has-spk">💬 ${esc(picked.motto)}${spk(speech)}</div>
+    ${(!more && banked > 0 && nextTh) ? `<p class="muted" style="font-weight:800;color:#E65100">🔓 你仲存起咗 ${banked} 個貼紙盒！學滿 ${nextTh.need} 個成語就解鎖「${esc(nextTh.name)}」繼續拆！</p>` : ''}
     <div class="lr wrapbtn" style="justify-content:center;margin-top:12px">
       ${more > 0 ? `<button class="btn qz-giftbtn" data-act="qzUnbox">🎁 再拆下一個（仲有 ${more} 個）</button>` : ''}
       <button class="btn main" data-act="setFavStk" data-arg="${picked.id}">⭐ 設做招牌貼紙</button>
@@ -18944,23 +19218,30 @@ function qzUnboxSticker() {
 
 function openStickers() {
   const st = qzStore(), gotSet = new Set(st.stickers);
-  const pending = qzPendingBoxes();
-  const need = qzPtsToNext();
+  const pending = qzPendingBoxes(), banked = qzBankedBoxes(), nextTh = qzNextLockedTheme();
+  const L = learnedCount(), need = qzPtsToNext();
   const head = `🌟 我嘅成語貼紙簿（${st.stickers.length}／${STICKERS.length}）`;
   const sub = st.stickers.length >= STICKERS.length
     ? '你已經集齊晒全部 24 張貼紙！撳任何一張貼紙可以聽鼓勵說話，或者設做招牌貼紙。'
     : pending > 0
-      ? `你有 ${pending} 個驚喜貼紙盒未拆！每張保證全新唔重複，快啲拆開睇吓啦！`
-      : `玩「考考你」每儲滿 ${QZ_STK_STEP} 分就可以拆一張新貼紙（依家 ${st.pts} 分，再儲 ${need} 分就拆得）！`;
+      ? `你有 ${pending} 個驚喜貼紙盒可以即刻拆！每張保證全新唔重複，快啲拆開睇吓啦！`
+      : (banked > 0 && nextTh)
+        ? `你已經存起 ${banked} 個貼紙盒！去目錄學多 ${nextTh.need - L} 個新成語，即刻解鎖「${nextTh.name}」繼續拆！`
+        : `學新成語（+5 分）、攞三星（+3 分）同玩「考考你」每儲滿 ${QZ_STK_STEP} 分就可以拆一張新貼紙（依家 ${st.pts} 分，再儲 ${need} 分就拆得）！`;
 
   let body = `<h3 style="margin-top:0">${head}</h3><button class="spk" data-act="qzRefreshModalClose" aria-label="關閉" style="background:#ECEFF1;color:#333">✕</button>
     <p class="muted" style="margin:4px 0 8px;font-weight:700">${esc(sub)}</p>
-    ${pending > 0 ? `<p style="text-align:center;margin:8px 0"><button class="btn qz-giftbtn" data-act="qzUnbox">🎁 即刻拆驚喜貼紙盒（×${pending}）</button></p>` : ''}`;
+    ${pending > 0 ? `<p style="text-align:center;margin:8px 0"><button class="btn qz-giftbtn" data-act="qzUnbox">🎁 即刻拆驚喜貼紙盒（×${pending}）</button></p>` : ''}
+    ${(!pending && banked > 0 && nextTh) ? `<p style="text-align:center;margin:8px 0"><button class="btn main" data-act="qzGoCatalog">📚 去目錄學多 ${nextTh.need - L} 個成語解鎖</button></p>` : ''}`;
 
   STICKER_THEMES.forEach(th => {
     const list = STICKERS.filter(s => s.th === th.id);
     const cnt = list.filter(s => gotSet.has(s.id)).length;
-    body += `<div class="stk-theme"><span>${th.name}</span><span class="muted">${cnt}／${list.length}</span></div><div class="stk-grid">`;
+    const isOpen = qzThemeOpen(th);
+    const thBadge = isOpen
+      ? `<span class="stk-th-badge open">✅ 已開放 · ${cnt}／${list.length}</span>`
+      : `<span class="stk-th-badge lock">🔒 學完 ${th.need} 個成語解鎖（差 ${th.need - L} 個）</span>`;
+    body += `<div class="stk-theme"><span>${th.name}</span>${thBadge}</div><div class="stk-grid">`;
     list.forEach(s => {
       const got = gotSet.has(s.id), isFav = st.fav === s.id;
       if (got) {
@@ -18971,10 +19252,10 @@ function openStickers() {
           <span class="stk-id">${esc(s.w)}</span>
         </button>`;
       } else {
-        body += `<div class="stk-card lock" aria-label="未解鎖貼紙">
+        body += `<div class="stk-card lock" aria-label="${isOpen ? '未解鎖貼紙' : '未開放主題貼紙'}">
           ${stickerSVG(s, true)}
-          <span class="stk-n">未解鎖</span>
-          <span class="stk-id">儲分拆禮物</span>
+          <span class="stk-n">${isOpen ? '未解鎖' : '待解鎖主題'}</span>
+          <span class="stk-id">${isOpen ? '儲分拆禮物' : `學滿 ${th.need} 個開放`}</span>
         </div>`;
       }
     });
@@ -18991,7 +19272,6 @@ function tapSticker(id) {
   st.fav = id;
   App.save();
   Sfx.ok();
-  const msg = `${s.name}！${s.w}：${s.motto}（已設做你嘅招牌貼紙！）`;
   UI.toast(`⭐ 已將「${s.name}」設做招牌貼紙！`, 2400);
   openStickers();
   Voice.stage({ t: `${s.name}。${s.w}。${s.motto}`, role: 'teacher' });
@@ -19044,7 +19324,9 @@ const ACT = {
   saveCh(id) { const c = CHAPTERS.find(x => x.id === +id || x.id === id), got = IDIOMS.filter(d => d.ch === c.id && isDone(d.id)); cardImage(c.name.split('：')[0], c.name.split('：')[1] || '', got.map(d => ({ h: d.w, b: d.short + '。例：' + d.ex[0].s })), 'chengyu-chapter-' + (CHAPTERS.indexOf(c) + 1)); },
   cardShare() { cardShare(); }, cardDl() { cardDl(); }, cardClose() { UI.close(); if (CARD) { setTimeout(() => URL.revokeObjectURL(CARD.url), 500); CARD = null; } },
   review() { startReview(); }, rvAns(i) { rvAns(+i); }, rvNext() { RV.i++; renderReview(); },
-  qzCfg(arg) { const [k, v] = String(arg).split(':'); if (k === 'count') QZ_CFG.count = +v; else if (k === 'qtype') QZ_CFG.qtype = v; else if (k === 'chAll') QZ_CFG.chAll = !QZ_CFG.chAll; Sfx.tap(); SCR.quiz(); },
+  catLv(v) { CAT_LV = +v; Sfx.tap(); SCR.catalog(); },
+  catView(v) { CAT_VIEW = v; Sfx.tap(); SCR.catalog(); },
+  qzCfg(arg) { const [k, v] = String(arg).split(':'); if (k === 'count') QZ_CFG.count = +v; else if (k === 'qtype') QZ_CFG.qtype = v; else if (k === 'chAll') QZ_CFG.chAll = !QZ_CFG.chAll; else if (k === 'lvAll') QZ_CFG.lvAll = !QZ_CFG.lvAll; Sfx.tap(); SCR.quiz(); },
   qzStart(mode) { startQuiz(mode); },
   qzAns(i) { qzAnswer(+i); },
   qzHint() { qzShowHint(); },
@@ -19055,13 +19337,14 @@ const ACT = {
   openStickers() { openStickers(); },
   tapStk(id) { tapSticker(id); },
   setFavStk(id) { if (!STK_BYID[id]) return; qzStore().fav = id; App.save(); Sfx.ok(); UI.toast(`⭐ 已將「${STK_BYID[id].name}」設做招牌貼紙！`); openStickers(); },
-  qzRefreshModalClose() { UI.close(); if (App.cur && App.cur.name === 'quiz') { if (QZ && QZ.i >= QZ.qs.length) renderQuizDone(); else if (!QZ) SCR.quiz(); } else if (App.cur && App.cur.name === 'catalog') SCR.catalog(); else if (App.cur && App.cur.name === 'dex') SCR.dex(); },
+  qzGoCatalog() { UI.close(); App.hist = []; go('catalog', null, true); },
+  qzRefreshModalClose() { UI.close(); if (App.cur && App.cur.name === 'quiz') { if (QZ && QZ.i >= QZ.qs.length) renderQuizDone(); else if (!QZ) SCR.quiz(); } else if (App.cur && App.cur.name === 'catalog') SCR.catalog(); else if (App.cur && App.cur.name === 'dex') SCR.dex(); else if (App.cur && App.cur.name === 'lesson' && L && L.step === 3 && $('#lessonBody .done')) { const gb = $('#lessonBody .qz-giftbtn'); if (gb) { const n = qzPendingBoxes(); if (n > 0) gb.textContent = `🎁 儲夠分喇！即刻拆新貼紙（×${n}）`; else gb.parentElement.remove(); } } },
   settings() { openSettings(); }, closeModal() { UI.close(); },
   setTog(k) { App.set[k] = !App.set[k]; App.save(); openSettings(); if (k === 'auto' && !App.set.auto) Voice.cut(); },
   setRate(v) { App.set.rate = +v; App.save(); openSettings(); Voice.say('試吓呢個速度。'); },
   editAvatar() { UI.close(); go('avatar'); },
   resetAsk() { UI.modal(`<h3>🗑️ 真係要重設？</h3><p>所有學過嘅成語、星星同技巧都會清除，返唔到轉頭。</p><div class="lr"><button class="btn ghost" data-act="settings">唔好，返去</button><button class="btn" style="background:#C62828;box-shadow:0 4px 0 #7F0000" data-act="resetDo">確定重設</button></div>`); Voice.say('真係要重設？所有學過嘅成語、星星同技巧都會清除。'); },
-  resetDo() { App.prog = { l: {}, sk: {}, qz: { play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, miss: {}, mem: {} } }; App.save(); L = null; SK = null; QZ = null; UI.close(); UI.toast('已經重設咗進度。'); App.hist = []; go('catalog', null, true); },
+  resetDo() { App.prog = { l: {}, sk: {}, qz: { play: 0, right: 0, best: 0, badges: 0, pts: 0, unboxed: 0, stickers: [], fav: '', round: 0, demoDone: 0, miss: {}, mem: {} } }; App.save(); L = null; SK = null; QZ = null; UI.close(); UI.toast('已經重設咗進度。'); App.hist = []; go('catalog', null, true); },
   pause() { Voice.toggle(); },
   home() { App.hist = []; go('catalog', null, true); }
 };
