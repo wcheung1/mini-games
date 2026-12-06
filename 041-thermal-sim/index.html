@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>手機熱顯像視覺模擬器 (非真實測溫)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-border: #243044;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #ff6b35;
+      --warn-bg: rgba(217, 119, 6, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      background: #000;
+    }
+
+    .notice-bar {
+      background: var(--warn-bg);
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.35;
+      padding: 6px 10px;
+      text-align: center;
+      font-weight: 600;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .viewport {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #05070b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    video {
+      display: none;
+    }
+
+    canvas#displayCanvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .top-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 8px;
+    }
+
+    .badge {
+      pointer-events: auto;
+      background: rgba(11, 15, 23, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .color-scale {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+      background: rgba(11, 15, 23, 0.58);
+      padding: 6px 5px;
+      border-radius: 8px;
+    }
+
+    .scale-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 2px #000;
+    }
+
+    #scaleCanvas {
+      width: 12px;
+      height: 130px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 20, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 15;
+      gap: 14px;
+    }
+
+    .start-overlay.hidden {
+      display: none;
+    }
+
+    .start-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .start-desc {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 340px;
+      line-height: 1.55;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #ff6b35, #e63946);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 26px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(230, 57, 70, 0.35);
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      font-size: 13px;
+      max-width: 340px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .telemetry {
+      background: #101622;
+      border-top: 1px solid var(--panel-border);
+      padding: 9px 12px 7px;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .telemetry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      color: #e5ecf6;
+    }
+
+    .telemetry-row + .telemetry-row {
+      margin-top: 5px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .t-max { color: #ff8c42; }
+    .t-avg { color: #f6d55c; }
+    .t-min { color: #67e8f9; }
+
+    .controls {
+      background: var(--panel);
+      border-top: 1px solid var(--panel-border);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .ctrl-btn, select {
+      background: #1d2738;
+      color: var(--text);
+      border: 1px solid #2e3d57;
+      border-radius: 9px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .ctrl-btn.active {
+      background: #ff6b35;
+      border-color: #ff8c42;
+      color: #fff;
+    }
+
+    .ctrl-btn.capture {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    .settings-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid var(--panel-border);
+      font-size: 12px;
+    }
+
+    .settings-drawer.open {
+      display: flex;
+    }
+
+    .slider-group {
+      display: grid;
+      grid-template-columns: 78px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: #ff6b35;
+    }
+
+    .slider-val {
+      text-align: right;
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .camera-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(16, 22, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="notice-bar">
+      ⚠ 視覺模擬模式：一般手機鏡頭無紅外熱感應器，以下數值為「影像亮度估算」，切勿作電箱檢修或醫療測溫用途
+    </div>
+
+    <div class="viewport" id="viewport">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="displayCanvas"></canvas>
+
+      <div class="top-overlay">
+        <div class="badge" id="modeBadge">模擬濾鏡｜點擊畫面移動準星</div>
+        <div class="badge" id="fpsBadge">-- FPS</div>
+      </div>
+
+      <div class="color-scale">
+        <div class="scale-label" id="scaleMaxLabel">45°C</div>
+        <canvas id="scaleCanvas" width="12" height="130"></canvas>
+        <div class="scale-label" id="scaleMinLabel">18°C</div>
+      </div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-title">手機熱顯像視覺模擬器</div>
+        <div class="start-desc">
+          利用手機鏡頭的畫面亮度轉換為熱像偽色（支援 RAINBOW / IRONBOW / HOT / WHITE）。<br /><br />
+          請確保使用 <b>HTTPS 網址</b>（例如 GitHub Pages）開啟，並允許瀏覽器存取相機權限。
+        </div>
+        <button class="primary-btn" id="startBtn">啟動相機</button>
+        <div class="error-msg" id="errorMsg"></div>
+      </div>
+    </div>
+
+    <div class="telemetry">
+      <div class="telemetry-row">
+        <span id="timeLabel">時間: ----/--/-- --:--:--</span>
+        <span id="paletteLabel">色盤: RAINBOW</span>
+      </div>
+      <div class="telemetry-row">
+        <span class="t-max" id="maxLabel">最高(模擬): --.-°C</span>
+        <span class="t-avg" id="avgLabel">均溫(模擬): --.-°C</span>
+        <span class="t-min" id="minLabel">最低(模擬): --.-°C</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="btn-row">
+        <button class="ctrl-btn" id="paletteBtn">色盤: RAINBOW</button>
+        <button class="ctrl-btn" id="freezeBtn">凍結畫面</button>
+        <button class="ctrl-btn" id="settingsBtn">參數設定</button>
+        <button class="ctrl-btn capture" id="captureBtn">截圖保存</button>
+      </div>
+
+      <div class="settings-drawer" id="settingsDrawer">
+        <div class="camera-row">
+          <span>鏡頭選擇</span>
+          <select id="cameraSelect">
+            <option value="environment">後置主鏡頭 (預設)</option>
+            <option value="user">前置鏡頭</option>
+          </select>
+        </div>
+
+        <div class="slider-group">
+          <span>模擬最低溫</span>
+          <input type="range" id="minTempSlider" min="0" max="40" step="1" value="18" />
+          <span class="slider-val" id="minTempVal">18°C</span>
+        </div>
+
+        <div class="slider-group">
+          <span>模擬最高溫</span>
+          <input type="range" id="maxTempSlider" min="25" max="120" step="1" value="45" />
+          <span class="slider-val" id="maxTempVal">45°C</span>
+        </div>
+
+        <div class="slider-group">
+          <span>對比增益</span>
+          <input type="range" id="contrastSlider" min="0.6" max="2.2" step="0.05" value="1.15" />
+          <span class="slider-val" id="contrastVal">1.15x</span>
+        </div>
+
+        <div class="btn-row" style="grid-template-columns: 1fr 1fr;">
+          <button class="ctrl-btn" id="resetCrosshairBtn">準星置中</button>
+          <button class="ctrl-btn" id="invertBtn">反轉明暗: 關</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const video = document.getElementById('video');
+      const displayCanvas = document.getElementById('displayCanvas');
+      const ctx = displayCanvas.getContext('2d', { willReadFrequently: true });
+      const scaleCanvas = document.getElementById('scaleCanvas');
+      const scaleCtx = scaleCanvas.getContext('2d');
+
+      const procCanvas = document.createElement('canvas');
+      const procCtx = procCanvas.getContext('2d', { willReadFrequently: true });
+
+      const startOverlay = document.getElementById('startOverlay');
+      const startBtn = document.getElementById('startBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      const viewport = document.getElementById('viewport');
+
+      const timeLabel = document.getElementById('timeLabel');
+      const paletteLabel = document.getElementById('paletteLabel');
+      const maxLabel = document.getElementById('maxLabel');
+      const avgLabel = document.getElementById('avgLabel');
+      const minLabel = document.getElementById('minLabel');
+      const fpsBadge = document.getElementById('fpsBadge');
+      const scaleMaxLabel = document.getElementById('scaleMaxLabel');
+      const scaleMinLabel = document.getElementById('scaleMinLabel');
+
+      const paletteBtn = document.getElementById('paletteBtn');
+      const freezeBtn = document.getElementById('freezeBtn');
+      const settingsBtn = document.getElementById('settingsBtn');
+      const captureBtn = document.getElementById('captureBtn');
+      const settingsDrawer = document.getElementById('settingsDrawer');
+      const cameraSelect = document.getElementById('cameraSelect');
+      const minTempSlider = document.getElementById('minTempSlider');
+      const maxTempSlider = document.getElementById('maxTempSlider');
+      const contrastSlider = document.getElementById('contrastSlider');
+      const minTempVal = document.getElementById('minTempVal');
+      const maxTempVal = document.getElementById('maxTempVal');
+      const contrastVal = document.getElementById('contrastVal');
+      const resetCrosshairBtn = document.getElementById('resetCrosshairBtn');
+      const invertBtn = document.getElementById('invertBtn');
+      const toastEl = document.getElementById('toast');
+
+      const PALETTES = ['RAINBOW', 'IRONBOW', 'HOT', 'WHITE'];
+      let currentPaletteIdx = 0;
+      let isFrozen = false;
+      let isInverted = false;
+      let currentStream = null;
+      let animId = null;
+
+      let minTemp = 18;
+      let maxTemp = 45;
+      let contrast = 1.15;
+
+      // Crosshair normalized position (0..1)
+      let crossX = 0.5;
+      let crossY = 0.5;
+
+      // Latest calculated telemetry
+      let stats = {
+        spot: 28.0,
+        max: 45.0,
+        min: 18.0,
+        avg: 30.0,
+        timestamp: ''
+      };
+
+      // Precomputed 256-entry RGB LUTs
+      const LUTS = {};
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function buildGradientLUT(stops) {
+        const lut = new Uint8ClampedArray(256 * 3);
+        for (let i = 0; i < 256; i++) {
+          const t = i / 255;
+          let s0 = stops[0];
+          let s1 = stops[stops.length - 1];
+          for (let j = 0; j < stops.length - 1; j++) {
+            if (t >= stops[j].p && t <= stops[j + 1].p) {
+              s0 = stops[j];
+              s1 = stops[j + 1];
+              break;
+            }
+          }
+          const span = Math.max(0.0001, s1.p - s0.p);
+          const localT = (t - s0.p) / span;
+          lut[i * 3]     = Math.round(lerp(s0.c[0], s1.c[0], localT));
+          lut[i * 3 + 1] = Math.round(lerp(s0.c[1], s1.c[1], localT));
+          lut[i * 3 + 2] = Math.round(lerp(s0.c[2], s1.c[2], localT));
+        }
+        return lut;
+      }
+
+      LUTS.RAINBOW = buildGradientLUT([
+        { p: 0.00, c: [0, 15, 160] },
+        { p: 0.22, c: [0, 95, 255] },
+        { p: 0.42, c: [0, 230, 220] },
+        { p: 0.62, c: [45, 255, 65] },
+        { p: 0.80, c: [255, 235, 0] },
+        { p: 0.93, c: [255, 90, 0] },
+        { p: 1.00, c: [220, 0, 0] }
+      ]);
+
+      LUTS.IRONBOW = buildGradientLUT([
+        { p: 0.00, c: [10, 5, 30] },
+        { p: 0.25, c: [85, 15, 140] },
+        { p: 0.50, c: [190, 35, 95] },
+        { p: 0.75, c: [248, 130, 20] },
+        { p: 0.92, c: [255, 235, 90] },
+        { p: 1.00, c: [255, 255, 255] }
+      ]);
+
+      LUTS.HOT = buildGradientLUT([
+        { p: 0.00, c: [0, 0, 0] },
+        { p: 0.35, c: [155, 0, 0] },
+        { p: 0.70, c: [255, 120, 0] },
+        { p: 0.90, c: [255, 235, 40] },
+        { p: 1.00, c: [255, 255, 255] }
+      ]);
+
+      LUTS.WHITE = buildGradientLUT([
+        { p: 0.00, c: [10, 10, 14] },
+        { p: 1.00, c: [255, 255, 255] }
+      ]);
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function formatTime(date) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+      }
+
+      function drawColorScale() {
+        const palName = PALETTES[currentPaletteIdx];
+        const lut = LUTS[palName];
+        const w = scaleCanvas.width;
+        const h = scaleCanvas.height;
+        const img = scaleCtx.createImageData(w, h);
+        for (let y = 0; y < h; y++) {
+          const idx = Math.round(((h - 1 - y) / (h - 1)) * 255);
+          const r = lut[idx * 3];
+          const g = lut[idx * 3 + 1];
+          const b = lut[idx * 3 + 2];
+          for (let x = 0; x < w; x++) {
+            const p = (y * w + x) * 4;
+            img.data[p] = r;
+            img.data[p + 1] = g;
+            img.data[p + 2] = b;
+            img.data[p + 3] = 255;
+          }
+        }
+        scaleCtx.putImageData(img, 0, 0);
+        scaleMaxLabel.textContent = `${maxTemp}°C`;
+        scaleMinLabel.textContent = `${minTemp}°C`;
+      }
+
+      async function populateCameras(activeDeviceId) {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+        try {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const videoInputs = devices.filter(d => d.kind === 'videoinput');
+          if (videoInputs.length === 0) return;
+          cameraSelect.innerHTML = '';
+          const envOpt = document.createElement('option');
+          envOpt.value = 'environment';
+          envOpt.textContent = '自動後置鏡頭';
+          cameraSelect.appendChild(envOpt);
+
+          const userOpt = document.createElement('option');
+          userOpt.value = 'user';
+          userOpt.textContent = '自動前置鏡頭';
+          cameraSelect.appendChild(userOpt);
+
+          videoInputs.forEach((dev, i) => {
+            const opt = document.createElement('option');
+            opt.value = dev.deviceId;
+            opt.textContent = dev.label ? dev.label : `鏡頭 / 外接裝置 #${i + 1}`;
+            if (activeDeviceId && dev.deviceId === activeDeviceId) {
+              opt.selected = true;
+            }
+            cameraSelect.appendChild(opt);
+          });
+        } catch (err) {
+          console.warn('無法列舉裝置', err);
+        }
+      }
+
+      async function startCamera(target = 'environment') {
+        errorMsg.style.display = 'none';
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          errorMsg.textContent = '此瀏覽器不支援相機存取，或目前不是使用 HTTPS 安全網址開啟。';
+          errorMsg.style.display = 'block';
+          return;
+        }
+
+        if (currentStream) {
+          currentStream.getTracks().forEach(t => t.stop());
+          currentStream = null;
+        }
+
+        let videoConstraints;
+        if (target === 'environment' || target === 'user') {
+          videoConstraints = {
+            facingMode: { ideal: target },
+            width: { ideal: 960 },
+            height: { ideal: 720 }
+          };
+        } else {
+          videoConstraints = {
+            deviceId: { exact: target },
+            width: { ideal: 960 },
+            height: { ideal: 720 }
+          };
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: videoConstraints,
+            audio: false
+          });
+          currentStream = stream;
+          video.srcObject = stream;
+          await video.play();
+
+          const track = stream.getVideoTracks()[0];
+          const settings = track.getSettings ? track.getSettings() : {};
+          await populateCameras(settings.deviceId);
+
+          startOverlay.classList.add('hidden');
+          isFrozen = false;
+          freezeBtn.textContent = '凍結畫面';
+          freezeBtn.classList.remove('active');
+
+          if (!animId) {
+            renderLoop();
+          }
+        } catch (err) {
+          errorMsg.textContent = `相機啟動失敗：${err.message || err.name}。請確認已允許相機權限並使用 HTTPS 網址開啟。`;
+          errorMsg.style.display = 'block';
+          startOverlay.classList.remove('hidden');
+        }
+      }
+
+      let frameCount = 0;
+      let lastFpsTime = performance.now();
+
+      function renderFrame() {
+        if (!video.videoWidth || !video.videoHeight) return;
+
+        // Resize processing canvas to keep mobile FPS smooth (~360px wide)
+        const targetW = 360;
+        const aspect = video.videoHeight / video.videoWidth;
+        const targetH = Math.max(180, Math.round(targetW * aspect));
+
+        if (procCanvas.width !== targetW || procCanvas.height !== targetH) {
+          procCanvas.width = targetW;
+          procCanvas.height = targetH;
+        }
+        if (displayCanvas.width !== targetW || displayCanvas.height !== targetH) {
+          displayCanvas.width = targetW;
+          displayCanvas.height = targetH;
+        }
+
+        procCtx.drawImage(video, 0, 0, targetW, targetH);
+        const frame = procCtx.getImageData(0, 0, targetW, targetH);
+        const data = frame.data;
+        const palName = PALETTES[currentPaletteIdx];
+        const lut = LUTS[palName];
+
+        let minVal = 255;
+        let maxVal = 0;
+        let sumVal = 0;
+        const pixelCount = targetW * targetH;
+
+        const cx = Math.min(targetW - 1, Math.max(0, Math.round(crossX * targetW)));
+        const cy = Math.min(targetH - 1, Math.max(0, Math.round(crossY * targetH)));
+
+        let spotSum = 0;
+        let spotCount = 0;
+        const spotRadius = 5;
+
+        for (let y = 0; y < targetH; y++) {
+          const dy = y - cy;
+          const inY = Math.abs(dy) <= spotRadius;
+          for (let x = 0; x < targetW; x++) {
+            const p = (y * targetW + x) * 4;
+            // Perceptual luminance
+            let lum = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+            if (isInverted) lum = 255 - lum;
+            // Apply contrast around midpoint
+            lum = (lum - 128) * contrast + 128;
+            if (lum < 0) lum = 0;
+            else if (lum > 255) lum = 255;
+            const idx = lum | 0;
+
+            if (idx < minVal) minVal = idx;
+            if (idx > maxVal) maxVal = idx;
+            sumVal += idx;
+
+            if (inY && Math.abs(x - cx) <= spotRadius) {
+              spotSum += idx;
+              spotCount++;
+            }
+
+            const l = idx * 3;
+            data[p]     = lut[l];
+            data[p + 1] = lut[l + 1];
+            data[p + 2] = lut[l + 2];
+            data[p + 3] = 255;
+          }
+        }
+
+        ctx.putImageData(frame, 0, 0);
+
+        const span = Math.max(1, maxTemp - minTemp);
+        const avgVal = sumVal / pixelCount;
+        const spotVal = spotCount > 0 ? spotSum / spotCount : avgVal;
+
+        const toTemp = (v) => minTemp + (v / 255) * span;
+        stats.min = toTemp(minVal);
+        stats.max = toTemp(maxVal);
+        stats.avg = toTemp(avgVal);
+        stats.spot = toTemp(spotVal);
+        stats.timestamp = formatTime(new Date());
+
+        drawCrosshair(ctx, cx, cy, targetW, targetH, stats.spot);
+
+        timeLabel.textContent = `時間: ${stats.timestamp}`;
+        paletteLabel.textContent = `色盤: ${palName}`;
+        maxLabel.textContent = `最高(模擬): ${stats.max.toFixed(1)}°C`;
+        avgLabel.textContent = `均溫(模擬): ${stats.avg.toFixed(1)}°C`;
+        minLabel.textContent = `最低(模擬): ${stats.min.toFixed(1)}°C`;
+      }
+
+      function drawCrosshair(targetCtx, cx, cy, w, h, spotTemp) {
+        const radius = Math.max(12, Math.round(Math.min(w, h) * 0.045));
+        targetCtx.save();
+
+        // Outer circle matching reference screenshot
+        targetCtx.beginPath();
+        targetCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+        targetCtx.lineWidth = 2.2;
+        targetCtx.strokeStyle = 'rgba(220, 38, 38, 0.92)';
+        targetCtx.stroke();
+
+        // Center dot
+        targetCtx.beginPath();
+        targetCtx.arc(cx, cy, 2, 0, Math.PI * 2);
+        targetCtx.fillStyle = '#fff';
+        targetCtx.fill();
+
+        // Label pill below crosshair
+        const text = `準星(模擬) ${spotTemp.toFixed(1)}°C`;
+        targetCtx.font = 'bold 12px -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif';
+        const metrics = targetCtx.measureText(text);
+        const padX = 7;
+        const boxW = metrics.width + padX * 2;
+        const boxH = 20;
+
+        let boxX = cx - boxW / 2;
+        let boxY = cy + radius + 5;
+        if (boxX < 6) boxX = 6;
+        if (boxX + boxW > w - 6) boxX = w - boxW - 6;
+        if (boxY + boxH > h - 6) boxY = cy - radius - boxH - 5;
+
+        targetCtx.fillStyle = 'rgba(15, 20, 30, 0.85)';
+        targetCtx.fillRect(boxX, boxY, boxW, boxH);
+        targetCtx.fillStyle = '#ffffff';
+        targetCtx.textBaseline = 'middle';
+        targetCtx.fillText(text, boxX + padX, boxY + boxH / 2 + 0.5);
+
+        targetCtx.restore();
+      }
+
+      function renderLoop() {
+        animId = requestAnimationFrame(renderLoop);
+        if (!isFrozen && video.readyState >= 2) {
+          renderFrame();
+          frameCount++;
+          const now = performance.now();
+          if (now - lastFpsTime >= 600) {
+            const fps = Math.round((frameCount * 1000) / (now - lastFpsTime));
+            fpsBadge.textContent = `${fps} FPS`;
+            frameCount = 0;
+            lastFpsTime = now;
+          }
+        }
+      }
+
+      // Move crosshair by tap / drag on canvas
+      function updateCrosshairFromPointer(e) {
+        const rect = displayCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const nx = (clientX - rect.left) / rect.width;
+        const ny = (clientY - rect.top) / rect.height;
+        crossX = Math.min(0.95, Math.max(0.05, nx));
+        crossY = Math.min(0.95, Math.max(0.05, ny));
+        if (isFrozen && video.readyState >= 2) {
+          renderFrame();
+        }
+      }
+
+      let isDragging = false;
+      displayCanvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        updateCrosshairFromPointer(e);
+      });
+      displayCanvas.addEventListener('pointermove', (e) => {
+        if (isDragging) updateCrosshairFromPointer(e);
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+
+      // Buttons
+      startBtn.addEventListener('click', () => startCamera(cameraSelect.value));
+
+      paletteBtn.addEventListener('click', () => {
+        currentPaletteIdx = (currentPaletteIdx + 1) % PALETTES.length;
+        const name = PALETTES[currentPaletteIdx];
+        paletteBtn.textContent = `色盤: ${name}`;
+        paletteLabel.textContent = `色盤: ${name}`;
+        drawColorScale();
+        if (isFrozen) renderFrame();
+      });
+
+      freezeBtn.addEventListener('click', () => {
+        isFrozen = !isFrozen;
+        freezeBtn.textContent = isFrozen ? '繼續畫面' : '凍結畫面';
+        freezeBtn.classList.toggle('active', isFrozen);
+        showToast(isFrozen ? '已凍結畫面' : '已恢復即時畫面');
+      });
+
+      settingsBtn.addEventListener('click', () => {
+        const open = settingsDrawer.classList.toggle('open');
+        settingsBtn.classList.toggle('active', open);
+      });
+
+      cameraSelect.addEventListener('change', () => {
+        startCamera(cameraSelect.value);
+      });
+
+      minTempSlider.addEventListener('input', () => {
+        minTemp = Number(minTempSlider.value);
+        if (minTemp >= maxTemp - 5) {
+          maxTemp = minTemp + 5;
+          maxTempSlider.value = maxTemp;
+          maxTempVal.textContent = `${maxTemp}°C`;
+        }
+        minTempVal.textContent = `${minTemp}°C`;
+        drawColorScale();
+        if (isFrozen) renderFrame();
+      });
+
+      maxTempSlider.addEventListener('input', () => {
+        maxTemp = Number(maxTempSlider.value);
+        if (maxTemp <= minTemp + 5) {
+          minTemp = Math.max(0, maxTemp - 5);
+          minTempSlider.value = minTemp;
+          minTempVal.textContent = `${minTemp}°C`;
+        }
+        maxTempVal.textContent = `${maxTemp}°C`;
+        drawColorScale();
+        if (isFrozen) renderFrame();
+      });
+
+      contrastSlider.addEventListener('input', () => {
+        contrast = Number(contrastSlider.value);
+        contrastVal.textContent = `${contrast.toFixed(2)}x`;
+        if (isFrozen) renderFrame();
+      });
+
+      resetCrosshairBtn.addEventListener('click', () => {
+        crossX = 0.5;
+        crossY = 0.5;
+        showToast('準星已回到畫面中央');
+        if (isFrozen) renderFrame();
+      });
+
+      invertBtn.addEventListener('click', () => {
+        isInverted = !isInverted;
+        invertBtn.textContent = `反轉明暗: ${isInverted ? '開' : '關'}`;
+        invertBtn.classList.toggle('active', isInverted);
+        if (isFrozen) renderFrame();
+      });
+
+      captureBtn.addEventListener('click', () => {
+        if (!displayCanvas.width || !displayCanvas.height) {
+          showToast('請先啟動相機');
+          return;
+        }
+        const scale = 2;
+        const imgW = displayCanvas.width * scale;
+        const imgH = displayCanvas.height * scale;
+        const barH = 112;
+
+        const out = document.createElement('canvas');
+        out.width = imgW;
+        out.height = imgH + barH;
+        const octx = out.getContext('2d');
+
+        // Draw thermal image
+        octx.imageSmoothingEnabled = true;
+        octx.drawImage(displayCanvas, 0, 0, imgW, imgH);
+
+        // Draw bottom telemetry bar
+        octx.fillStyle = '#101622';
+        octx.fillRect(0, imgH, imgW, barH);
+
+        const palName = PALETTES[currentPaletteIdx];
+        octx.fillStyle = '#f3f6fb';
+        octx.font = '600 22px -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif';
+        octx.fillText(`時間: ${stats.timestamp || formatTime(new Date())}  |  色盤: ${palName}`, 20, imgH + 36);
+
+        octx.fillStyle = '#ff8c42';
+        octx.font = '700 23px -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif';
+        octx.fillText(`最高(模擬): ${stats.max.toFixed(1)}°C`, 20, imgH + 74);
+
+        octx.fillStyle = '#f6d55c';
+        octx.fillText(`均溫: ${stats.avg.toFixed(1)}°C`, Math.round(imgW * 0.42), imgH + 74);
+
+        octx.fillStyle = '#67e8f9';
+        octx.fillText(`最低: ${stats.min.toFixed(1)}°C`, Math.round(imgW * 0.72), imgH + 74);
+
+        octx.fillStyle = '#9aa7bd';
+        octx.font = '500 15px -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif';
+        octx.fillText('※ 僅供手機鏡頭亮度偽色模擬，非真實紅外測溫數據', 20, imgH + 100);
+
+        const link = document.createElement('a');
+        const tsSafe = (stats.timestamp || 'capture').replace(/[\/: ]/g, '-');
+        link.download = `thermal-sim-${tsSafe}.png`;
+        link.href = out.toDataURL('image/png');
+        link.click();
+        showToast('已下載模擬熱顯像截圖');
+      });
+
+      drawColorScale();
+    })();
+  </script>
+</body>
+</html>
