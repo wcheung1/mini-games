@@ -1645,7 +1645,7 @@
         playingBtnId: null
       };
 
-      // Speech Synthesis (Strict Cantonese / Mandarin Isolation — iPadOS Safari Hardened)
+      // Speech Synthesis (Tingting zh-CN Locked for Mandarin + Sinji HK Locked for Cantonese — iPadOS Safari Hardened)
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
@@ -1660,8 +1660,10 @@
       let speechChunkDeadline = 0;
       let speechRafId = 0;
 
-      const NOVELTY_VOICE_RE = /grandma|grandpa|reed|shelley|flo|eddy|sandy|rocko|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|trinoid|whisper|wobble|zarvox|albert|bad news|good news|hysterical|pipe organ/i;
+      const NOVELTY_VOICE_RE = /grandma|grandpa|reed|shelley|flo|eddy|sandy|rocko|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|trinoid|whisper|wobble|zarvox|albert|bad news|good news|hysterical|pipe organ|愛迪|艾迪|雪莉|桑迪|奶奶|爺爺/i;
       const CANTONESE_NAME_RE = /sin-?ji|hiu-?gaai|hiu-?maan|wan-?lung|tracy|善怡|香港|粵語|廣東話|粵|cantonese/i;
+      const TINGTING_RE = /ting-?ting|婷婷/i;
+      const ENHANCED_OR_SIRI_RE = /siri|enhanced|premium|增強|進階|高質/i;
       const MANDARIN_NAME_RE = /ting-?ting|婷婷|mei-?jia|美佳|li-?mu|李牧|yu-?shu|雨舒|tian-?tian|天天|lili|莉莉|shanshan|xiaoxiao|yunxi|hsiaochen|yaoyao|kangkang|huihui|google.*普通|mandarin|putonghua|普通話|普通话|國語|国语/i;
 
       function normLang(lang) {
@@ -1672,14 +1674,15 @@
         if (!v) return false;
         const l = normLang(v.lang);
         const n = String(v.name || "");
-        // Covers zh-HK, zh-Hant-HK, yue, yue-HK, yue-Hant-HK, and HK Cantonese voice names
+        const u = String(v.voiceURI || "");
         return (
           l === "zh-hk" ||
           l.startsWith("zh-hk-") ||
           l.endsWith("-hk") ||
           l === "yue" ||
           l.startsWith("yue-") ||
-          CANTONESE_NAME_RE.test(n)
+          CANTONESE_NAME_RE.test(n) ||
+          /zh[-_]hk|yue/i.test(u)
         );
       }
 
@@ -1689,6 +1692,7 @@
         if (isCantoneseVoice(v)) return false;
         const l = normLang(v.lang);
         const n = String(v.name || "");
+        const u = String(v.voiceURI || "");
         if (
           l === "zh-cn" || l.startsWith("zh-cn-") ||
           l === "zh-hans" || l.startsWith("zh-hans-") ||
@@ -1696,45 +1700,46 @@
           l === "zh-tw" || l.startsWith("zh-tw-") ||
           l === "zh-hant-tw" || l.startsWith("zh-hant-tw-") ||
           l === "cmn" || l.startsWith("cmn-") ||
-          l.endsWith("-cn") || l.endsWith("-tw") || l.endsWith("-sg")
+          l.endsWith("-cn") || l.endsWith("-tw") || l.endsWith("-sg") ||
+          TINGTING_RE.test(n) || TINGTING_RE.test(u)
         ) {
           return true;
         }
-        // Only allow bare "zh" or "zh-hant" if the voice name explicitly identifies Mandarin/Putonghua
         if ((l === "zh" || l === "zh-hant") && MANDARIN_NAME_RE.test(n)) {
           return true;
         }
         return false;
       }
 
-      function refreshVoices() {
+      function getFreshVoices() {
         if ("speechSynthesis" in window) {
           const list = window.speechSynthesis.getVoices();
           if (list && list.length) {
             availableVoices = list;
           }
         }
+        return availableVoices;
+      }
+
+      function refreshVoices() {
+        getFreshVoices();
         updateHeaderVoiceStatus();
         return availableVoices;
       }
 
       function getCantoneseVoices() {
-        const voices = ("speechSynthesis" in window ? window.speechSynthesis.getVoices() : []) || availableVoices;
-        if (voices.length) availableVoices = voices;
-        return availableVoices.filter(isCantoneseVoice);
+        return getFreshVoices().filter(isCantoneseVoice);
       }
 
       function getMandarinVoices() {
-        const voices = ("speechSynthesis" in window ? window.speechSynthesis.getVoices() : []) || availableVoices;
-        if (voices.length) availableVoices = voices;
-        return availableVoices.filter(isMandarinVoice);
+        return getFreshVoices().filter(isMandarinVoice);
       }
 
       function pickVoice(langType) {
         const poolAll = langType === "yue" ? getCantoneseVoices() : getMandarinVoices();
         if (!poolAll.length) return null;
 
-        // Validate saved manual preference against the strict language pool
+        // Respect manual choice only if it belongs to the right language pool
         const manualName = store.voicePrefs && store.voicePrefs[langType];
         if (manualName) {
           const exact = poolAll.find(v => v.name === manualName);
@@ -1750,11 +1755,16 @@
               let s = 0;
               const l = normLang(v.lang);
               const n = String(v.name || "");
-              if (l === "zh-hk" || l === "yue-hk" || l === "zh-hant-hk") s += 6;
-              else if (l.startsWith("yue")) s += 5;
+              const u = String(v.voiceURI || "");
+              const isSinji = /sin-?ji|善怡/i.test(n + " " + u);
+              const isExt = ENHANCED_OR_SIRI_RE.test(n + " " + u);
+              if (isSinji) s += 100;
+              if (isSinji && !isExt) s += 15;
+              if (l === "zh-hk" || l === "yue-hk" || l === "zh-hant-hk") s += 10;
+              else if (l.startsWith("yue")) s += 8;
               if (CANTONESE_NAME_RE.test(n)) s += 5;
-              if (/enhanced|premium|siri/i.test(n)) s += 3;
-              if (v.localService) s += 2;
+              if (/siri/i.test(n + " " + u)) s -= 15;
+              if (v.localService) s += 4;
               return s;
             };
             return score(b) - score(a);
@@ -1762,24 +1772,45 @@
           return ranked[0] || null;
         }
 
-        // Mandarin (普通話): strictly prioritize Mainland Putonghua (zh-CN / zh-Hans / cmn), then SG, then TW Mandarin — NEVER Cantonese
+        // Mandarin (普通話): STRICTLY prioritize standard built-in 婷婷 / Tingting (zh-CN)!
+        // Avoid Siri / Enhanced / Novelty voices that can silently fall back to system Cantonese on iPadOS.
         const ranked = pool.slice().sort((a, b) => {
           const score = v => {
             let s = 0;
             const l = normLang(v.lang);
             const n = String(v.name || "");
-            if (l.startsWith("zh-cn") || l.startsWith("zh-hans") || l.startsWith("cmn-hans") || l.endsWith("-cn")) s += 10;
-            else if (l.startsWith("zh-sg") || l.endsWith("-sg")) s += 7;
-            else if (l.startsWith("zh-tw") || l.endsWith("-tw")) s += 5;
-            if (/ting-?ting|婷婷|yu-?shu|雨舒|li-?mu|李牧|tian-?tian|天天|xiaoxiao|yunxi|google.*普通/i.test(n)) s += 6;
-            else if (MANDARIN_NAME_RE.test(n)) s += 4;
-            if (/enhanced|premium|siri/i.test(n)) s += 3;
-            if (v.localService) s += 2;
+            const u = String(v.voiceURI || "");
+            const isZhCN = (l === "zh-cn" || l.startsWith("zh-cn-") || l === "zh-hans-cn" || l.endsWith("-cn"));
+            const isTing = TINGTING_RE.test(n) || TINGTING_RE.test(u);
+            const isExt = ENHANCED_OR_SIRI_RE.test(n + " " + u);
+
+            if (isTing && isZhCN) {
+              s += 120;
+              if (!isExt) s += 30; // Standard 婷婷 (zh-CN) wins unconditionally
+            } else if (isTing) {
+              s += 90;
+            } else if (isZhCN) {
+              s += 30;
+            } else if (l.startsWith("zh-hans") || l.startsWith("cmn")) {
+              s += 20;
+            } else if (l.startsWith("zh-sg")) {
+              s += 12;
+            } else if (l.startsWith("zh-tw")) {
+              s += 8;
+            }
+
+            if (NOVELTY_VOICE_RE.test(n)) s -= 60;
+            if (/siri/i.test(n + " " + u)) s -= 20;
+            if (v.localService) s += 5;
             return s;
           };
           return score(b) - score(a);
         });
         return ranked[0] || null;
+      }
+
+      function getPthSpeakMode() {
+        return (store.voicePrefs && store.voicePrefs.pthMode) || "voice-and-lang";
       }
 
       function updateHeaderVoiceStatus() {
@@ -1836,9 +1867,8 @@
         }
         if ("speechSynthesis" in window) {
           try {
-            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-              window.speechSynthesis.cancel();
-            }
+            // Unconditional cancel resets any sticky Cantonese voice session on iPadOS Safari
+            window.speechSynthesis.cancel();
           } catch (e) {}
         }
         window.__uttPool.length = 0;
@@ -1847,7 +1877,6 @@
 
       function normalizeSpeechText(raw) {
         let s = String(raw || "");
-        // Clean author separator dot (e.g. 唐・李白 -> 唐，李白) & avoid double punctuation on newlines
         s = s.replace(/[・·]/g, "，");
         s = s.replace(/([，。！？；：、])\s*\n+/g, "$1");
         s = s.replace(/\n+/g, "，");
@@ -1857,7 +1886,6 @@
       function splitSpeechChunks(text) {
         const parts = text.match(/[^，。！？；：]+[，。！？；：]?/g);
         if (!parts || !parts.length) return [text];
-        // Group very short fragments (<= 2 chars) with next chunk so poetry rhythm stays natural
         const chunks = [];
         let buf = "";
         for (const p of parts) {
@@ -1887,7 +1915,6 @@
             speechPauseUntil = 0;
             speakNextChunk(speechSessionId);
           } else if (speechChunkDeadline > 0 && now >= speechChunkDeadline) {
-            // Watchdog if iPad Safari drops onend
             speechChunkDeadline = 0;
             if (speechQueue.length > 0) {
               speakNextChunk(speechSessionId);
@@ -1905,7 +1932,29 @@
         speechRafId = requestAnimationFrame(tick);
       }
 
-      function speakNextChunk(mySession) {
+      function applyVoiceAndLang(utter, langType, chosen, modeOverride) {
+        const targetLang = langType === "yue" ? "zh-HK" : "zh-CN";
+        const mode = modeOverride || (langType === "pth" ? getPthSpeakMode() : "voice-and-lang");
+
+        // Align page lang hint temporarily so iPadOS WebKit never inherits zh-Hant-HK when speaking Mandarin
+        document.documentElement.lang = targetLang;
+
+        if (mode === "lang-only") {
+          utter.lang = targetLang;
+        } else if (mode === "voice-only" && chosen) {
+          utter.voice = chosen;
+        } else {
+          // PROVEN iPadOS Safari order (matches 22-04 & 22-08):
+          // 1. Set utter.lang FIRST
+          utter.lang = chosen && chosen.lang ? String(chosen.lang).replace(/_/g, "-") : targetLang;
+          // 2. Set utter.voice SECOND (so lang setter never resets/overrides the voice!)
+          if (chosen) {
+            utter.voice = chosen;
+          }
+        }
+      }
+
+      function speakNextChunk(mySession, modeOverride) {
         if (mySession !== speechSessionId) return;
         if (!speechQueue.length) {
           speechChunkDeadline = 0;
@@ -1919,22 +1968,13 @@
         const chosen = pickVoice(langType);
 
         const utter = new SpeechSynthesisUtterance(chunk);
-        // CRITICAL iPadOS Safari rules:
-        // 1. Set voice & matching lang FIRST, then rate AFTER
-        if (chosen) {
-          utter.voice = chosen;
-          utter.lang = String(chosen.lang || (langType === "yue" ? "zh-HK" : "zh-CN")).replace(/_/g, "-");
-        } else {
-          utter.voice = null;
-          utter.lang = langType === "yue" ? "zh-HK" : "zh-CN";
-        }
+        // 1. lang FIRST -> 2. voice SECOND -> 3. rate THIRD
+        applyVoiceAndLang(utter, langType, chosen, modeOverride);
         utter.rate = isIOS ? speedObj.iosRate : speedObj.rate;
         utter.pitch = 1.0;
 
-        // Strong reference prevents iOS Safari GC dropping onend
         window.__uttPool.push(utter);
 
-        // Per-chunk rAF watchdog
         const estMs = Math.max(3200, (chunk.length * 420) / speedObj.rate + 1800);
         speechChunkDeadline = performance.now() + estMs;
 
@@ -1952,7 +1992,7 @@
               speechQueue = [];
               clearPlayingHighlight();
               if (langType === "pth") {
-                showToast("普通話朗讀失敗（" + errCode + "），請撳右上角「🔊 語音設定」切換其他普通話聲音");
+                showToast("普通話朗讀失敗（" + errCode + "），請撳右上角語音掣檢查設定");
               } else {
                 showToast("粵語朗讀未能播放（" + errCode + "），請檢查裝置靜音掣或語音設定");
               }
@@ -1964,7 +2004,7 @@
             if (speedObj.pauseMs > 0) {
               speechPauseUntil = performance.now() + speedObj.pauseMs;
             } else {
-              speakNextChunk(mySession);
+              speakNextChunk(mySession, modeOverride);
             }
           } else {
             clearPlayingHighlight();
@@ -1975,38 +2015,32 @@
         utter.onerror = onChunkDone;
 
         try {
-          if (window.speechSynthesis.paused) {
-            window.speechSynthesis.resume();
-          }
           window.speechSynthesis.speak(utter);
         } catch (e) {
           onChunkDone({ type: "error", error: "speak-failed" });
         }
       }
 
-      function speakText(text, langType, btnId) {
+      function speakText(text, langType, btnId, modeOverride) {
         if (!("speechSynthesis" in window)) {
           showToast("呢個瀏覽器暫時唔支援語音朗讀功能");
           return;
         }
-        const wasSame = state.playingBtnId === btnId;
+        const wasSame = state.playingBtnId === btnId && !modeOverride;
         stopSpeech();
         if (wasSame) return;
 
         const cleanText = normalizeSpeechText(text);
         if (!cleanText) return;
 
-        // Re-scan voices synchronously inside user tap
         const allNow = refreshVoices();
         const chosen = pickVoice(langType);
 
-        // STRICT ANTI-FALLBACK GUARD:
-        // If voices have loaded on the device and NO true Mandarin voice exists, DO NOT fall back to HK Cantonese!
-        if (allNow.length > 0 && !chosen) {
+        if (allNow.length > 0 && !chosen && modeOverride !== "lang-only") {
           if (langType === "pth") {
-            showToast("⚠️ 未偵測到普通話語音（已防止回退粵語）！請去 iPad「設定→輔助使用→朗讀內容→聲音→中文（中國大陸）」下載「婷婷」");
+            showToast("⚠️ 未偵測到普通話語音「婷婷 (zh-CN)」，請去 iPad 設定下載普通話語音");
           } else {
-            showToast("⚠️ 未偵測到香港粵語語音（已防止回退普通話）！請去 iPad「設定→輔助使用→朗讀內容→聲音→中文（香港）」下載「善怡」");
+            showToast("⚠️ 未偵測到香港粵語語音，請去 iPad 設定下載粵語語音");
           }
           openRankModal(true);
           return;
@@ -2023,9 +2057,8 @@
         if (btn) btn.classList.add("playing");
         state.playingBtnId = btnId;
 
-        // CRITICAL: Fire chunk 1 SYNCHRONOUSLY inside the click handler (zero setTimeout delay!)
-        // so iPadOS Safari always unlocks speechSynthesis cleanly!
-        speakNextChunk(mySession);
+        // First chunk fires synchronously inside the tap gesture
+        speakNextChunk(mySession, modeOverride);
         ensureSpeechLoop();
       }
 
@@ -2672,53 +2705,64 @@
           </div>
 
           <div id="voiceDiagBox" style="margin-top:16px;padding:14px;border:2.5px solid var(--ink);border-radius:14px;background:#faf8ff;">
-            <div style="font-size:15px;font-weight:900;margin-bottom:8px;">🔊 iPad / 裝置語音鎖定與診斷（防普通話變粵語）</div>
+            <div style="font-size:15px;font-weight:900;margin-bottom:8px;">🔊 iPad 語音鎖定與診斷（普通話鎖定婷婷 zh-CN）</div>
             <div style="font-size:13px;margin-bottom:10px;line-height:1.7;">
-              <div><strong>普通話鎖定：</strong>${pickedPth ? '<span style="color:#156d3b;font-weight:800;">✓ ' + esc(pickedPth.name + " (" + pickedPth.lang + ")") + '</span>' : '<span style="color:#c92a3e;font-weight:800;">✗ 未搵到普通話語音包（已鎖死，唔會誤讀粵語）</span>'}</div>
-              <div><strong>粵語鎖定：</strong>${pickedYue ? '<span style="color:#156d3b;font-weight:800;">✓ ' + esc(pickedYue.name + " (" + pickedYue.lang + ")") + '</span>' : '<span style="color:#c92a3e;font-weight:800;">✗ 未搵到香港粵語語音包</span>'}</div>
+              <div><strong>普通話鎖定：</strong>${pickedPth ? '<span style="color:#156d3b;font-weight:800;">✓ ' + esc(pickedPth.name + " (" + pickedPth.lang + ")") + '</span><br/><span style="font-size:11px;color:#665f77;">URI: ' + esc(pickedPth.voiceURI || "") + '</span>' : '<span style="color:#c92a3e;font-weight:800;">✗ 未搵到婷婷 (zh-CN) 普通話語音</span>'}</div>
+              <div style="margin-top:4px;"><strong>粵語鎖定：</strong>${pickedYue ? '<span style="color:#156d3b;font-weight:800;">✓ ' + esc(pickedYue.name + " (" + pickedYue.lang + ")") + '</span>' : '<span style="color:#c92a3e;font-weight:800;">✗ 未搵到香港粵語語音</span>'}</div>
             </div>
-            ${!pickedPth ? `
-              <div style="margin-bottom:10px;padding:9px 11px;border-radius:10px;background:#fff0f2;border:1.5px solid #e84357;font-size:12.5px;color:#9b1c2c;line-height:1.55;">
-                <strong>iPad 下載普通話語音步驟：</strong><br/>
-                打開 iPad「設定」→「輔助使用」→「朗讀內容」→「聲音」→「中文」→「中文（中國大陸）」下載 <strong>婷婷（Tingting）</strong> 或「中文（台灣）」下載 <strong>美佳（Meijia）</strong>，下載後重新整理本頁即可。
-              </div>
-            ` : ""}
             <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
               <label style="font-size:12px;font-weight:700;">
-                指定普通話聲音（只列真正普通話／國語，絕不含粵語）：
+                普通話聲線（預設鎖定 婷婷 zh-CN）：
                 <select id="pthVoiceSelect" style="width:100%;margin-top:4px;padding:6px 8px;border:1.8px solid var(--ink);border-radius:8px;background:#fff;font-size:13px;">
-                  <option value="">自動選擇最靚普通話（推薦）</option>
+                  <option value="">自動鎖定 婷婷 (zh-CN)（推薦）</option>
                   ${pthVoices.map(v => `<option value="${esc(v.name)}" ${v.name === savedPth ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
                 </select>
               </label>
               <label style="font-size:12px;font-weight:700;">
-                指定粵語聲音（只列香港粵語）：
+                iPad 普通話發聲模式（如仍變廣東話，可切換試試）：
+                <select id="pthModeSelect" style="width:100%;margin-top:4px;padding:6px 8px;border:1.8px solid var(--ink);border-radius:8px;background:#fff;font-size:13px;">
+                  <option value="voice-and-lang" ${getPthSpeakMode() === "voice-and-lang" ? "selected" : ""}>模式 A：先設 zh-CN 再鎖定婷婷（推薦）</option>
+                  <option value="voice-only" ${getPthSpeakMode() === "voice-only" ? "selected" : ""}>模式 B：只鎖定婷婷 voice（不設 lang）</option>
+                  <option value="lang-only" ${getPthSpeakMode() === "lang-only" ? "selected" : ""}>模式 C：只設 lang=zh-CN（由系統選普通話）</option>
+                </select>
+              </label>
+              <label style="font-size:12px;font-weight:700;">
+                粵語聲線：
                 <select id="yueVoiceSelect" style="width:100%;margin-top:4px;padding:6px 8px;border:1.8px solid var(--ink);border-radius:8px;background:#fff;font-size:13px;">
-                  <option value="">自動選擇最靚粵語（推薦）</option>
+                  <option value="">自動鎖定香港粵語（推薦）</option>
                   ${yueVoices.map(v => `<option value="${esc(v.name)}" ${v.name === savedYue ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
                 </select>
               </label>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <button type="button" class="btn-tts-sm" id="testPthBtn" data-tts-id="diag-pth">🔊 測試普通話</button>
+              <button type="button" class="btn-tts-sm" id="testPthBtn" data-tts-id="diag-pth">🔊 測試婷婷普通話</button>
               <button type="button" class="btn-tts-sm" id="testYueBtn" data-tts-id="diag-yue">🔊 測試粵語</button>
             </div>
             <details style="font-size:12px;color:var(--muted);">
-              <summary style="cursor:pointer;font-weight:700;">查看此裝置偵測到嘅全部中文語音（共 ${refreshVoices().filter(v => /zh|yue|cmn|chinese|cantonese|mandarin/i.test((v.lang||"") + " " + (v.name||""))).length} 個）</summary>
-              <div style="margin-top:6px;max-height:120px;overflow-y:auto;background:#fff;border:1px solid #d8d3e2;border-radius:8px;padding:6px 8px;line-height:1.55;">
-                ${refreshVoices().filter(v => /zh|yue|cmn|chinese|cantonese|mandarin/i.test((v.lang||"") + " " + (v.name||""))).map(v =>
-                  `<div>• ${esc(v.name)} [<code>${esc(v.lang)}</code>] ${isMandarinVoice(v) ? "→ <b>普通話</b>" : (isCantoneseVoice(v) ? "→ <b>粵語</b>" : "")}</div>`
+              <summary style="cursor:pointer;font-weight:700;">查看此裝置偵測到嘅全部中文語音（共 ${getFreshVoices().filter(v => /zh|yue|cmn|chinese|cantonese|mandarin|婷婷|善怡|美佳/i.test((v.lang||"") + " " + (v.name||""))).length} 個）</summary>
+              <div style="margin-top:6px;max-height:130px;overflow-y:auto;background:#fff;border:1px solid #d8d3e2;border-radius:8px;padding:6px 8px;line-height:1.55;">
+                ${getFreshVoices().filter(v => /zh|yue|cmn|chinese|cantonese|mandarin|婷婷|善怡|美佳/i.test((v.lang||"") + " " + (v.name||""))).map(v =>
+                  `<div>• ${esc(v.name)} [<code>${esc(v.lang)}</code>] ${v.localService ? "本機" : "雲端"} ${isMandarinVoice(v) ? "→ <b>普通話</b>" : (isCantoneseVoice(v) ? "→ <b>粵語</b>" : "")}</div>`
                 ).join("") || "<div>（暫未載入任何中文語音）</div>"}
               </div>
             </details>
           </div>
 
-          <p style="font-size:12px;color:var(--muted);margin-top:12px;">
+                    <p style="font-size:12px;color:var(--muted);margin-top:12px;">
             提示：更改右上角「我的名字」可為不同小朋友分開記錄星星進度（儲存在本機瀏覽器內）。
           </p>
         `;
 
         const pthSel = document.getElementById("pthVoiceSelect");
+        const pthModeSel = document.getElementById("pthModeSelect");
+        if (pthModeSel) {
+          pthModeSel.addEventListener("change", () => {
+            if (!store.voicePrefs) store.voicePrefs = {};
+            store.voicePrefs.pthMode = pthModeSel.value;
+            saveStore();
+            showToast("已切換普通話發聲模式，撳「測試婷婷普通話」試聽！");
+          });
+        }
         const yueSel = document.getElementById("yueVoiceSelect");
         if (pthSel) {
           pthSel.addEventListener("change", () => {
