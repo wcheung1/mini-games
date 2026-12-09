@@ -2283,6 +2283,55 @@
       .island-grid { grid-template-columns: minmax(0, 1fr); }
       .kid-step-footer .kid-big-cta { width: 100%; }
     }
+  
+    /* Exclusive Interactive 5: 篇章・作文屋「🧩 段落積木拼圖機」 */
+    .para-pills-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .para-pill-btn {
+      padding: 5px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 900;
+      box-shadow: 1.5px 2px 0 var(--ink);
+    }
+    .para-pill-btn.done { background: #d3f9d8; color: #156d3b; }
+    .para-pill-btn.active { background: var(--p-color, #0f766e); color: #fff; }
+    .para-puzzle-stage {
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      padding: 13px 14px;
+      box-shadow: 2.5px 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .para-block-row {
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 2px solid var(--ink);
+      background: var(--pb-bg, #f8f9fa);
+      border-left: 6px solid var(--pb-color, #0f766e);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .para-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--pb-color, #0f766e);
+    }
+    .para-block-text {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.7;
+      color: var(--ink);
+    }
   </style>
 </head>
 <body>
@@ -2406,14 +2455,15 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- 1. External Modular Data Files (All 170 Lessons Live in the 5 data-*.js Files) -->
+  <!-- 1. External Modular Data Files (6 Modular data-*.js Databases) -->
   <script>window.WRITECRAFT_DATA = window.WRITECRAFT_DATA || {};</script>
-  <!-- 2. Load All 5 Modular Databases (Zero-rewrite compatible with data-jushi.js) -->
+  <!-- 2. Load All 6 Modular Databases (Zero-rewrite compatible with data-jushi.js) -->
   <script src="data-cixing.js"></script>
   <script src="data-jiegou.js"></script>
   <script src="data-jushi.js"></script>
   <script src="data-xiuci.js"></script>
   <script src="data-biaodian.js"></script>
+  <script src="data-pianzhang.js"></script>
 
   <!-- 3. Core Application Engine (Kid Adventure Mode + Full Classic Toolbox) -->
   <script>
@@ -2423,11 +2473,12 @@
         { key: "jiegou",   name: "結構・擴句坊", kidName: "砌句積木城", kidDesc: "短句加細節，砌出好句子！", short: "擴句坊", badge: "構", icon: "🧱", color: "#2b8a3e", soft: "#ebfbee" },
         { key: "jushi",    name: "複句・邏輯橋", kidName: "句子連連橋", kidDesc: "連起兩句話，說話更順暢！", short: "邏輯橋", badge: "複", icon: "🌉", color: "#c2255c", soft: "#fff0f6" },
         { key: "xiuci",    name: "修辭・文采屋", kidName: "畫面變身屋", kidDesc: "加上小魔法，文字變圖畫！", short: "文采屋", badge: "修", icon: "🎨", color: "#6741d9", soft: "#f3f0ff" },
-        { key: "biaodian", name: "標點・符號站", kidName: "標點泡泡屋", kidDesc: "標點放啱位，語氣更傳神！", short: "符號站", badge: "標", icon: "💬", color: "#d9480f", soft: "#fff4e6" }
+        { key: "biaodian", name: "標點・符號站", kidName: "標點泡泡屋", kidDesc: "標點放啱位，語氣更傳神！", short: "符號站", badge: "標", icon: "💬", color: "#d9480f", soft: "#fff4e6" },
+        { key: "pianzhang", name: "篇章・作文屋", kidName: "作文故事堡", kidDesc: "砌句成段，寫出精彩好作文！", short: "作文屋", badge: "篇", icon: "📖", color: "#0f766e", soft: "#e6fcf5" }
       ];
 
       const CLINIC_PAINS = [
-        { key: "ALL",          label: "🩺 全部急症解藥", desc: "跨五大單元總覽所有針對小學作文常見失分位嘅實戰解法。" },
+        { key: "ALL",          label: "🩺 全部急症解藥", desc: "跨六大單元總覽所有針對小學作文常見失分位嘅實戰解法。" },
         { key: "成篇文詞窮",   label: "📝 #成篇文詞窮", desc: "專治全篇只寫「很開心、很好看、走過去」：教你換成精準高分詞彙！" },
         { key: "句子太短平淡", label: "📏 #句子太短平淡", desc: "專治流水帳三五字碎短句：用擴句公式與關聯複句令句子流暢飽滿。" },
         { key: "人物唔夠立體", label: "🧑 #人物唔夠立體", desc: "專治人物似木頭人：用精準動詞、五感與動態句式把人物寫活！" },
@@ -2656,6 +2707,46 @@
     "bg": "#fff4e6",
     "accent": "#d9480f",
     "motto": "小小標點威力大，一轉意思大反轉！"
+  },
+  {
+    "id": "stk-pz-1",
+    "theme": "pianzhang",
+    "themeName": "作文大導演（篇章・作文屋）",
+    "name": "結構海狸",
+    "emoji": "🦫📐",
+    "bg": "#e6fcf5",
+    "accent": "#0f766e",
+    "motto": "開頭經過加心情，段落結構穩如泰山！"
+  },
+  {
+    "id": "stk-pz-2",
+    "theme": "pianzhang",
+    "themeName": "作文大導演（篇章・作文屋）",
+    "name": "靈感獨角獸",
+    "emoji": "🦄✨",
+    "bg": "#e6fcf5",
+    "accent": "#0ca678",
+    "motto": "看圖想像加細節，故事寫出電影感！"
+  },
+  {
+    "id": "stk-pz-3",
+    "theme": "pianzhang",
+    "themeName": "作文大導演（篇章・作文屋）",
+    "name": "日記小熊貓",
+    "emoji": "🐼📔",
+    "bg": "#e6fcf5",
+    "accent": "#099268",
+    "motto": "天天記下生活趣，小事都能寫成篇！"
+  },
+  {
+    "id": "stk-pz-4",
+    "theme": "pianzhang",
+    "themeName": "作文大導演（篇章・作文屋）",
+    "name": "壓軸金鳳凰",
+    "emoji": "🦅🏆",
+    "bg": "#e6fcf5",
+    "accent": "#0f766e",
+    "motto": "首尾呼應立意高，呈分作文奪滿分！"
   }
 ];
       const POINTS_PER_GIFT = 100;
@@ -2896,6 +2987,7 @@
         wordPickIdx: {},
         dededePickIdx: {},
         expandStepIdx: {},
+        paraStepIdx: {},
         theaterFlipped: {},
         punctVariantIdx: {},
         labUpgraded: {},
@@ -3330,6 +3422,63 @@
       function renderTheaterPanel(item) {
         const mod = getModuleMeta(item.module);
 
+        /* 0. 篇章・作文屋專屬：「🧩 段落積木拼圖機」 */
+        if (item.paraBlocks && Array.isArray(item.paraBlocks.blocks) && item.paraBlocks.blocks.length) {
+          const blocks = item.paraBlocks.blocks;
+          const maxStep = blocks.length - 1;
+          const stepIdx = Math.min(maxStep, typeof state.paraStepIdx[item.id] === "number" ? state.paraStepIdx[item.id] : maxStep);
+          const visibleBlocks = blocks.slice(0, stepIdx + 1);
+          const curBlock = blocks[stepIdx];
+          const fullParaText = visibleBlocks.map(b => b.text).join("");
+          const isMax = stepIdx >= maxStep;
+          const bgPalette = ["#e6fcf5", "#fff9db", "#e7f5ff", "#fff0f6"];
+
+          return `
+            <div class="theater-panel">
+              <div class="theater-interactive-box">
+                <div class="theater-head">
+                  <span class="theater-badge">${esc(item.paraBlocks.badgeText || "🧩 段落積木拼圖機")}</span>
+                  <span style="font-size:12px;font-weight:800;color:${mod.color};">已砌入 ${stepIdx + 1} / ${blocks.length} 塊積木</span>
+                </div>
+                <div class="para-pills-bar">
+                  ${blocks.map((b, i) => `
+                    <button type="button" class="para-pill-btn ${i === stepIdx ? "active" : (i < stepIdx ? "done" : "")}" style="--p-color:${b.color || mod.color}" data-para-to="${i}">
+                      ${i + 1}. ${esc(b.role)}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="para-puzzle-stage">
+                  ${visibleBlocks.map((b, i) => `
+                    <div class="para-block-row" style="--pb-color:${b.color || mod.color};--pb-bg:${bgPalette[i % bgPalette.length]}">
+                      <div class="para-block-head">
+                        <span>🧱 第 ${i + 1} 塊・${esc(b.role)}</span>
+                        ${panelTts(b.text, `pz-blk-${i}`)}
+                      </div>
+                      <div class="para-block-text">${esc(b.text)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+                <div class="text-with-tts" style="font-size:13px;font-weight:800;color:var(--muted);background:#fff;padding:7px 10px;border-radius:10px;border:1.5px solid #dcd6e8;">
+                  <span class="twt-body">💡 本塊貼士：${esc(curBlock.tip || "")}</span>
+                  ${panelTts(curBlock.tip || "", "pz-tip")}
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                  <div style="display:flex;gap:6px;">
+                    ${panelBigTts(fullParaText, "pz-full", "讀成段")}
+                  </div>
+                  <button type="button" class="tool-btn yellow" id="paraNextBtn">
+                    ${isMax ? "↺ 由第 1 塊重砌睇一次" : "➕ 砌入下一塊段落積木！"}
+                  </button>
+                </div>
+              </div>
+              <div class="theater-caption">
+                <span>一塊一塊砌句成段，寫整段作文話咁易！</span>
+                <span class="theater-toggle-pill">${fullParaText.length} 字</span>
+              </div>
+            </div>
+          `;
+        }
+
         /* 1B. 詞性・用詞館專屬：「的／地／得」三色方塊切換特效 */
         if (item.dedede && Array.isArray(item.dedede.modes)) {
           const modes = item.dedede.modes;
@@ -3699,7 +3848,7 @@
         }
         const lockedList = STICKERS.filter(s => !rec.stickers.includes(s.id));
         if (!lockedList.length) {
-          showToast("🎉 你已經集齊全部 20 款寫作工場貼紙喇！");
+          showToast(`🎉 你已經集齊全部 ${STICKERS.length} 款寫作工場貼紙喇！`);
           return;
         }
         const won = lockedList[Math.floor(Math.random() * lockedList.length)];
@@ -3752,7 +3901,7 @@
           ${renderPointsBanner()}
 
           <section class="card">
-            <h2 style="font-size:23px;font-weight:900;margin-bottom:4px;">🎨 寫作魔法工場・五大主題貼紙簿</h2>
+            <h2 style="font-size:23px;font-weight:900;margin-bottom:4px;">🎨 寫作魔法工場・六大主題貼紙簿</h2>
             <p style="font-size:14.5px;font-weight:600;color:var(--muted);margin-bottom:10px;">
               完成課後三層實戰關或者玩「🎯 考考你」，每儲滿 <b>${POINTS_PER_GIFT} 積分</b>就可以拆一次盲盒！撳任何已解鎖嘅貼紙，就可以設佢做你嘅「招牌夥伴」，佢會陪住你上排行榜同印喺你嘅溫習圖片卡上！
             </p>
@@ -4214,7 +4363,7 @@
                   <button type="button" class="tool-btn pink" id="bannerGiftBtn">🎁 拆貼紙盲盒（剩 ${gifts} 次！）</button>
                 ` : `
                   <span style="font-size:13.5px;font-weight:800;color:var(--muted);">
-                    ${allCollected ? "🏆 已集齊全部 20 款貼紙！" : `再儲 ${POINTS_PER_GIFT - modPts} 分即可拆盲盒！`}
+                    ${allCollected ? `🏆 已集齊全部 ${STICKERS.length} 款貼紙！` : `再儲 ${POINTS_PER_GIFT - modPts} 分即可拆盲盒！`}
                   </span>
                 `}
               </div>
@@ -4252,14 +4401,14 @@
               <div class="qz-mode-grid">
                 <button type="button" class="qz-mode-card rec" data-start-mode="smart" data-mode-name="智能弱項特訓">
                   <div class="qz-mode-head"><span>🎯 智能弱項特訓</span><span class="qz-mode-badge">最推薦</span></div>
-                  <div class="qz-mode-desc">優先抽出 🔴 急需溫習及 🟡 鞏固中嘅課目，跨五大單元針對弱項極速記牢！</div>
+                  <div class="qz-mode-desc">優先抽出 🔴 急需溫習及 🟡 鞏固中嘅課目，跨六大單元針對弱項極速記牢！</div>
                   <div class="qz-mode-foot">目前急需溫習：${hiCount} 課・共 8 題</div>
                 </button>
 
                 <button type="button" class="qz-mode-card write" data-start-mode="writing" data-mode-name="作文升呢＆防病句">
                   <div class="qz-mode-head"><span>✍️ 作文升呢＆防病句</span><span class="qz-mode-badge">提分必練</span></div>
                   <div class="qz-mode-desc">專攻「平淡句點樣升級」、「精準詞語配對」同「常考病句捉錯」，直接幫作文加分！</div>
-                  <div class="qz-mode-foot">涵蓋五大單元・共 8 題</div>
+                  <div class="qz-mode-foot">涵蓋六大單元・共 8 題</div>
                 </button>
 
                 <button type="button" class="qz-mode-card fun" data-start-mode="craft" data-mode-name="標點・修辭・複句快問">
@@ -4272,8 +4421,8 @@
               <div class="qz-custom-bar">
                 <strong style="font-size:15px;">🌈 自選範圍挑戰：</strong>
                 <select id="qzScopeSel" class="qz-select">
-                  <option value="ALL" ${qz.customScope === "ALL" ? "selected" : ""}>全部五大單元（共 ${all.length} 課）</option>
-                  <optgroup label="📚 按五大寫作單元">
+                  <option value="ALL" ${qz.customScope === "ALL" ? "selected" : ""}>全部六大單元（共 ${all.length} 課）</option>
+                  <optgroup label="📚 按六大寫作單元">
                     ${MODULES.map(m => `<option value="mod:${m.key}" ${qz.customScope === "mod:" + m.key ? "selected" : ""}>${m.name}（${(DATA[m.key] || []).length} 課）</option>`).join("")}
                   </optgroup>
                   <optgroup label="🚑 按寫作急症室痛點">
@@ -5156,6 +5305,18 @@
         main.querySelectorAll("[data-expand-to]").forEach(btn => {
           btn.addEventListener("click", () => { state.expandStepIdx[item.id] = Number(btn.dataset.expandTo); renderMain(items); });
         });
+        main.querySelectorAll("[data-para-to]").forEach(btn => {
+          btn.addEventListener("click", () => { state.paraStepIdx[item.id] = Number(btn.dataset.paraTo); renderMain(items); });
+        });
+        const paraNextClassic = document.getElementById("paraNextBtn");
+        if (paraNextClassic && item.paraBlocks && item.paraBlocks.blocks) {
+          paraNextClassic.addEventListener("click", () => {
+            const blks = item.paraBlocks.blocks;
+            const cur = typeof state.paraStepIdx[item.id] === "number" ? state.paraStepIdx[item.id] : (blks.length - 1);
+            state.paraStepIdx[item.id] = (cur + 1) % blks.length;
+            renderMain(items);
+          });
+        }
         const expNext = document.getElementById("expandNextBtn");
         if (expNext && item.expandSteps) {
           expNext.addEventListener("click", () => {
@@ -5409,7 +5570,7 @@
             </tbody>
           </table>
 
-          <div style="font-size:14px;font-weight:800;margin-bottom:6px;">📦 五大單元資料庫載入狀態（共 ${getAllItems().length} 條）</div>
+          <div style="font-size:14px;font-weight:800;margin-bottom:6px;">📦 六大單元資料庫載入狀態（共 ${getAllItems().length} 條）</div>
           <div class="status-grid">
             ${MODULES.map(m => {
               const info = DB_META[m.key];
@@ -5828,7 +5989,7 @@
                     : `▶️ 繼續玩：${esc(nextMod.kidName)} 第 ${nextNum} 關《${esc(nextLesson.title)}》`}</span>
                 </button>
               ` : `
-                <div class="kid-sub-progress" style="color:var(--red);">📂 請將 5 個 data-*.js 資料庫放埋同一個資料夾內即可開始玩！</div>
+                <div class="kid-sub-progress" style="color:var(--red);">📂 請將 6 個 data-*.js 資料庫放埋同一個資料夾內即可開始玩！</div>
               `)}
 
               <div class="kid-quick-row">
@@ -6479,6 +6640,26 @@
             if (st) autoSpeakKid(st.parts.map(p => p.t).join(""), "jg-exp");
           });
         });
+        shell.querySelectorAll("[data-para-to]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.paraTo);
+            state.paraStepIdx[item.id] = idx;
+            renderAll();
+            const blk = item.paraBlocks && item.paraBlocks.blocks[idx];
+            if (blk) autoSpeakKid(blk.text, `pz-blk-${idx}`);
+          });
+        });
+        const paraNextKid = shell.querySelector("#paraNextBtn");
+        if (paraNextKid && item.paraBlocks && item.paraBlocks.blocks) {
+          paraNextKid.addEventListener("click", () => {
+            const blks = item.paraBlocks.blocks;
+            const cur = typeof state.paraStepIdx[item.id] === "number" ? state.paraStepIdx[item.id] : (blks.length - 1);
+            const nextIdx = (cur + 1) % blks.length;
+            state.paraStepIdx[item.id] = nextIdx;
+            renderAll();
+            autoSpeakKid(blks[nextIdx].text, `pz-blk-${nextIdx}`);
+          });
+        }
         const expNext = shell.querySelector("#expandNextBtn");
         if (expNext && item.expandSteps) {
           expNext.addEventListener("click", () => {
@@ -6955,7 +7136,7 @@
               <button type="button" class="kid-big-cta pink" id="kidStkUnboxBtn" style="margin-top:10px;">🎁 拆貼紙盲盒！（剩 ${gifts} 次）</button>
             ` : `
               <div style="font-size:14px;font-weight:800;color:var(--muted);text-align:center;">
-                ${rec.stickers.length >= STICKERS.length ? "🏆 你集齊晒全部 20 款貼紙啦！" : `再儲 ${POINTS_PER_GIFT - modPts} 分就可以拆新盲盒抽貼紙啦！`}
+                ${rec.stickers.length >= STICKERS.length ? `🏆 你集齊晒全部 ${STICKERS.length} 款貼紙啦！` : `再儲 ${POINTS_PER_GIFT - modPts} 分就可以拆新盲盒抽貼紙啦！`}
               </div>
             `}
           </section>
@@ -7067,7 +7248,7 @@
             <div class="parent-choice-row">
               ${GRADES.map(g => `
                 <button type="button" class="p-pill-btn ${state.kidGrade === g.num ? "active" : ""}" data-p-grade="${g.num}">
-                  ${g.num === 0 ? "全部 (170課)" : g.label}
+                  ${g.num === 0 ? `全部 (${getAllItems().length}課)` : g.label}
                 </button>
               `).join("")}
             </div>
