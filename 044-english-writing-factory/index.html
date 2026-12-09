@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdfbf2" />
+  <title>English Writing Magic Factory — Vivid Words · Smart Sentences · Top Marks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans+HK:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== KIDS ADVENTURE MODE SHELL (DEFAULT) ==================== -->
+    <div id="kidShell" class="kid-shell"></div>
+
+    <!-- ==================== FULL TOOLBOX SHELL (TOGGLEABLE) ==================== -->
+    <div id="classicShell" class="hidden">
+      <header class="top-header">
+        <div class="brand-row">
+          <div class="brand" id="brandHome" title="Back to Home" role="button" tabindex="0">
+            <div class="brand-icon" aria-hidden="true">✏️</div>
+            <div class="brand-text">
+              <span class="brand-title">English Writing Magic Factory</span>
+              <span class="brand-sub">Vivid Words · Smart Sentences · Top Marks</span>
+            </div>
+          </div>
+
+          <div class="view-switcher" role="tablist" aria-label="Study Views">
+            <button type="button" class="view-btn active" id="viewSkillBtn" data-view="skill">📚 By Skill</button>
+            <button type="button" class="view-btn" id="viewThemeBtn" data-view="theme">🎒 Theme Bank</button>
+            <button type="button" class="view-btn" id="viewErBtn" data-view="er">🚑 Chinglish ER</button>
+            <button type="button" class="view-btn" id="viewQuizBtn" data-view="quiz">🎯 Quiz Arena</button>
+            <button type="button" class="view-btn" id="viewStickersBtn" data-view="stickers">🎨 Stickers<span class="gift-dot hidden" id="giftNavDot">🎁</span></button>
+          </div>
+
+          <div class="top-tools">
+            <button type="button" class="tool-btn pink" id="switchToKidBtn" title="Switch back to Kids Adventure Mode">🧸 Kids Mode</button>
+            <button type="button" class="tool-btn" id="voiceStatusBtn" title="Check UK English Voice">🔊 Voice</button>
+            <button type="button" class="tool-btn" id="favDrawerBtn">⭐ Vault (<span id="favCountBadge">0</span>)</button>
+            <button type="button" class="tool-btn yellow" id="rankBtn">🏆 Progress</button>
+            <button type="button" class="tool-btn" id="classicParentBtn" title="Parent & Teacher Toolbox">⚙️</button>
+            <span class="buddy-chip hidden" id="buddyBadge" title="My Writing Buddy (Tap to change)" role="button" tabindex="0"></span>
+            <label class="name-box">
+              <span>Name</span>
+              <input type="text" id="playerNameInput" class="name-input" maxlength="16" placeholder="Your name" />
+            </label>
+          </div>
+        </div>
+
+        <nav class="nav-row" id="primaryNav" aria-label="Units, Themes or Chinglish ER"></nav>
+        <div class="context-banner hidden" id="contextBanner"></div>
+
+        <div class="sub-row" id="subFilterRow">
+          <div class="sub-left" id="gradeTabsWrap"></div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search skills, words or tips..." aria-label="Search lessons" />
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace" id="studyWorkspace">
+        <aside class="sidebar" id="sidebarPanel">
+          <div class="sidebar-head-row">
+            <div class="sidebar-pill" id="sidebarTitle">Directory</div>
+            <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn">📂 Hide List</button>
+          </div>
+          <div class="progress-row">
+            <span id="progressLabel">Done 0 / 0</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+          <div class="sidebar-status-bar">
+            <div class="sidebar-legend" id="sidebarLegend"></div>
+            <button type="button" class="hide-done-btn" id="hideDoneBtn" title="Hide 3-star completed lessons">Unfinished Only</button>
+          </div>
+          <div class="item-list" id="itemList"></div>
+        </aside>
+        <main class="main-col" id="mainCol"></main>
+      </div>
+
+      <!-- Full-Width Stage (Quiz Arena & Sticker Book) -->
+      <section class="full-stage hidden" id="fullStage"></section>
+    </div>
+  </div>
+
+  <!-- Parent & Teacher Toolbox Modal -->
+  <div class="modal-backdrop" id="parentModal" role="dialog" aria-modal="true" aria-labelledby="parentModalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 class="modal-heading" id="parentModalTitle">⚙️ Parent &amp; Teacher Toolbox</h2>
+        <button type="button" class="modal-close" id="closeParentBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="parentContent"></div>
+    </div>
+  </div>
+
+  <!-- Progress, Database Status & UK Voice Diagnostics Modal -->
+  <div class="modal-backdrop" id="rankModal" role="dialog" aria-modal="true" aria-labelledby="rankModalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 class="modal-heading" id="rankModalTitle">🏆 Progress &amp; UK Voice Check</h2>
+        <button type="button" class="modal-close" id="closeRankBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="rankContent"></div>
+    </div>
+  </div>
+
+  <!-- Saved Writing Vault Modal -->
+  <div class="modal-backdrop" id="favModal" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 class="modal-heading" id="favModalTitle">⭐ My Writing Vault</h2>
+        <button type="button" class="modal-close" id="closeFavBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="favContent"></div>
+    </div>
+  </div>
+
+  <!-- Generic Popup Modal (Sticker Unbox / PNG Study Card Preview) -->
+  <div class="modal-backdrop" id="popModal" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 class="modal-heading" id="popTitle">🎉 Surprise!</h2>
+        <button type="button" class="modal-close" id="closePopBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="popBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 1. Global Namespace Bootstrap (Offline file:// compatible, no build tools needed) -->
+  <script>
+    window.ENG_WRITECRAFT_DATA = window.ENG_WRITECRAFT_DATA || {};
+    window.ENG_WRITECRAFT_DEMO = window.ENG_WRITECRAFT_DEMO || {};
+    window.EWF = window.EWF || {};
+  </script>
+
+  <!-- 2. Modular Lesson Databases (Drop data-mod1.js to data-mod5.js into the same folder) -->
+  <script src="data-demo.js"></script>
+  <script src="data-mod1.js"></script>
+  <script src="data-mod2.js"></script>
+  <script src="data-mod3.js"></script>
+  <script src="data-mod4.js"></script>
+  <script src="data-mod5.js"></script>
+
+  <!-- 3. Modular Engine Scripts (Stages 1B, 1C, 2, 1D) -->
+  <script src="engine-core.js"></script>
+  <script src="engine-toys.js"></script>
+  <script src="engine-arena.js"></script>
+  <script src="engine-ui.js"></script>
+
+  <!-- 4. Friendly Setup Helper if opened before Stage 1D is placed in the folder -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.EWF && window.EWF.booted) return;
+      var shell = document.getElementById("kidShell");
+      if (!shell) return;
+      shell.innerHTML =
+        '<section class="kid-stage-card" style="text-align:center;align-items:center;margin-top:24px;">' +
+          '<div style="font-size:54px;line-height:1;">✏️✨</div>' +
+          '<h1 class="hero-title" style="font-size:clamp(24px,4vw,32px);">English Writing Magic Factory</h1>' +
+          '<p style="font-size:16px;font-weight:700;color:var(--muted);max-width:520px;">' +
+            'Stage 1A shell (<b>index.html</b> + <b>styles.css</b>) is ready! Put the remaining engine files ' +
+            '(<b>engine-core.js</b>, <b>engine-toys.js</b>, <b>engine-ui.js</b>, <b>data-demo.js</b>) into this same folder and refresh.' +
+          '</p>' +
+          '<div class="pos-legend-row" style="justify-content:center;margin-top:6px;">' +
+            '<span class="pos-badge pos-noun">🔵 Noun</span>' +
+            '<span class="pos-badge pos-verb">🔴 Vivid Verb</span>' +
+            '<span class="pos-badge pos-adj">🟠 Adj / Adv</span>' +
+            '<span class="pos-badge pos-conn">🟣 Connector</span>' +
+          '</div>' +
+        '</section>';
+    });
+  </script>
+</body>
+</html>
